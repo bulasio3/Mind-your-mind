@@ -2,9 +2,10 @@
 
 1. Create a Supabase project and copy its Project URL and publishable key.
 2. In Vercel → Project → Settings → Environment Variables, add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY. Redeploy after saving. Never expose a service-role/secret key in Vite.
-3. In Supabase SQL Editor, run supabase/migrations/202612110001_stories_admin.sql.
-4. In Supabase Authentication → Users, invite/create the administrator account. Disable public sign-ups.
-5. Grant the admin role by running this SQL with the exact admin email:
+3. In Supabase SQL Editor, run the migrations in order: `202612110001_stories_admin.sql`, then `202612110002_site_settings.sql`.
+4. The site settings table is the future source for editable public contact details, announcements, social links, support notices and homepage text. The admin settings screen will be added later; do not add these values directly to React source code.
+5. In Supabase Authentication → Users, invite/create the administrator account. Disable public sign-ups.
+6. Grant the admin role by running this SQL with the exact admin email:
 
     insert into public.user_roles(user_id,role)
     select id,'admin' from auth.users where email='YOUR-ADMIN-EMAIL'
