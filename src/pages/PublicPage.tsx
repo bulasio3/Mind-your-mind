@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 
 import { useState } from 'react'
+import SitePhoto from '../components/SitePhoto'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -130,7 +131,7 @@ export default function PublicPage({ page }: { page: PageKey }) {
   const data = pageContent[page]
   return <div className="site-shell public-page"><SiteHeader />
     <main>
-      <section className="public-hero"><a className="back-home" href="/"><ArrowLeft size={15} /> Back to home</a><span className="eyebrow">{data.eyebrow}</span><h1>{data.title}</h1><p>{data.intro}</p><div className="public-hero-actions"><a className="button button-primary" href="/support">Explore support <ArrowRight size={16} /></a><a className="button button-secondary" href="/knowledge">Learn more</a></div></section>
+      <section className="public-hero"><div className="public-hero-copy"><a className="back-home" href="/"><ArrowLeft size={15} /> Back to home</a><span className="eyebrow">{data.eyebrow}</span><h1>{data.title}</h1><p>{data.intro}</p><div className="public-hero-actions"><a className="button button-primary" href="/support">Explore support <ArrowRight size={16} /></a><a className="button button-secondary" href="/knowledge">Learn more</a></div></div><div className="public-hero-image"><SitePhoto slot={`${page}.hero`} alt={`${data.eyebrow.toLowerCase()} supporting photograph`} fallbackUrl="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85" /></div></section>
       <div className="public-content section-wrap">
         {page === 'knowledge' && <KnowledgeCentre />}
 
