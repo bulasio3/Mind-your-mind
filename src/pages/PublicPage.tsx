@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 
 import type { ReactNode } from 'react'
+import type { LucideIcon } from 'lucide-react'
 
 type PageKey = 'knowledge' | 'support' | 'community' | 'faith' | 'about' | 'contact' | 'ask' | 'directory' | 'resources' | 'privacy' | 'safety' | 'disclaimer'
 
@@ -58,7 +59,7 @@ function SiteFooter() {
   </footer>
 }
 
-function InfoCard({ icon: Icon, title, children }: { icon: typeof Heart; title: string; children: ReactNode }) {
+function InfoCard({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
   return <article className="public-info-card"><span className="public-card-icon"><Icon size={22} /></span><h3>{title}</h3><p>{children}</p></article>
 }
 
