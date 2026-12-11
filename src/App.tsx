@@ -64,7 +64,7 @@ function App() {
           </div>
           <div className="hero-visual">
             <div className="hero-image-wrap">
-              <SitePhoto slot="home.hero" alt="A person smiling gently in natural light" fallbackUrl="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1100&q=85" />
+              <SitePhoto slot="home.hero" alt="A person smiling gently in natural light" fallbackUrl="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/juozfl3ypzoanrz9eptf" />
               <div className="image-wash" />
             </div>
             <div className="floating-note note-top"><span className="floating-icon lavender-icon"><HeartHandshake size={19} /></span><span><strong>You are not alone</strong><small>Support starts with being heard.</small></span></div>
