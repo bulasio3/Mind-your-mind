@@ -1,7 +1,7 @@
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Brain, HeartHandshake,
   ShieldCheck, UsersRound, Sprout, MessageCircle, HandHeart, Mail,
-  LockKeyhole, Leaf, CircleHelp, Heart, Sparkles
+  LockKeyhole, Leaf, Heart, Sparkles
 } from 'lucide-react'
 
 import { useState } from 'react'
