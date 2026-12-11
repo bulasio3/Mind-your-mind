@@ -133,6 +133,20 @@ function App() {
           </div>
         </section>
 
+        <section className="stories-preview section-wrap" id="stories">
+          <div className="stories-preview-copy">
+            <span className="eyebrow">REAL EXPERIENCES · SHARED WITH CARE</span>
+            <h2>Every journey deserves<br /><em>to be heard.</em></h2>
+            <p>Stories can remind us that healing is not always a straight line, and that none of us has to face life's difficult moments alone. Explore reflections and experiences shared with care and permission.</p>
+            <a className="button button-primary" href="/stories">Explore Stories of Hope <ArrowRight size={17} /></a>
+            <small className="stories-privacy"><ShieldCheck size={14} /> Every story is shared with respect for the person behind it.</small>
+          </div>
+          <div className="stories-preview-visual">
+            <SitePhoto slot="home.stories.featured" alt="A supportive moment of connection between friends" fallbackUrl="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85" />
+            <div className="stories-preview-note"><span><HeartHandshake size={19} /></span><div><strong>There is strength in sharing</strong><small>Read with an open heart. Share only when you feel ready.</small></div></div>
+          </div>
+        </section>
+
         <section className="support-banner">
           <div className="support-banner-inner">
             <div><span className="eyebrow light-eyebrow">WHEN YOU NEED A NEXT STEP</span><h2>Asking for help is<br /><em>a sign of courage.</em></h2><p>Find practical guidance and pathways to appropriate support. You deserve care that respects your needs and your circumstances.</p></div>
