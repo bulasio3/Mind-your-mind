@@ -1,9 +1,10 @@
-import { useState } from 'react'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Brain, HeartHandshake,
-  ShieldCheck, UsersRound, Sprout, MessageCircle, HandHeart, Mail, MapPin,
-  Phone, LockKeyhole, Leaf, ChevronRight, CircleHelp, Heart, Sparkles
+  ShieldCheck, UsersRound, Sprout, MessageCircle, HandHeart, Mail,
+  LockKeyhole, Leaf, CircleHelp, Heart, Sparkles
 } from 'lucide-react'
+
+import type { ReactNode } from 'react'
 
 type PageKey = 'knowledge' | 'support' | 'community' | 'faith' | 'about' | 'contact' | 'ask' | 'directory' | 'resources' | 'privacy' | 'safety' | 'disclaimer'
 
@@ -57,12 +58,11 @@ function SiteFooter() {
   </footer>
 }
 
-function InfoCard({ icon: Icon, title, children }: { icon: typeof Heart; title: string; children: React.ReactNode }) {
+function InfoCard({ icon: Icon, title, children }: { icon: typeof Heart; title: string; children: ReactNode }) {
   return <article className="public-info-card"><span className="public-card-icon"><Icon size={22} /></span><h3>{title}</h3><p>{children}</p></article>
 }
 
 export default function PublicPage({ page }: { page: PageKey }) {
-  const [expanded, setExpanded] = useState<number | null>(0)
   const data = pageContent[page]
   return <div className="site-shell public-page"><SiteHeader />
     <main>
