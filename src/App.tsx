@@ -28,7 +28,6 @@ function App() {
 
   return (
     <div className="site-shell">
-      <div className="announcement"><span className="announcement-dot" /> A gentle reminder: you matter, exactly as you are.</div>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Mind Your Mind home" onClick={closeMenu}>
           <span className="brand-mark"><Leaf size={22} strokeWidth={2.2} /></span>
@@ -38,12 +37,14 @@ function App() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav className={menuOpen ? 'main-nav open' : 'main-nav'}>
-          <a href="/knowledge" onClick={closeMenu}>Explore mental health</a>
+          <a href="/knowledge" onClick={closeMenu}>Knowledge centre</a>
           <a href="/support" onClick={closeMenu}>Support corner</a>
           <a href="/stories" onClick={closeMenu}>Stories of Hope</a>
           <a href="/community" onClick={closeMenu}>Community</a>
           <a href="/faith" onClick={closeMenu}>Faith & wellbeing</a>
+          <a href="/directory" onClick={closeMenu}>Find professional help</a>
           <a href="/about" onClick={closeMenu}>About us</a>
+          <a href="/contact" onClick={closeMenu}>Contact</a>
         </nav>
         <a className="header-cta" href="/support">Find support <ArrowUpRight size={16} /></a>
       </header>
