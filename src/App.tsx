@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import SitePhoto from './components/SitePhoto'
 import {
-  ArrowUpRight, BookOpen, HeartHandshake, Menu, MessageCircle,
+  ArrowRight, ArrowUpRight, BookOpen, HeartHandshake, Menu, MessageCircle,
   ShieldCheck, Sparkles, Sprout, UsersRound, X, Brain, HandHeart, Leaf,
   ChevronRight, Mail, Instagram, Facebook
 } from 'lucide-react'
