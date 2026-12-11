@@ -3,7 +3,11 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import AdminPage from './pages/AdminPage'
 import StoriesPage from './pages/StoriesPage'
+import PublicPage from './pages/PublicPage'
 import './index.css'
-const path=window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '')
-const Page=path==='/admin'?AdminPage:path==='/stories'?StoriesPage:App
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Page/></React.StrictMode>)
+
+const path = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '')
+const publicRoutes = ['/knowledge', '/support', '/community', '/faith', '/about', '/contact', '/ask', '/directory', '/resources', '/privacy', '/safety', '/disclaimer']
+const Page = path === '/admin' ? AdminPage : path === '/stories' ? StoriesPage : publicRoutes.includes(path) ? () => <PublicPage page={path.slice(1) as Parameters<typeof PublicPage>[0]['page']} /> : App
+
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Page /></React.StrictMode>)
