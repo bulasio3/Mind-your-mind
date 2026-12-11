@@ -67,6 +67,54 @@ function InfoCard({ icon: Icon, title, children }: { icon: LucideIcon; title: st
   return <article className="public-info-card"><span className="public-card-icon"><Icon size={22} /></span><h3>{title}</h3><p>{children}</p></article>
 }
 
+function SupportCorner() {
+  const [open, setOpen] = useState<number | null>(0)
+  const items = [
+    { icon: Heart, title: 'When emotions feel overwhelming', intro: 'Acknowledge what is happening without criticising yourself.', steps: ['Name the feeling as best you can: worried, sad, angry, numb or unsure.', 'Try slowing your breathing or grounding yourself in the room, if that feels comfortable.', 'Choose one manageable next step instead of solving everything at once.'] },
+    { icon: Sprout, title: 'Everyday self-care', intro: 'Small routines can provide structure during difficult periods.', steps: ['Try to keep a gentle rhythm for sleep, meals and movement.', 'Make time for one activity that feels calming or meaningful.', 'Stay connected with someone you trust, even if you do not feel ready to explain everything.'] },
+    { icon: MessageCircle, title: 'Talking to someone', intro: 'You can ask for support without having all the right words.', steps: ['Choose someone who is likely to listen respectfully.', 'Say what kind of support would help: listening, company or practical assistance.', 'If the first person cannot help, consider another trusted person or a qualified professional.'] },
+    { icon: HandHeart, title: 'Supporting a loved one', intro: 'Being present and respectful can matter more than having perfect advice.', steps: ['Listen without judgement and avoid minimising what they share.', 'Ask what would feel helpful and respect their choices.', 'Encourage professional support when needed; do not diagnose or recommend medication.'] },
+  ]
+  return <><div className="public-section-heading"><span className="eyebrow">PRACTICAL GUIDANCE</span><h2>Find a starting point that feels right.</h2><p>Open a guide below for gentle, practical ideas. You can take what is useful and leave what is not.</p></div>
+    <div className="support-guide-list">{items.map((item,i)=>{const Icon=item.icon;return <section className={open===i?'support-guide open':'support-guide'} key={item.title}><button type="button" className="support-guide-trigger" onClick={()=>setOpen(open===i?null:i)} aria-expanded={open===i}><span className="public-card-icon"><Icon size={22}/></span><span><strong>{item.title}</strong><small>{item.intro}</small></span><ChevronDownIcon open={open===i}/></button>{open===i&&<div className="support-guide-body"><ol>{item.steps.map(step=><li key={step}>{step}</li>)}</ol></div>}</section>})}</div>
+    <div className="public-callout"><h3>When might professional support help?</h3><p>Consider speaking with a qualified professional if distress persists, becomes difficult to manage, affects daily life or you are worried about your safety or someone else's.</p><a className="text-link" href="/directory">Explore types of professional support <ArrowUpRight size={15}/></a></div>
+    <div className="gentle-note"><ShieldCheck/><p><strong>Urgent safety:</strong> This website is not an emergency service. If someone is in immediate danger, seek urgent help from local emergency services or the nearest appropriate health facility.</p></div>
+  </>
+}
+
+function ChevronDownIcon({open}:{open:boolean}) { return <span className={open?'guide-chevron rotated':'guide-chevron'}><ArrowRight size={17}/></span> }
+
+function DirectoryPage() {
+  const [selected,setSelected]=useState('all')
+  const groups=[
+    {id:'all',label:'All services'},
+    {id:'counselling',label:'Counselling'},
+    {id:'clinical',label:'Clinical care'},
+    {id:'specialist',label:'Specialist services'},
+  ]
+  const services=[
+    {id:'counselling',icon:MessageCircle,title:'Counsellors',desc:'Supportive conversations, coping skills, relationships, grief and life challenges.',ask:'Check training, supervision, professional affiliation and the issues they are qualified to support.'},
+    {id:'clinical',icon:Brain,title:'Clinical & counselling psychologists',desc:'Psychological assessment and evidence-informed psychological therapies within their scope of practice.',ask:'Ask about qualifications, registration or professional affiliation, experience and fees.'},
+    {id:'clinical',icon:Heart,title:'Psychiatrists & medical practitioners',desc:'Medical assessment and treatment for mental health concerns, including medication when clinically appropriate.',ask:'Confirm professional registration, appointment arrangements and follow-up care.'},
+    {id:'specialist',icon:Sprout,title:'Child & adolescent services',desc:'Age-appropriate assessment and support for children, young people and caregivers.',ask:'Ask about child safeguarding, caregiver involvement and the provider’s experience with young people.'},
+    {id:'specialist',icon:HeartHandshake,title:'Addiction & psychosocial services',desc:'Support for substance-related concerns, recovery and social or community wellbeing.',ask:'Ask what services are offered, whether medical support is available and how referrals work.'},
+    {id:'specialist',icon:UsersRound,title:'Psychiatric nursing & community teams',desc:'Ongoing support, care coordination, education and links to wider health services.',ask:'Confirm the team’s role, location, referral process and available hours.'},
+  ]
+  const visible=selected==='all'?services:services.filter(s=>s.id===selected)
+  return <><div className="directory-intro"><div><span className="eyebrow">UNDERSTANDING YOUR OPTIONS</span><h2>Different needs call for different kinds of support.</h2><p>Use these categories to understand what type of professional or service may be relevant. This is not yet a list of verified providers.</p></div><div className="directory-count"><strong>01</strong><span>Choose a service<br/>category to explore</span></div></div>
+    <div className="directory-filters" aria-label="Filter service categories">{groups.map(g=><button key={g.id} type="button" className={selected===g.id?'selected':''} onClick={()=>setSelected(g.id)}>{g.label}</button>)}</div>
+    <div className="directory-service-grid">{visible.map(s=>{const Icon=s.icon;return <article className="directory-service-card" key={s.title}><span className="public-card-icon"><Icon size={22}/></span><h3>{s.title}</h3><p>{s.desc}</p><div className="directory-question"><strong>What to check</strong><span>{s.ask}</span></div></article>})}</div>
+    <div className="directory-verification"><ShieldCheck size={22}/><div><strong>We verify before we list.</strong><p>Provider names, phone numbers, email addresses, locations, fees and qualifications will appear only after verification. Those details will be maintained through the organisation's admin panel, not embedded in the website code.</p></div></div>
+    <div className="public-callout"><h3>Know a service we should review?</h3><p>When the directory submission process is ready, you will be able to suggest a provider for verification. We will not publish unverified contacts.</p><a className="text-link" href="/contact">Visit contact information <ArrowUpRight size={15}/></a></div>
+  </>
+}
+
+function AskPage() {
+  return <><div className="ask-layout"><div className="ask-process"><span className="eyebrow">HOW IT WILL WORK</span><h2>Your question deserves a thoughtful response.</h2><p>When this service opens, questions will go through a careful review before an educational answer is shared.</p><ol><li><span>01</span><div><strong>Send a question</strong><small>You will be able to choose whether your name is included.</small></div></li><li><span>02</span><div><strong>Safety and privacy review</strong><small>Moderators will remove identifying details and check whether the question is suitable to answer publicly.</small></div></li><li><span>03</span><div><strong>Educational response</strong><small>Approved questions may receive general guidance. This will not be diagnosis or personal treatment.</small></div></li></ol></div><aside className="ask-side-note"><LockKeyhole size={25}/><h3>Your privacy matters.</h3><p>We will explain what information is collected, who can review it and how it may be used before accepting submissions.</p><span className="coming-soon-label">QUESTION SUBMISSIONS NOT OPEN YET</span></aside></div>
+    <div className="gentle-note"><ShieldCheck/><p><strong>Please do not send urgent or identifying information.</strong> This service will not be monitored for emergencies. If someone is in immediate danger, seek urgent local help or go to an appropriate health facility.</p></div>
+  </>
+}
+
 function KnowledgeCentre() {
   const [selected, setSelected] = useState<number | null>(null)
   const active = selected === null ? null : topics[selected]
@@ -86,11 +134,7 @@ export default function PublicPage({ page }: { page: PageKey }) {
       <div className="public-content section-wrap">
         {page === 'knowledge' && <KnowledgeCentre />}
 
-        {page === 'support' && <>
-          <div className="public-section-heading"><span className="eyebrow">START WITH WHAT FEELS POSSIBLE</span><h2>Support can begin with one small step.</h2></div>
-          <div className="public-card-grid"><InfoCard icon={Heart} title="Pause and notice">Give yourself a moment. Notice what you are feeling without judging yourself for it.</InfoCard><InfoCard icon={Sprout} title="Care for your basics">Where possible, make room for rest, regular meals, movement and time with someone safe.</InfoCard><InfoCard icon={MessageCircle} title="Talk to someone you trust">You do not need perfect words. You can simply say that things have been difficult and you would appreciate being heard.</InfoCard><InfoCard icon={HeartHandshake} title="Consider professional support">A counsellor, psychologist, doctor or other qualified provider can help you explore what is happening and what support may help.</InfoCard></div>
-          <div className="public-callout"><h3>Supporting someone else?</h3><p>Listen without rushing to fix things. Ask what would feel helpful, respect their choices and encourage professional care when needed. Avoid judgement, threats or promises you cannot keep.</p><a className="text-link" href="/directory">Explore professional support <ArrowUpRight size={15} /></a></div>
-        </>}
+        {page === 'support' && <SupportCorner />}
         {page === 'community' && <>
           <div className="public-card-grid"><InfoCard icon={UsersRound} title="Topic-focused circles">We plan to begin with carefully guided WhatsApp spaces organised around shared topics, rather than one large unstructured group.</InfoCard><InfoCard icon={ShieldCheck} title="Clear community boundaries">No diagnosis of others, medication instructions, harassment, harmful content or pressure to disclose personal experiences.</InfoCard><InfoCard icon={HeartHandshake} title="Moderation matters">Community spaces will open when appropriate moderation, safeguarding and response processes are ready.</InfoCard></div>
           <div className="public-callout"><h3>Not open for public joining yet</h3><p>We are preparing the guidelines and moderation approach first. This helps us build a space that is safer and more supportive. Please check back for updates.</p><a className="text-link" href="/safety">Read our safety principles <ArrowUpRight size={15} /></a></div>
@@ -103,15 +147,8 @@ export default function PublicPage({ page }: { page: PageKey }) {
           <div className="about-statement"><h2>Heal. Grow. Thrive.</h2><p>We want mental-health conversations to feel more approachable, informed and connected to the realities of people and families in Uganda and across Africa.</p></div>
           <div className="public-card-grid"><InfoCard icon={BookOpen} title="Education without stigma">Share accessible information that encourages understanding rather than fear or judgement.</InfoCard><InfoCard icon={HandHeart} title="Support with dignity">Help people discover practical support options and pathways to qualified care.</InfoCard><InfoCard icon={UsersRound} title="Connection with care">Encourage supportive relationships and communities with safety, privacy and clear boundaries.</InfoCard></div>
         </>}
-        {page === 'directory' && <>
-          <div className="public-section-heading"><h2>Types of support to look for</h2><p>Depending on your needs, you may consider speaking with a:</p></div>
-          <div className="public-card-grid"><InfoCard icon={HeartHandshake} title="Counsellor">For supportive conversations, coping strategies and life challenges. Check training, professional affiliation and scope of practice.</InfoCard><InfoCard icon={Brain} title="Clinical or counselling psychologist">For psychological assessment and evidence-informed therapy within their qualifications.</InfoCard><InfoCard icon={Heart} title="Psychiatrist or medical doctor">For medical assessment, diagnosis and treatment of mental health conditions.</InfoCard><InfoCard icon={UsersRound} title="Specialist or community service">For child and adolescent needs, substance-use support, psychiatric nursing or psychosocial services.</InfoCard></div>
-          <div className="public-callout"><h3>Our Uganda-focused directory is being prepared.</h3><p>We will publish provider details only after checking available information such as location, services, contact details and qualifications or registration where applicable. We do not want to list unverified contacts or imply endorsement.</p><a className="text-link" href="/contact">Suggest a service or ask about the directory <ArrowUpRight size={15} /></a></div>
-        </>}
-        {page === 'ask' && <>
-          <div className="public-callout ask-callout"><CircleHelp size={30} /><h3>Questions will be reviewed before answers are published.</h3><p>The Ask Mind Your Mind service is being prepared. It will provide general educational guidance, not diagnosis, prescriptions or individual treatment plans. We will explain privacy and consent before accepting submissions.</p></div>
-          <div className="public-card-grid"><InfoCard icon={LockKeyhole} title="Privacy first">We intend to offer an anonymous option and collect only the information needed to review a question safely.</InfoCard><InfoCard icon={ShieldCheck} title="Careful moderation">Questions may be edited to remove identifying details and will not be published if they could put someone at risk.</InfoCard><InfoCard icon={HeartHandshake} title="Not an emergency service">If you may be in immediate danger or need urgent care, contact local emergency services or visit an appropriate health facility.</InfoCard></div>
-        </>}
+        {page === 'directory' && <DirectoryPage />}
+        {page === 'ask' && <AskPage />}
         {page === 'resources' && <>
           <div className="public-card-grid"><InfoCard icon={BookOpen} title="A feelings check-in">Ask yourself: What am I feeling? What might I need right now? Is there one safe person I could speak to?</InfoCard><InfoCard icon={Sprout} title="A grounding pause">Notice your feet on the floor. Slowly name a few things you can see, hear and feel around you. Stop if it makes you uncomfortable.</InfoCard><InfoCard icon={MessageCircle} title="Starting a conversation">Try: “I have had a lot on my mind lately. Could you listen for a few minutes? I do not need you to solve it.”</InfoCard><InfoCard icon={Heart} title="A gentle routine">Choose one manageable action for today, such as drinking water, stepping outside or taking a short rest.</InfoCard></div>
           <p className="resource-caution">These ideas are general wellbeing practices, not treatment. They may not suit every person or situation.</p>
