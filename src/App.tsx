@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SitePhoto from './components/SitePhoto'
 import {
   ArrowRight, ArrowUpRight, BookOpen, HeartHandshake, Menu, MessageCircle,
   ShieldCheck, Sparkles, Sprout, UsersRound, X, Brain, HandHeart, Leaf,
@@ -63,7 +64,7 @@ function App() {
           </div>
           <div className="hero-visual">
             <div className="hero-image-wrap">
-              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1100&q=85" alt="A woman smiling gently in natural light" />
+              <SitePhoto slot="home.hero" alt="A person smiling gently in natural light" fallbackUrl="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1100&q=85" />
               <div className="image-wash" />
             </div>
             <div className="floating-note note-top"><span className="floating-icon lavender-icon"><HeartHandshake size={19} /></span><span><strong>You are not alone</strong><small>Support starts with being heard.</small></span></div>
@@ -117,8 +118,8 @@ function App() {
 
         <section className="community-section section-wrap" id="community">
           <div className="community-art">
-            <div className="community-photo photo-one"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=85" alt="Friends spending time together outdoors" /></div>
-            <div className="community-photo photo-two"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=85" alt="A small group having a supportive conversation" /></div>
+            <div className="community-photo photo-one"><SitePhoto slot="home.community.primary" alt="Friends spending time together outdoors" fallbackUrl="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=85" /></div>
+            <div className="community-photo photo-two"><SitePhoto slot="home.community.secondary" alt="A small group having a supportive conversation" fallbackUrl="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=85" /></div>
             <div className="community-quote"><span>“</span><p>Sometimes the bravest thing is allowing someone to stand beside you.</p></div>
             <span className="art-sparkle sparkle-a">✳</span><span className="art-sparkle sparkle-b">✳</span>
           </div>
