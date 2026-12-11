@@ -40,9 +40,12 @@ const links = [
 ]
 
 function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const navLinks = [['/knowledge', 'Knowledge'], ['/support', 'Support'], ['/directory', 'Find help'], ['/stories', 'Stories'], ['/community', 'Community'], ['/faith', 'Faith & wellbeing'], ['/about', 'About'], ['/contact', 'Contact']]
   return <header className="site-header subpage-header">
     <a className="brand" href="/" aria-label="Mind Your Mind home"><span className="brand-mark"><Leaf size={22} /></span><span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span></a>
-    <nav className="main-nav subpage-nav">{links.slice(0, 5).map(([href, label]) => <a href={href} key={href}>{label}</a>)}</nav>
+    <button className="mobile-menu subpage-mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
+    <nav className={menuOpen ? 'main-nav subpage-nav open' : 'main-nav subpage-nav'} aria-label="Main navigation">{navLinks.map(([href, label]) => <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
     <a className="header-cta" href="/support">Find support <ArrowUpRight size={16} /></a>
   </header>
 }
