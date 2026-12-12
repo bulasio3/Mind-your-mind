@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import SitePhoto from './components/SitePhoto'
+import HomepageCollections from './components/HomepageCollections'
 import {
   ArrowRight, ArrowUpRight, BookOpen, HeartHandshake, Menu, MessageCircle,
   ShieldCheck, Sparkles, Sprout, UsersRound, X, Brain, HandHeart, Leaf,
@@ -150,14 +151,7 @@ function App() {
         </section>
 
 
-        <section className="home-answers-section section-wrap" id="answers">
-          <div className="home-answers-heading"><div><span className="eyebrow">REAL QUESTIONS · THOUGHTFUL RESPONSES</span><h2>It is okay to have questions.</h2><p>Explore clear, compassionate answers to questions about mental health, relationships and everyday life.</p></div><a className="text-link" href="/answers">Explore all answers <ArrowUpRight size={16}/></a></div>
-          <div className="home-answer-grid">
-            <a href="/answers/why-feel-overwhelmed"><span>STRESS & EVERYDAY WELLBEING</span><strong>Why can I feel overwhelmed even when nothing seems wrong?</strong><small>Understand how pressures can build up and what small steps may help.</small><b>Read answers <ArrowRight size={14}/></b></a>
-            <a href="/answers/support-a-friend-going-through-difficult-time"><span>RELATIONSHIPS & SUPPORT</span><strong>How can I support a friend who is going through a difficult time?</strong><small>Learn how to listen, offer practical help and respect boundaries.</small><b>Read answers <ArrowRight size={14}/></b></a>
-            <a href="/answers/difference-between-stress-and-anxiety"><span>ANXIETY & MOOD</span><strong>What is the difference between stress and anxiety?</strong><small>Explore two experiences that can overlap but are not exactly the same.</small><b>Read answers <ArrowRight size={14}/></b></a>
-          </div>
-        </section>
+        <HomepageCollections />
         <section className="support-banner">
           <div className="support-banner-inner">
             <div><span className="eyebrow light-eyebrow">WHEN YOU NEED A NEXT STEP</span><h2>Asking for help is<br /><em>a sign of courage.</em></h2><p>Find practical guidance and pathways to appropriate support. You deserve care that respects your needs and your circumstances.</p></div>
