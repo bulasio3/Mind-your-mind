@@ -51,23 +51,32 @@ function App() {
           <span className="brand-mark"><Leaf size={22} strokeWidth={2.2} /></span>
           <span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span>
         </a>
-        <button className="mobile-menu desktop-explore-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)} onMouseEnter={() => setMenuOpen(true)} onFocus={() => setMenuOpen(true)}>
+        <button className="mobile-menu desktop-explore-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
           <span>{menuOpen ? 'Close' : 'Explore'}</span>{menuOpen ? <X size={17} /> : <Menu size={17} />}
         </button>
         <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}>
-          <a href="/knowledge" onClick={closeMenu}>Knowledge centre</a>
-          <a href="/mental-health-tests" onClick={closeMenu}>Mental Health Tests</a>
-          <a href="/featured-reads" onClick={closeMenu}>Featured Reads</a>
-          <a href="/therapy-types" onClick={closeMenu}>Therapy & Treatment Types</a>
-          <a href="/answers" onClick={closeMenu}>Answers</a>
-          <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
-          <a href="/support" onClick={closeMenu}>Support corner</a>
-          <a href="/stories" onClick={closeMenu}>Stories of Hope</a>
-          <a href="/community" onClick={closeMenu}>Community</a>
-          <a href="/faith" onClick={closeMenu}>Faith & wellbeing</a>
-          <a href="/directory" onClick={closeMenu}>Find professional help</a>
-          <a href="/about" onClick={closeMenu}>About us</a>
-          <a href="/contact" onClick={closeMenu}>Contact</a>
+          <div className="nav-group"><strong>Learn</strong>
+            <a href="/knowledge" onClick={closeMenu}>Knowledge centre</a>
+            <a href="/therapy-types" onClick={closeMenu}>Therapy & treatment types</a>
+            <a href="/answers" onClick={closeMenu}>Answers</a>
+            <a href="/featured-reads" onClick={closeMenu}>Featured reads</a>
+            <a href="/mental-health-tests" onClick={closeMenu}>Mental health tests</a>
+          </div>
+          <div className="nav-group"><strong>Get help</strong>
+            <a href="/urgent-help" onClick={closeMenu}>Urgent help</a>
+            <a href="/support" onClick={closeMenu}>Support corner</a>
+            <a href="/directory" onClick={closeMenu}>Find professional help</a>
+            <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
+          </div>
+          <div className="nav-group"><strong>Community</strong>
+            <a href="/community" onClick={closeMenu}>Community</a>
+            <a href="/stories" onClick={closeMenu}>Stories of Hope</a>
+            <a href="/faith" onClick={closeMenu}>Faith & wellbeing</a>
+          </div>
+          <div className="nav-group"><strong>About</strong>
+            <a href="/about" onClick={closeMenu}>About us</a>
+            <a href="/contact" onClick={closeMenu}>Contact</a>
+          </div>
         </nav>
         <a className="header-cta" href="/support">Find support <ArrowUpRight size={16} /></a>
       </header>
@@ -96,8 +105,6 @@ function App() {
           <div className="hero-side-label">HEALING · CONNECTION · HOPE</div>
         </section>
 
-        <HomepageCollections />
-
         <section className="pathways section-wrap" id="support">
           <div className="section-heading centered">
             <span className="eyebrow">START WHERE YOU ARE</span>
@@ -115,6 +122,8 @@ function App() {
             })}
           </div>
         </section>
+
+        <HomepageCollections />
 
         <section className="knowledge-section" id="explore">
           <div className="knowledge-inner section-wrap">
