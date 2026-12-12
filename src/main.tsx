@@ -7,7 +7,7 @@ import PublicPage from './pages/PublicPage'
 import './index.css'
 
 const path = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '')
-const publicRoutes = ['/knowledge', '/support', '/community', '/faith', '/about', '/contact', '/ask', '/directory', '/resources', '/privacy', '/safety', '/disclaimer']
+const publicRoutes = ['/check-in', '/knowledge', '/support', '/community', '/faith', '/about', '/contact', '/ask', '/directory', '/resources', '/privacy', '/safety', '/disclaimer']
 const Page = path === '/admin' ? AdminPage : path === '/stories' ? StoriesPage : publicRoutes.includes(path) ? () => <PublicPage page={path.slice(1) as Parameters<typeof PublicPage>[0]['page']} /> : App
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Page /></React.StrictMode>)
