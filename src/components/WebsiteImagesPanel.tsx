@@ -7,6 +7,7 @@ const placements = [
   { key:'home.hero', label:'Homepage hero photograph', placement:'hero', alt:'People sharing a moment of connection' },
   { key:'home.community.primary', label:'Homepage community — main photo', placement:'section', alt:'Friends spending time together outdoors' },
   { key:'home.community.secondary', label:'Homepage community — second photo', placement:'section', alt:'A small group having a supportive conversation' },
+  { key:'answers.hero', label:'Answers page hero', placement:'hero', alt:'A supportive conversation in a calm setting' },
   { key:'knowledge.hero', label:'Knowledge Centre hero', placement:'hero', alt:'A welcoming mental health learning space' },
   { key:'support.hero', label:'Support Corner hero', placement:'hero', alt:'A supportive conversation' },
   { key:'community.hero', label:'Community page hero', placement:'hero', alt:'People connecting in a supportive community' },
