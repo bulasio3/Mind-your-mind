@@ -30,7 +30,7 @@ create trigger set_support_providers_updated_at before update on public.support_
 for each row execute function public.set_support_provider_updated_at();
 alter table public.support_providers enable row level security;
 revoke all on public.support_providers from anon, authenticated;
-grant select on public.support_providers to anon, authenticated;
+grant select on public.support_providers to authenticated;
 grant insert, update, delete on public.support_providers to authenticated;
 drop policy if exists "Public can read verified published providers" on public.support_providers;
 create policy "Public can read verified published providers" on public.support_providers
@@ -48,3 +48,12 @@ with check (public.is_mind_your_mind_admin() and (status <> 'published' or verif
 drop policy if exists "Admins can delete support providers" on public.support_providers;
 create policy "Admins can delete support providers" on public.support_providers
 for delete to authenticated using (public.is_mind_your_mind_admin());
+
+-- Expose only approved public fields. Internal verification notes and qualification
+-- evidence remain accessible only to authenticated administrators.
+create or replace view public.public_support_providers
+with (security_barrier = true) as
+select id,name,provider_type,description,services,city,district,address,phone,email,website,fees,referral_info,verified_at
+from public.support_providers
+where status = 'published' and verification_status = 'verified';
+grant select on public.public_support_providers to anon, authenticated;
