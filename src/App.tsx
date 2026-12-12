@@ -2,11 +2,12 @@ import { useState } from 'react'
 import type React from 'react'
 import { supabase } from './lib/supabase'
 import SitePhoto from './components/SitePhoto'
+import SocialLinks from './components/SocialLinks'
 import HomepageCollections from './components/HomepageCollections'
 import {
   ArrowRight, ArrowUpRight, BookOpen, HeartHandshake, Menu, MessageCircle,
   ShieldCheck, Sparkles, Sprout, UsersRound, X, Brain, HandHeart, Leaf,
-  ChevronRight, Mail, Instagram, Facebook
+  ChevronRight, Mail
 } from 'lucide-react'
 
 const pathways = [
@@ -202,7 +203,7 @@ function App() {
 
       <footer className="site-footer" id="about">
         <div className="footer-main section-wrap">
-          <div className="footer-brand"><a className="brand brand-light" href="#home"><span className="brand-mark"><Leaf size={22} /></span><span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span></a><p>Creating safe spaces for healing, growth and restoration.</p><div className="social-links"><a href="#contact" aria-label="Instagram"><Instagram size={17} /></a><a href="#contact" aria-label="Facebook"><Facebook size={17} /></a></div></div>
+          <div className="footer-brand"><a className="brand brand-light" href="#home"><span className="brand-mark"><Leaf size={22} /></span><span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span></a><p>Creating safe spaces for healing, growth and restoration.</p><SocialLinks /></div>
           <div className="footer-links"><strong>Explore</strong><a href="/knowledge">Mental health</a><a href="/support">Support corner</a><a href="/community">Community</a><a href="/faith">Faith & wellbeing</a></div>
           <div className="footer-links"><strong>Mind Your Mind</strong><a href="/about">Our story</a><a href="/stories">Stories of Hope</a><a href="/contact">Contact us</a><a href="/ask">Ask a question</a><a href="/directory">Find professional help</a></div>
           <div className="footer-note"><span className="footer-heart"><HeartHandshake size={20} /></span><strong>You matter.</strong><p>Your mental health matters. Your healing matters. You matter.</p></div>
