@@ -43,6 +43,9 @@ export default function SitePhoto({ slot, alt, fallbackUrl, className = '', load
     return () => { active = false }
   }, [slot, alt])
 
+  // A new address (for example the admin-saved photo arriving) gets a fresh try.
+  useEffect(() => { setFailed(false) }, [imageUrl])
+
   // A soft colour block, never a broken image icon or stray caption text.
   if (!imageUrl || failed) return <div className="img-placeholder" role="img" aria-label={imageAlt}><Leaf size={44} strokeWidth={1.5} /></div>
 
