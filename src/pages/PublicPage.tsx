@@ -9,9 +9,10 @@ import SitePhoto from '../components/SitePhoto'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
-type PageKey = 'knowledge' | 'support' | 'community' | 'faith' | 'about' | 'contact' | 'ask' | 'directory' | 'resources' | 'privacy' | 'safety' | 'disclaimer'
+type PageKey = 'check-in' | 'knowledge' | 'support' | 'community' | 'faith' | 'about' | 'contact' | 'ask' | 'directory' | 'resources' | 'privacy' | 'safety' | 'disclaimer'
 
 const pageContent: Record<PageKey, { eyebrow: string; title: string; intro: string }> = {
+  'check-in': { eyebrow: 'A MOMENT FOR YOU', title: 'Pause and check in with yourself.', intro: 'A gentle reflection to help you notice what you may need today. There are no scores, labels or diagnoses, and your answers stay in this page.' },
   knowledge: { eyebrow: 'THE KNOWLEDGE CENTRE', title: 'Understanding mental health starts with a conversation.', intro: 'Explore clear, respectful information about emotional wellbeing, mental health conditions and ways to support yourself or someone you care about.' },
   support: { eyebrow: 'SUPPORT CORNER', title: 'You do not have to work everything out alone.', intro: 'Find gentle first steps, practical ways to care for yourself and guidance on when and how to seek professional support.' },
   community: { eyebrow: 'CONNECTION & BELONGING', title: 'A place to feel heard, respected and less alone.', intro: 'We believe supportive connection matters. Our community spaces are being developed carefully, with wellbeing, privacy and safeguarding at the centre.' },
@@ -116,6 +117,45 @@ function AskPage() {
   </>
 }
 
+
+function WellbeingCheckIn() {
+  const [feeling, setFeeling] = useState('')
+  const [pressure, setPressure] = useState('')
+  const [need, setNeed] = useState('')
+  const [showReflection, setShowReflection] = useState(false)
+  const complete = Boolean(feeling && pressure && need)
+  const feelingText: Record<string, string> = {
+    steady: 'You are feeling fairly steady right now. It is okay to appreciate that, while still making room for rest and support.',
+    mixed: 'You are carrying a mix of feelings. You do not have to sort them all out at once; noticing them is already a useful first step.',
+    low: 'Things may feel heavy at the moment. Try to be gentle with yourself and consider reaching out to someone you trust.',
+    unsure: 'It can be difficult to name what is happening inside. You do not need to force an answer; give yourself time and space.'
+  }
+  const needText: Record<string, string> = {
+    rest: 'A little rest or a quieter moment may help. Choose something manageable and give yourself permission to pause.',
+    listen: 'A supportive conversation may help. You could ask someone you trust to listen without trying to fix everything.',
+    practical: 'One practical next step may feel more manageable than the whole problem. Pick something small you can do today.',
+    professional: 'You may want to speak with a qualified health or mental-health professional, especially if this has been persistent or is affecting daily life.'
+  }
+  return <section className="wellbeing-checkin">
+    <div className="checkin-intro"><span className="eyebrow">A PRIVATE, GENTLE REFLECTION</span><h2>How are things for you today?</h2><p>Take a breath and choose what feels closest. You can skip this at any time. Nothing is stored or sent.</p></div>
+    <div className="checkin-question"><span className="checkin-step">01</span><div><h3>How would you describe how you feel right now?</h3><p>There is no right answer. Choose the closest fit.</p></div></div>
+    <div className="checkin-options">
+      {[[ 'steady','Mostly steady' ],[ 'mixed','A mix of feelings' ],[ 'low','Low or overwhelmed' ],[ 'unsure','Not sure yet' ]].map(([value,label])=><button type="button" key={value} className={feeling===value?'selected':''} onClick={()=>{setFeeling(value);setShowReflection(false)}} aria-pressed={feeling===value}>{label}</button>)}
+    </div>
+    <div className="checkin-question"><span className="checkin-step">02</span><div><h3>How much is weighing on you?</h3><p>Think about what feels manageable today.</p></div></div>
+    <div className="checkin-options">
+      {[[ 'light','A little' ],[ 'some','Some things' ],[ 'a-lot','Quite a lot' ],[ 'unsure','Hard to tell' ]].map(([value,label])=><button type="button" key={value} className={pressure===value?'selected':''} onClick={()=>{setPressure(value);setShowReflection(false)}} aria-pressed={pressure===value}>{label}</button>)}
+    </div>
+    <div className="checkin-question"><span className="checkin-step">03</span><div><h3>What might help most right now?</h3><p>Choose what you feel you need — not what you think you should need.</p></div></div>
+    <div className="checkin-options">
+      {[[ 'rest','Rest or quiet time' ],[ 'listen','Someone to listen' ],[ 'practical','Practical help with something' ],[ 'professional','Professional support' ]].map(([value,label])=><button type="button" key={value} className={need===value?'selected':''} onClick={()=>{setNeed(value);setShowReflection(false)}} aria-pressed={need===value}>{label}</button>)}
+    </div>
+    <div className="checkin-actions"><button type="button" className="button button-primary" disabled={!complete} onClick={()=>setShowReflection(true)}>See my reflection <ArrowRight size={16}/></button><button type="button" className="checkin-reset" onClick={()=>{setFeeling('');setPressure('');setNeed('');setShowReflection(false)}}>Start again</button></div>
+    {showReflection && <div className="checkin-reflection" aria-live="polite"><span className="eyebrow">A GENTLE NEXT STEP</span><h3>Thank you for taking this moment.</h3><p>{feelingText[feeling]}</p><p>{needText[need]}</p><p className="checkin-pressure-note">{pressure==='a-lot'?'Because a lot feels heavy right now, consider making your next step small and asking someone supportive to stay connected.':pressure==='some'?'You may find it helpful to choose one thing to focus on, rather than carrying everything at once.':'There is no need to solve everything today. Notice what helps you feel supported.'}</p><a className="text-link" href={need==='professional'?'/directory':'/support'}>{need==='professional'?'Explore professional support':'Explore practical support'} <ArrowUpRight size={15}/></a></div>}
+    <div className="gentle-note"><ShieldCheck/><p><strong>Important:</strong> This reflection is not a mental-health test and cannot identify or rule out a condition. If distress persists, affects daily life or worries you, consider speaking with a qualified professional. If you or someone else is in immediate danger, seek urgent help from a nearby health facility or appropriate local emergency service.</p></div>
+  </section>
+}
+
 function KnowledgeCentre() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All topics')
@@ -177,6 +217,7 @@ export default function PublicPage({ page }: { page: PageKey }) {
     <main>
       <section className="public-hero"><div className="public-hero-copy"><a className="back-home" href="/"><ArrowLeft size={15} /> Back to home</a><span className="eyebrow">{data.eyebrow}</span><h1>{data.title}</h1><p>{data.intro}</p><div className="public-hero-actions"><a className="button button-primary" href="/support">Explore support <ArrowRight size={16} /></a><a className="button button-secondary" href="/knowledge">Learn more</a></div></div><div className="public-hero-image"><SitePhoto slot={`${page}.hero`} alt={`${data.eyebrow.toLowerCase()} supporting photograph`} fallbackUrl="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85" /></div></section>
       <div className="public-content section-wrap">
+        {page === 'check-in' && <WellbeingCheckIn />}
         {page === 'knowledge' && <KnowledgeCentre />}
 
         {page === 'support' && <SupportCorner />}
