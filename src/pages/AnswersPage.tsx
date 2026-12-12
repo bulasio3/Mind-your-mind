@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react'
-import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,MessageCircle,Search,ShieldCheck} from 'lucide-react'
+import {ArrowLeft,ArrowRight,ArrowUpRight,MessageCircle,Search,ShieldCheck} from 'lucide-react'
 import {supabase} from '../lib/supabase'
 import SitePhoto from '../components/SitePhoto'
 import type {ReactNode} from 'react'
