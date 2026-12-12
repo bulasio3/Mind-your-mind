@@ -34,10 +34,10 @@ function App() {
           <span className="brand-mark"><Leaf size={22} strokeWidth={2.2} /></span>
           <span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span>
         </a>
-        <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X /> : <Menu />}
+        <button className="mobile-menu desktop-explore-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+          <span>{menuOpen ? 'Close' : 'Explore'}</span>{menuOpen ? <X size={17} /> : <Menu size={17} />}
         </button>
-        <nav className={menuOpen ? 'main-nav open' : 'main-nav'}>
+        <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}>
           <a href="/knowledge" onClick={closeMenu}>Knowledge centre</a>
           <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
           <a href="/support" onClick={closeMenu}>Support corner</a>
