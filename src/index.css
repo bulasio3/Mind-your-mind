@@ -489,3 +489,70 @@ body { color:#302c36; }
 .application-admin-actions button { margin-left:auto; border:0; background:transparent; color:#8b3f49; cursor:pointer; }
 .application-admin-card>small { color:#5d5864; font-size:13px !important; }
 @media(max-width:650px) { .application-fields { grid-template-columns:1fr; } .provider-application-form { padding:18px; } .application-admin-top { flex-direction:column; } }
+
+
+/* Compact desktop navigation: keep the main header calm and group links in an Explore panel. */
+.site-header { position: relative; }
+.desktop-explore-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid #E7E1EB;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.main-nav {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 3px);
+  right: 34px;
+  width: min(620px, calc(100vw - 68px));
+  padding: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid #EEE9F1;
+  border-radius: 13px;
+  box-shadow: 0 18px 48px #34313d1c;
+}
+.main-nav.open { display: grid; }
+.main-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: normal;
+  color: #514C59;
+}
+.main-nav a:hover { background: #F5F1F8; color: var(--lavender); }
+@media (max-width: 1050px) and (min-width: 801px) {
+  .main-nav { right: 24px; width: min(570px, calc(100vw - 48px)); }
+}
+@media (max-width: 800px) {
+  .desktop-explore-toggle { display: inline-flex; }
+  .main-nav {
+    display: none;
+    top: calc(100% - 1px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+    padding: 16px;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    border-radius: 0 0 12px 12px;
+  }
+  .main-nav.open { display: grid; }
+  .main-nav a { min-height: 42px; font-size: 13px; }
+}
