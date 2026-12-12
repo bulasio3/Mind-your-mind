@@ -100,7 +100,7 @@ function DirectoryPage() {
  <div className="directory-verification"><ShieldCheck size={22}/><div><strong>What “verified” means here</strong><p>An administrator has reviewed available qualification or registration information and checked the public contact details before publication. This is not a guarantee of treatment outcomes or a substitute for asking questions about suitability, fees and scope of practice.</p></div></div>
  <div className="directory-service-heading"><span className="eyebrow">UNDERSTANDING YOUR OPTIONS</span><h2>What kind of support might be relevant?</h2><p>These categories help explain the different services people may look for. They are educational descriptions, not provider listings.</p></div>
  <div className="directory-service-grid">{services.map(s=>{const Icon=s.icon;return <article className="directory-service-card" key={s.title}><span className="public-card-icon"><Icon size={22}/></span><h3>{s.title}</h3><p>{s.desc}</p><div className="directory-question"><strong>What to check</strong><span>{s.ask}</span></div></article>})}</div>
- <div className="public-callout"><h3>Know a service we should review?</h3><p>Contact Mind Your Mind with a provider or organisation suggestion. We will review information before any public listing is created.</p><a className="text-link" href="/contact">Contact our team <ArrowUpRight size={15}/></a></div>
+ <div className="public-callout"><h3>Are you a mental health professional or support organisation?</h3><p>Submit your service details for review. Applications are private, and no listing is published until our team completes its checks.</p><a className="text-link" href="/apply-to-list">Apply to be considered for the directory <ArrowUpRight size={15}/></a></div>
  </>
 }
 function AskPage() {
