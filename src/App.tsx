@@ -29,12 +29,12 @@ function App() {
 
   return (
     <div className="site-shell">
-      <header className="site-header">
+      <header className="site-header" onMouseLeave={closeMenu}>
         <a className="brand" href="#home" aria-label="Mind Your Mind home" onClick={closeMenu}>
           <span className="brand-mark"><Leaf size={22} strokeWidth={2.2} /></span>
           <span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span>
         </a>
-        <button className="mobile-menu desktop-explore-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+        <button className="mobile-menu desktop-explore-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)} onMouseEnter={() => setMenuOpen(true)} onFocus={() => setMenuOpen(true)}>
           <span>{menuOpen ? 'Close' : 'Explore'}</span>{menuOpen ? <X size={17} /> : <Menu size={17} />}
         </button>
         <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}>
