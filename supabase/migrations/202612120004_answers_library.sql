@@ -1,0 +1,48 @@
+create table if not exists public.answers (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(title) between 8 and 180),
+  slug text not null unique,
+  category text not null,
+  excerpt text not null check (char_length(excerpt) between 10 and 320),
+  answer_content text not null,
+  author_label text not null default 'Mind Your Mind editorial team',
+  author_credentials text not null default '',
+  reviewer_label text not null default '',
+  reviewer_credentials text not null default '',
+  status text not null default 'draft' check (status in ('draft','published')),
+  sort_order integer not null default 0,
+  published_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create or replace function public.set_answer_updated_at()
+returns trigger language plpgsql set search_path='' as $$
+begin new.updated_at=now(); return new; end; $$;
+drop trigger if exists set_answers_updated_at on public.answers;
+create trigger set_answers_updated_at before update on public.answers
+for each row execute function public.set_answer_updated_at();
+alter table public.answers enable row level security;
+revoke all on public.answers from anon, authenticated;
+grant select on public.answers to anon, authenticated;
+grant insert, update, delete on public.answers to authenticated;
+drop policy if exists "Public can read published answers" on public.answers;
+create policy "Public can read published answers" on public.answers for select to anon, authenticated
+using (status='published' or public.is_mind_your_mind_admin());
+drop policy if exists "Admins can insert answers" on public.answers;
+create policy "Admins can insert answers" on public.answers for insert to authenticated
+with check (public.is_mind_your_mind_admin());
+drop policy if exists "Admins can update answers" on public.answers;
+create policy "Admins can update answers" on public.answers for update to authenticated
+using (public.is_mind_your_mind_admin()) with check (public.is_mind_your_mind_admin());
+drop policy if exists "Admins can delete answers" on public.answers;
+create policy "Admins can delete answers" on public.answers for delete to authenticated
+using (public.is_mind_your_mind_admin());
+
+insert into public.answers(title,slug,category,excerpt,answer_content,author_label,status,sort_order) values
+('Why can I feel overwhelmed even when nothing seems wrong?','why-feel-overwhelmed','Stress & everyday wellbeing','Feeling overwhelmed can happen even when there is no single obvious problem. Stress can build up from many small demands, uncertainty, tiredness or responsibilities.','Feeling overwhelmed does not mean you are weak or that your feelings are not valid. Sometimes several pressures accumulate gradually: school or work demands, money worries, family responsibilities, relationship concerns, poor sleep or not having enough time to recover.\n\nYou might notice difficulty concentrating, irritability, tension, tearfulness, racing thoughts or wanting to withdraw. These experiences can have different causes and are not enough on their own to identify a mental health condition.\n\nTry choosing one small, manageable next step. It may help to pause, take a few steady breaths, write down what is demanding your attention, and decide what can wait. If it feels safe, tell someone you trust what has been difficult.\n\nIf the feeling continues, becomes intense or affects daily life, consider speaking with a qualified counsellor or health professional. You deserve support before things reach a breaking point.','Mind Your Mind editorial team','published',1),
+('How can I support a friend who is going through a difficult time?','support-a-friend-going-through-difficult-time','Relationships & support','Listening without judgement, asking what would help and respecting your friend’s choices can make support feel safer and more meaningful.','Start by making time to listen. You could say, “I have noticed things seem difficult lately. Would you like to talk, or would another kind of support help?” Let your friend guide how much they want to share.\n\nTry not to rush into advice, compare their experience with someone else’s or promise that everything will be fine. Acknowledge what they say and ask what practical help they would welcome. This might mean accompanying them to seek support, helping with an everyday task or checking in later.\n\nYou do not have to solve everything yourself. Encourage professional support when distress is persistent, overwhelming or affecting everyday life. If you believe someone is in immediate danger, stay with them if it is safe and help them reach urgent local health or emergency support.\n\nRemember to look after your own wellbeing too. Being supportive does not mean carrying more than you can manage.','Mind Your Mind editorial team','published',2),
+('What is the difference between stress and anxiety?','difference-between-stress-and-anxiety','Anxiety & mood','Stress is often connected to a pressure or demand, while anxiety can continue as worry or fear even when the immediate situation has passed.','Stress is a response to demands or challenges. It may arise around exams, work, family responsibilities, financial pressure or a difficult event. Stress can affect the body, thoughts, emotions and behaviour.\n\nAnxiety involves worry, fear or apprehension. It can be a normal response to uncertainty, but for some people it becomes frequent, difficult to control or starts interfering with everyday activities. Stress and anxiety can overlap: ongoing stress may contribute to anxiety, and anxiety can make stressful situations feel harder to manage.\n\nNot every experience of stress or anxiety means someone has a mental health condition. The duration, intensity and impact on daily life matter.\n\nIf worry or tension is persistent, affecting sleep, relationships, study or work, a qualified health professional can help you understand what is happening and discuss appropriate support.','Mind Your Mind editorial team','published',3),
+('When might talking to a counsellor be helpful?','when-to-talk-to-a-counsellor','Finding support','You do not need to wait until things feel unbearable. Counselling may offer a confidential, structured space to talk through concerns and consider next steps.','People seek counselling for many reasons. You might be dealing with grief, relationship difficulties, stress, changes in mood, family concerns, a major life transition or simply wanting to understand yourself better.\n\nA counsellor can listen, help you explore patterns and work with you on goals or coping strategies. The approach depends on your needs, the counsellor’s training and the kind of service offered. You can ask about qualifications, experience, fees, confidentiality and what to expect before beginning.\n\nCounselling is not a sign of failure, and you do not need to have a diagnosis to ask about it. If you are unsure where to start, consider speaking with a trusted health professional or exploring verified support options.\n\nIf you are at immediate risk of harm, a routine counselling appointment may not be enough; seek urgent help from a nearby health facility or appropriate emergency service.','Mind Your Mind editorial team','published',4),
+('How can I set healthy boundaries with people close to me?','setting-healthy-boundaries','Relationships & support','Boundaries help communicate what feels manageable, safe and respectful in relationships. They can be expressed calmly and adjusted as circumstances change.','A boundary is a way of communicating your needs, limits and choices. It might involve how you want to be spoken to, how much time you can give, what information you keep private or what behaviour you are not comfortable accepting.\n\nTry to be clear and specific. For example: “I want to talk about this, but I cannot continue while we are shouting. Let us take a break and return to it later.” You can explain your boundary without needing to justify every detail.\n\nOther people may need time to adjust, and not everyone will agree. A boundary is about what you will do to care for your wellbeing, rather than controlling another person.\n\nIf setting a boundary could put you at risk, prioritise safety and seek advice from a trusted person or appropriate support service. A qualified counsellor may also help you plan difficult conversations.','Mind Your Mind editorial team','published',5),
+('What can I do when grief comes in waves?','what-to-do-when-grief-comes-in-waves','Grief & loss','Grief can change from day to day. Difficult moments may return unexpectedly, and there is no single timetable for adjusting to a loss.','Grief is a personal response to losing someone or something important. It may include sadness, anger, guilt, numbness, relief, confusion or changes in sleep and concentration. Feelings can come and go, sometimes triggered by memories, places, dates or everyday experiences.\n\nThere is no correct schedule for grief. You may find it helpful to talk with someone you trust, keep gentle routines, remember the person in a way that feels meaningful, or accept practical help. Try not to judge yourself for having a difficult day after a period that felt easier.\n\nIf grief feels unbearable, remains intensely disruptive or you feel unable to manage everyday needs, consider speaking with a qualified counsellor or health professional. If you feel at risk of harming yourself, seek urgent local support.','Mind Your Mind editorial team','published',6)
+on conflict(slug) do nothing;
