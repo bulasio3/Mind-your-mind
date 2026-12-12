@@ -39,6 +39,7 @@ function App() {
         </button>
         <nav className={menuOpen ? 'main-nav open' : 'main-nav'}>
           <a href="/knowledge" onClick={closeMenu}>Knowledge centre</a>
+          <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
           <a href="/support" onClick={closeMenu}>Support corner</a>
           <a href="/stories" onClick={closeMenu}>Stories of Hope</a>
           <a href="/community" onClick={closeMenu}>Community</a>
@@ -58,6 +59,7 @@ function App() {
             <p className="hero-lead">Whatever you are going through, you do not have to go through it alone. Find understanding, support and hope — one step at a time.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="/knowledge">Explore mental health <ArrowRight size={17} /></a>
+              <a className="button button-secondary" href="/check-in">Take a wellbeing check-in</a>
               <a className="button button-secondary" href="/support">I need support</a>
             </div>
             <div className="hero-note"><span className="note-icon"><ShieldCheck size={17} /></span><span>A welcoming space built on compassion, dignity and respect.</span></div>
