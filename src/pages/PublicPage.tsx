@@ -4,7 +4,8 @@ import {
   LockKeyhole, Leaf, Heart, Sparkles
 } from 'lucide-react'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { supabase, type KnowledgeTopic } from '../lib/supabase'
 import SitePhoto from '../components/SitePhoto'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
@@ -156,61 +157,19 @@ function WellbeingCheckIn() {
   </section>
 }
 
-function KnowledgeCentre() {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('All topics')
-  const [selectedTitle, setSelectedTitle] = useState<string | null>(null)
-  const categories = ['All topics', 'Everyday wellbeing', 'Mental health', 'Family & development', 'Relationships', 'Recovery & support']
-  const topicCategories = [
-    'Everyday wellbeing', 'Mental health', 'Mental health',
-    'Family & development', 'Recovery & support', 'Relationships',
-  ]
-  const filtered = topics.map((topic, index) => ({ ...topic, category: topicCategories[index] }))
-    .filter(topic => {
-      const matchesCategory = category === 'All topics' || topic.category === category
-      const term = search.trim().toLowerCase()
-      const matchesSearch = !term || [topic.title, topic.desc, topic.overview, topic.signs, topic.factors, topic.support].join(' ').toLowerCase().includes(term)
-      return matchesCategory && matchesSearch
-    })
-  const active = topics.find(topic => topic.title === selectedTitle) ?? null
-
-  return <>
-    <div className="knowledge-welcome">
-      <div className="knowledge-welcome-copy">
-        <span className="eyebrow">LEARN AT YOUR OWN PACE</span>
-        <h2>Knowledge can make the next step feel clearer.</h2>
-        <p>Explore practical, compassionate guides to mental health and everyday wellbeing. Search for a subject or browse by topic — there is no test and no pressure to know where to begin.</p>
-      </div>
-      <div className="knowledge-reading-note"><BookOpen size={23}/><strong>Start with what matters to you.</strong><span>Each guide is written in clear language and can be explored at your own pace.</span></div>
-    </div>
-    <div className="knowledge-library-tools">
-      <label className="knowledge-search"><span className="sr-only">Search knowledge guides</span><input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search topics, experiences or support..." /><span aria-hidden="true">⌕</span></label>
-      <div className="knowledge-category-filters" aria-label="Filter knowledge topics">
-        {categories.map(item => <button type="button" key={item} className={category === item ? 'selected' : ''} onClick={() => { setCategory(item); setSelectedTitle(null) }}>{item}</button>)}
-      </div>
-      <div className="knowledge-results-line"><span>{filtered.length} {filtered.length === 1 ? 'guide' : 'guides'} to explore</span>{(search || category !== 'All topics') && <button type="button" onClick={() => { setSearch(''); setCategory('All topics'); setSelectedTitle(null) }}>Clear filters</button>}</div>
-    </div>
-    {filtered.length > 0 ? <div className="knowledge-topic-grid">
-      {filtered.map(topic => { const Icon = topic.icon; const isSelected = selectedTitle === topic.title; return <button type="button" className={isSelected ? 'knowledge-topic-card active' : 'knowledge-topic-card'} key={topic.title} onClick={() => setSelectedTitle(isSelected ? null : topic.title)} aria-expanded={isSelected}>
-        <span className="knowledge-card-topline"><span className="public-card-icon"><Icon size={22} /></span><small>{topic.category}</small></span>
-        <strong>{topic.title}</strong><small className="knowledge-card-description">{topic.desc}</small>
-        <span className="knowledge-topic-link">{isSelected ? 'Close guide' : 'Read this guide'} <ArrowRight size={14} /></span>
-      </button> })}
-    </div> : <div className="knowledge-empty"><BookOpen size={25}/><strong>No guides match that search.</strong><p>Try a different word or clear the filters to browse all topics.</p><button type="button" onClick={() => { setSearch(''); setCategory('All topics') }}>Show all guides</button></div>}
-    {active && <section className="knowledge-detail knowledge-reading-view" aria-live="polite">
-      <div className="knowledge-reading-toolbar"><span className="eyebrow">KNOWLEDGE GUIDE · READ AT YOUR OWN PACE</span><button type="button" onClick={() => setSelectedTitle(null)}>Close guide <span aria-hidden="true">×</span></button></div>
-      <div className="knowledge-detail-heading"><h2>{active.title}</h2><p>{active.overview}</p></div>
-      <div className="knowledge-detail-grid">
-        <article><span>01 · UNDERSTANDING</span><h3>What someone might experience</h3><p>{active.signs}</p></article>
-        <article><span>02 · CONTEXT</span><h3>What can contribute?</h3><p>{active.factors}</p></article>
-        <article><span>03 · NEXT STEPS</span><h3>Finding support</h3><p>{active.support}</p></article>
-      </div>
-      <div className="knowledge-detail-actions"><a className="button button-primary" href="/support">Explore practical support <ArrowRight size={15} /></a><a className="text-link" href="/directory">Understand professional support options <ArrowUpRight size={15} /></a></div>
-    </section>}
-    <div className="gentle-note"><ShieldCheck /><p><strong>A note about diagnosis:</strong> Reading about a topic cannot tell you whether you or another person has a condition. A qualified health professional can discuss concerns, assessment and appropriate care. If someone may be in immediate danger, seek urgent local help.</p></div>
-  </>
+const topicIcons:Record<string,LucideIcon>={Heart,Brain,Sparkles,Sprout,HeartHandshake,UsersRound,BookOpen,ShieldCheck}
+function KnowledgeCentre(){
+ const [search,setSearch]=useState(''),[category,setCategory]=useState('All topics'),[selectedId,setSelectedId]=useState<string|null>(null),[items,setItems]=useState<KnowledgeTopic[]>([]),[loading,setLoading]=useState(Boolean(supabase)),[loadError,setLoadError]=useState('')
+ useEffect(()=>{if(!supabase){setLoading(false);return}let live=true;void supabase.from('knowledge_topics').select('*').eq('status','published').order('sort_order').order('created_at').then(({data,error})=>{if(!live)return;if(error)setLoadError('Knowledge guides could not be loaded right now.');else setItems((data??[]) as KnowledgeTopic[]);setLoading(false)});return()=>{live=false}},[])
+ const topics=items.map(t=>({...t,icon:topicIcons[t.icon]??BookOpen})),categories=['All topics',...Array.from(new Set(topics.map(t=>t.category))).sort()]
+ const filtered=topics.filter(t=>(category==='All topics'||t.category===category)&&(!search.trim()||[t.title,t.description,t.overview,t.signs,t.factors,t.support].join(' ').toLowerCase().includes(search.trim().toLowerCase())))
+ const active=topics.find(t=>t.id===selectedId)??null
+ return <><div className="knowledge-welcome"><div className="knowledge-welcome-copy"><span className="eyebrow">LEARN AT YOUR OWN PACE</span><h2>Knowledge can make the next step feel clearer.</h2><p>Explore practical, compassionate guides to mental health and everyday wellbeing. Search for a subject or browse by topic — there is no test and no pressure to know where to begin.</p></div><div className="knowledge-reading-note"><BookOpen size={23}/><strong>Start with what matters to you.</strong><span>Each guide is written in clear language and can be explored at your own pace.</span></div></div>
+ <div className="knowledge-library-tools"><label className="knowledge-search"><span className="sr-only">Search knowledge guides</span><input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search topics, experiences or support..."/><span aria-hidden="true">⌕</span></label><div className="knowledge-category-filters" aria-label="Filter knowledge topics">{categories.map(x=><button type="button" key={x} className={category===x?'selected':''} onClick={()=>{setCategory(x);setSelectedId(null)}}>{x}</button>)}</div><div className="knowledge-results-line"><span>{filtered.length} {filtered.length===1?'guide':'guides'} to explore</span>{(search||category!=='All topics')&&<button type="button" onClick={()=>{setSearch('');setCategory('All topics');setSelectedId(null)}}>Clear filters</button>}</div></div>
+ {loading?<div className="knowledge-empty"><BookOpen/><strong>Loading knowledge guides…</strong></div>:loadError?<div className="knowledge-empty"><BookOpen/><strong>Knowledge guides are temporarily unavailable.</strong><p>Please try again later.</p></div>:filtered.length?<div className="knowledge-topic-grid">{filtered.map(t=>{const Icon=t.icon,open=selectedId===t.id;return <button type="button" className={open?'knowledge-topic-card active':'knowledge-topic-card'} key={t.id} onClick={()=>setSelectedId(open?null:t.id)} aria-expanded={open}><span className="knowledge-card-topline"><span className="public-card-icon"><Icon size={22}/></span><small>{t.category}</small></span><strong>{t.title}</strong><small className="knowledge-card-description">{t.description}</small><span className="knowledge-topic-link">{open?'Close guide':'Read this guide'} <ArrowRight size={14}/></span></button>})}</div>:<div className="knowledge-empty"><BookOpen/><strong>{search||category!=='All topics'?'No guides match that search.':'New guides are on the way.'}</strong><p>{search||category!=='All topics'?'Try a different word or clear the filters.':'Our team is preparing helpful learning topics. Please check back soon.'}</p>{(search||category!=='All topics')&&<button type="button" onClick={()=>{setSearch('');setCategory('All topics')}}>Show all guides</button>}</div>}
+ {active&&<section className="knowledge-detail knowledge-reading-view" aria-live="polite"><div className="knowledge-reading-toolbar"><span className="eyebrow">KNOWLEDGE GUIDE · READ AT YOUR OWN PACE</span><button type="button" onClick={()=>setSelectedId(null)}>Close guide <span aria-hidden="true">×</span></button></div><div className="knowledge-detail-heading"><h2>{active.title}</h2><p>{active.overview}</p></div><div className="knowledge-detail-grid"><article><span>01 · UNDERSTANDING</span><h3>What someone might experience</h3><p>{active.signs}</p></article><article><span>02 · CONTEXT</span><h3>What can contribute?</h3><p>{active.factors}</p></article><article><span>03 · NEXT STEPS</span><h3>Finding support</h3><p>{active.support}</p></article></div><div className="knowledge-detail-actions"><a className="button button-primary" href="/support">Explore practical support <ArrowRight size={15}/></a><a className="text-link" href="/directory">Understand professional support options <ArrowUpRight size={15}/></a></div></section>}
+ <div className="gentle-note"><ShieldCheck/><p><strong>A note about diagnosis:</strong> Reading about a topic cannot tell you whether you or another person has a condition. A qualified health professional can discuss concerns, assessment and appropriate care. If someone may be in immediate danger, seek urgent local help.</p></div></>
 }
-
 export default function PublicPage({ page }: { page: PageKey }) {
   const data = pageContent[page]
   return <div className="site-shell public-page"><SiteHeader />
