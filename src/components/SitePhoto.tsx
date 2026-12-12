@@ -34,7 +34,7 @@ export default function SitePhoto({ slot, alt, fallbackUrl, className = '', load
       const savedUrl = data?.image_url?.trim()
       if (!savedUrl) return
       setImageUrl(savedUrl)
-      setImageAlt(data.alt_text?.trim() || alt)
+      setImageAlt(data?.alt_text?.trim() || alt)
       setUsingFallback(false)
     }
     void load()
