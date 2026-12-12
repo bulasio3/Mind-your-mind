@@ -73,7 +73,9 @@ export default function WebsiteImagesPanel({ userId }: { userId:string }) {
       if(saveError)throw saveError
       await refresh()
       setFile(null)
-      setNotice('Image saved and published. The public page will now use this image.')
+      const loads=await new Promise<boolean>(res=>{const t=new Image();t.onload=()=>res(true);t.onerror=()=>res(false);t.src=imageUrl})
+      if(loads)setNotice('Image saved and published. It loads correctly, so the public page will now use it.')
+      else setError('Saved, but this image would not load from its web address, so visitors will not see it. Upload the file directly instead of pasting a link, or check that the link opens only the image.')
     }catch(e){setError(e instanceof Error?e.message:'Unable to save this image.')}
     finally{setBusy(false)}
   }
