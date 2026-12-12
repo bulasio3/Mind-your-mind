@@ -3,7 +3,8 @@ import { supabase } from '../lib/supabase'
 import { CONTACT_KEY, emptyContact, type Contact } from '../lib/contact'
 
 const fields: [keyof Contact, string, string][] = [
-  ['email', 'Email', 'email'], ['phone', 'Phone', 'tel'], ['whatsapp', 'WhatsApp number with country code', 'tel'],
+  ['email', 'Email', 'email'], ['phone', 'Telephone', 'tel'], ['whatsapp', 'WhatsApp number with country code', 'tel'],
+  ['whatsappMessage', 'WhatsApp starting message (optional, shown when someone taps the WhatsApp button)', 'text'],
   ['address', 'Address', 'text'], ['hours', 'Opening hours', 'text'],
   ['facebook', 'Facebook page link (https://)', 'url'], ['instagram', 'Instagram link (https://)', 'url']
 ]
@@ -29,6 +30,7 @@ export default function ContactPanel({ userId }: { userId: string }) {
     <div className="list-heading"><div><h2>Contact details</h2><p>These are public. Leave a box empty to hide it.</p></div></div>
     <form className="story-editor" onSubmit={save}>
       {fields.map(([key, label, type]) => <label key={key}>{label}<input type={type} value={draft[key]} onChange={e => setDraft({ ...draft, [key]: e.target.value })} /></label>)}
+      {draft.whatsapp && (draft.whatsapp.trim().startsWith('0') || !draft.whatsapp.trim().startsWith('+')) && <p className="admin-notice">WhatsApp needs the country code to open the right chat, for example +256 7XX XXX XXX. A number starting with 0 will not work.</p>}
       {message && <p className="admin-notice">{message}</p>}
       <button className="button button-primary" disabled={!ready}>Save contact details</button>
     </form>

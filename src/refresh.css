@@ -79,3 +79,12 @@ input,select,textarea{font-size:16px!important}
 
 .urgent-help-link{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#A04450;color:#fff;font-size:14px;font-weight:700;text-decoration:none;border:2px solid #fff;box-shadow:0 6px 18px #0003}
 .urgent-help-link:focus-visible{outline:3px solid #285D60;outline-offset:3px}
+
+.contact-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 8px}
+.contact-action{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#fff;border:1px solid #e6e0d6;border-radius:14px;color:var(--ink,#34313D);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.contact-action:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0001}
+.contact-action:focus-visible{outline:3px solid #285D60;outline-offset:3px}
+.contact-action strong{display:block;font-size:16px}.contact-action small{display:block;font-size:14px;color:#716b78;margin-top:2px;overflow-wrap:anywhere}
+.contact-icon{width:46px;height:46px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;color:#fff}
+.contact-action.whatsapp .contact-icon{background:#25D366}.contact-action.phone .contact-icon{background:#285D60}.contact-action.email .contact-icon{background:#6B5B95}
+@media(prefers-reduced-motion:reduce){.contact-action{transition:none}}
