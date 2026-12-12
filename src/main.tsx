@@ -8,6 +8,7 @@ import ProviderApplicationPage from './pages/ProviderApplicationPage'
 import AnswersPage from './pages/AnswersPage'
 import ResourcesPage from './pages/ResourcesPage'
 import './index.css'
+import './refresh.css'
 
 const path = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '')
 const publicRoutes = ['/check-in', '/knowledge', '/support', '/community', '/faith', '/about', '/contact', '/ask', '/directory', '/resources', '/privacy', '/safety', '/disclaimer']

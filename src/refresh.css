@@ -1,0 +1,54 @@
+/* Design refresh. Loaded after index.css; delete the import in main.tsx to undo. */
+:root{--paper:#FBF9F5;--line:#E4DDE9;--muted:#5F5A68;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif}
+:root,body{font-family:var(--body);background:var(--paper)}
+h1,h2,h3,h4,.brand-copy strong{font-family:var(--display)!important;text-wrap:balance}
+h1,h2{letter-spacing:-.025em!important}
+h1 em,h2 em{color:inherit}
+p{text-wrap:pretty}
+.site-header{background:transparent}
+:is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Quieter labels, no all-caps tracking */
+.eyebrow,.brand-copy small{letter-spacing:.02em;text-transform:lowercase}
+.eyebrow{display:block;font-size:15px;font-weight:700}
+.eyebrow::first-letter{text-transform:uppercase}
+.eyebrow-line,.hero-side-label,.hero-orbit,.art-sparkle,.faith-leaf,.topic-number{display:none}
+
+/* Buttons */
+.button,.header-cta{border-radius:999px;min-height:48px}
+.button:hover{transform:none}
+.button-primary,.header-cta{background:var(--teal)}
+.button-primary:hover,.header-cta:hover{background:#1F4A4C}
+
+/* Hero: a sheltering arch is the one signature shape */
+.hero{max-width:1240px;grid-template-columns:1.1fr .9fr;gap:64px;padding-top:32px}
+.hero:before{display:none}
+.hero-copy{max-width:600px}
+.hero h1{font-size:clamp(32px,4.3vw,56px);line-height:1.04;margin:16px 0 22px}
+.hero h1 em{color:var(--lavender)}
+.hero-lead{font-size:19px;line-height:1.65;color:var(--muted)}
+.hero-image-wrap{border-radius:999px 999px 24px 24px!important;overflow:hidden;box-shadow:0 0 0 12px var(--soft-lavender)}
+.image-wash{display:none}
+
+/* Pathways: one joined panel instead of four floating cards */
+.pathway-grid{gap:1px!important;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.pathway-card{border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff;transform:none!important;transition:background .2s}
+.pathway-card:hover{background:var(--cream)}
+
+/* Cards elsewhere: flat, consistent */
+:is(.home-collection-card,.home-answer-grid a,.answer-card,.public-info-card,.related-read-card,.directory-provider-card,.knowledge-topic-card){box-shadow:none;border:1px solid var(--line);border-radius:16px;background:#fff}
+:is(.home-collection-card,.home-answer-grid a,.answer-card,.related-read-card):hover{border-color:var(--lavender)}
+
+/* Comfortable reading for long articles */
+.answer-body,.policy-copy{max-width:68ch}
+.answer-body p,.answer-body h2,.policy-copy li,.policy-copy p{text-align:left}
+.answer-body p,.policy-copy li,.policy-copy p{font-size:18px;line-height:1.75}
+input,select,textarea{font-size:16px!important}
+
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;gap:40px;padding:20px 22px 48px}
+ .hero-actions .button{width:100%}
+ .hero-image-wrap{margin:0 12px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.pathway-card h3{font-weight:600}
