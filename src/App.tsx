@@ -69,7 +69,6 @@ function App() {
               <SitePhoto slot="home.hero" alt="People sharing a moment of connection" fallbackUrl="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/juozfl3ypzoanrz9eptf" loading="eager" />
               <div className="image-wash" />
             </div>
-            <div className="floating-note note-top"><span className="floating-icon lavender-icon"><HeartHandshake size={19} /></span><span><strong>You are not alone</strong><small>Support starts with being heard.</small></span></div>
             <div className="floating-note note-bottom"><span className="floating-icon sage-icon"><Sprout size={20} /></span><span><strong>Room to grow</strong><small>Healing happens one step at a time.</small></span></div>
             <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
           </div>
