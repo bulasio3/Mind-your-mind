@@ -117,3 +117,13 @@ input,select,textarea{font-size:16px!important}
 .footer-bottom,.disclaimer{font-size:15px!important}
 .disclaimer a{color:#fff;text-decoration:underline}
 @media(max-width:520px){.hero-lead{font-size:18px!important}}
+
+/* Design refresh 2: hero and trust bar */
+.hero-sub-link{margin:18px 0 0;font-size:17px;color:var(--muted)}
+.hero-sub-link a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.trust-bar{max-width:1160px;margin:8px auto 0;padding:0 24px}
+.trust-bar ul{list-style:none;margin:0;padding:22px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px 30px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.trust-bar li{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.55;color:var(--muted)}
+.trust-bar li>svg{flex-shrink:0;color:var(--teal);margin-top:2px}
+.trust-bar strong{display:block;font:700 17px var(--display);color:var(--ink,#34313D);margin-bottom:2px}
+.trust-bar a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
