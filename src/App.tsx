@@ -40,6 +40,9 @@ function App() {
         </button>
         <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}>
           <a href="/knowledge" onClick={closeMenu}>Knowledge centre</a>
+          <a href="/mental-health-tests" onClick={closeMenu}>Mental Health Tests</a>
+          <a href="/featured-reads" onClick={closeMenu}>Featured Reads</a>
+          <a href="/therapy-types" onClick={closeMenu}>Therapy & Treatment Types</a>
           <a href="/answers" onClick={closeMenu}>Answers</a>
           <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
           <a href="/support" onClick={closeMenu}>Support corner</a>
