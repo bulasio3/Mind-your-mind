@@ -556,3 +556,82 @@ body { color:#302c36; }
   .main-nav.open { display: grid; }
   .main-nav a { min-height: 42px; font-size: 13px; }
 }
+
+
+/* Mind Your Mind — warm, calming interface refinement */
+:root {
+  --lavender: #668575;
+  --teal: #365F53;
+  --cream: #F7F3E9;
+  --soft-lavender: #E5EDE5;
+  --sage: #DCE9DF;
+  --ink: #303D36;
+  --muted: #626F67;
+  color: var(--ink);
+  background: #FCFBF7;
+}
+body { background: #FCFBF7; color: var(--ink); }
+.site-header { background: #FCFBF7; }
+.brand-mark { background: #E5EDE5; color: #4E7764; }
+.brand-copy small { color: #557B68; }
+.main-nav a { color: #4F5F56; }
+.main-nav a:hover,.footer-links a:hover { color: #365F53; }
+.header-cta,.button-primary { background: #557B68; }
+.header-cta:hover,.button-primary:hover { background: #3F6857; }
+.hero:before { background: #F7F3E9; }
+.hero h1,.section-heading h2,.knowledge-intro h2,.community-copy h2,.support-banner h2,.faith-copy h2 { color: #303D36; }
+h1 em,h2 em { color: #668575; }
+.eyebrow { color: #456D5B; }
+.hero-lead { color: #56645B; font-size: 16px; line-height: 1.8; }
+.hero-note { color: #59685F; font-size: 13px; }
+.button { border-radius: 999px; font-size: 13px; padding: 14px 21px; }
+.button-secondary { border-color: #D4DED4; background: #FCFBF7; }
+.button-dark { background: #365F53; }
+.pathway-card { background: #FFFEFA; border-color: #E8E7DD; border-radius: 18px; padding: 27px 23px; }
+.pathway-card h3 { color: #34443A; font-size: 17px; }
+.pathway-card p { color: #5E6B62; font-size: 13px; line-height: 1.75; }
+.pathway-icon.lavender,.topic-icon { background: #E5EDE5; color: #527461; }
+.pathway-icon.sage,.community-points>div>span { background: #DCE9DF; color: #365F53; }
+.pathway-icon.cream { background: #F4EBDD; color: #8B704D; }
+.pathway-icon.rose { background: #F3E8E2; color: #986D5D; }
+.text-link,.all-topics { color: #456D5B; font-size: 12px; }
+.knowledge-section,.newsletter-section { background: #F7F3E9; }
+.knowledge-intro>p,.community-copy>p,.faith-copy>p { color: #56645B; font-size: 15px; line-height: 1.85; }
+.knowledge-stamp { color: #557B68; font-size: 12px; }
+.topic-list { background: #FFFEFA; border-radius: 18px; }
+.topic-row { border-color: #EAE9E0; }
+.topic-copy strong { color: #34443A; font-size: 14px; }
+.topic-copy small { color: #657168; font-size: 12px; }
+.topic-number { color: #718078; }
+.community-quote { background: #E5EDE5; }
+.community-quote p { color: #34443A; font-size: 13px; }
+.community-points strong { font-size: 13px; }
+.community-points small,.safety-caption { color: #657168; font-size: 11px; }
+.support-banner { background: #365F53; }
+.support-banner p { color: #E3ECE5; font-size: 14px; }
+.support-banner h2 em { color: #DCE9DF; }
+.button-light { color: #365F53; }
+.faith-visual { background: #F0EEE4; }
+.faith-circle { background: #557B68; }
+.newsletter-inner h2 { color: #303D36; }
+.newsletter-inner>p { color: #5E6B62; font-size: 14px; }
+.newsletter-form { border-color: #E1E4D9; border-radius: 999px; }
+.newsletter-form input { font-size: 13px; }
+.newsletter-form button { background: #557B68; border-radius: 999px; font-size: 12px; padding: 12px 18px; }
+.newsletter-inner>small { color: #66736A; font-size: 11px; }
+.site-footer { background: #293B34; }
+.footer-brand>p,.footer-links a,.footer-note p { color: #D0DAD2; font-size: 12px; }
+.footer-links strong { font-size: 13px; }
+.footer-bottom,.disclaimer { color: #C1CEC4; font-size: 11px; }
+.pathway-card:focus-visible,.topic-row:focus-visible,.button:focus-visible,.header-cta:focus-visible { outline: 3px solid #B58C68; outline-offset: 4px; }
+@media (max-width: 800px) {
+  .main-nav { background: #FFFEFA; }
+  .main-nav a { font-size: 14px; }
+}
+@media (max-width: 520px) {
+  .hero-lead { font-size: 15px; }
+  .pathway-card p { font-size: 13px; }
+  .topic-copy small { font-size: 12px; }
+  .newsletter-form { border-radius: 16px; }
+  .newsletter-form button { white-space: nowrap; }
+}
