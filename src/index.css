@@ -373,3 +373,62 @@ h1 em,h2 em { color:var(--lavender);font-style:normal; }
 .checkin-reflection .checkin-pressure-note{padding-top:13px;border-top:1px solid #e8dfd1}
 .checkin-reflection .text-link{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--teal);text-decoration:none}
 @media(max-width:600px){.checkin-options{grid-template-columns:1fr;margin-left:0}.checkin-actions{margin-left:0}.checkin-question{gap:10px}.checkin-reflection{padding:21px}}
+
+/* Readability and accessible typography baseline */
+html { font-size: 16px; }
+body { font-size: 1rem; line-height: 1.6; }
+.site-shell, .content-page, .admin-page {
+  font-size: 1rem;
+}
+.site-shell p, .content-page p, .admin-page p,
+.site-shell li, .content-page li, .admin-page li {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+}
+.site-shell small, .content-page small, .admin-page small,
+.site-shell label, .content-page label, .admin-page label {
+  font-size: .875rem !important;
+  line-height: 1.5 !important;
+}
+.site-shell a, .content-page a, .admin-page a,
+.site-shell button, .content-page button, .admin-page button,
+.site-shell input, .content-page input, .admin-page input,
+.site-shell select, .content-page select, .admin-page select,
+.site-shell textarea, .content-page textarea, .admin-page textarea {
+  font-size: .9375rem;
+}
+.announcement, .eyebrow, .hero-note, .hero-side-label,
+.story-byline, .editorial-note, .preview-label, .knowledge-card-topline>small,
+.knowledge-results-line, .coming-soon-label {
+  font-size: .8125rem !important;
+}
+.hero-lead, .section-heading p, .pathway-card p,
+.knowledge-intro>p, .community-copy>p, .faith-copy>p,
+.support-banner p, .newsletter-inner>p, .footer-brand>p,
+.footer-links a, .footer-note p, .footer-bottom, .disclaimer,
+.stories-heading>p, .story-card p, .story-reading>p,
+.knowledge-topic-card small, .knowledge-detail-grid p,
+.checkin-intro p, .checkin-question p, .checkin-reflection p {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+}
+.main-nav a, .header-cta, .button, .text-link,
+.knowledge-topic-link, .knowledge-detail-actions .text-link,
+.checkin-options button, .checkin-reset {
+  font-size: .9375rem !important;
+}
+.topic-copy small, .community-points small, .safety-caption,
+.footer-note strong, .stories-privacy, .website-image-preview-caption small {
+  font-size: .875rem !important;
+}
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  .hero-lead, .section-heading p, .pathway-card p,
+  .knowledge-intro>p, .community-copy>p, .faith-copy>p,
+  .support-banner p, .newsletter-inner>p, .stories-heading>p,
+  .story-card p, .story-reading>p, .checkin-intro p,
+  .checkin-question p, .checkin-reflection p {
+    font-size: 1rem !important;
+  }
+}
+
