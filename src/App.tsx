@@ -39,6 +39,7 @@ function App() {
         </button>
         <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}>
           <a href="/knowledge" onClick={closeMenu}>Knowledge centre</a>
+          <a href="/answers" onClick={closeMenu}>Answers</a>
           <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
           <a href="/support" onClick={closeMenu}>Support corner</a>
           <a href="/stories" onClick={closeMenu}>Stories of Hope</a>
@@ -148,6 +149,15 @@ function App() {
           </div>
         </section>
 
+
+        <section className="home-answers-section section-wrap" id="answers">
+          <div className="home-answers-heading"><div><span className="eyebrow">REAL QUESTIONS · THOUGHTFUL RESPONSES</span><h2>It is okay to have questions.</h2><p>Explore clear, compassionate answers to questions about mental health, relationships and everyday life.</p></div><a className="text-link" href="/answers">Explore all answers <ArrowUpRight size={16}/></a></div>
+          <div className="home-answer-grid">
+            <a href="/answers"><span>STRESS & EVERYDAY WELLBEING</span><strong>Why can I feel overwhelmed even when nothing seems wrong?</strong><small>Understand how pressures can build up and what small steps may help.</small><b>Read answers <ArrowRight size={14}/></b></a>
+            <a href="/answers"><span>RELATIONSHIPS & SUPPORT</span><strong>How can I support a friend who is going through a difficult time?</strong><small>Learn how to listen, offer practical help and respect boundaries.</small><b>Read answers <ArrowRight size={14}/></b></a>
+            <a href="/answers"><span>ANXIETY & MOOD</span><strong>What is the difference between stress and anxiety?</strong><small>Explore two experiences that can overlap but are not exactly the same.</small><b>Read answers <ArrowRight size={14}/></b></a>
+          </div>
+        </section>
         <section className="support-banner">
           <div className="support-banner-inner">
             <div><span className="eyebrow light-eyebrow">WHEN YOU NEED A NEXT STEP</span><h2>Asking for help is<br /><em>a sign of courage.</em></h2><p>Find practical guidance and pathways to appropriate support. You deserve care that respects your needs and your circumstances.</p></div>
