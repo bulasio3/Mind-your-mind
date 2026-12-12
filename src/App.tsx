@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import type React from 'react'
+import { supabase } from './lib/supabase'
 import SitePhoto from './components/SitePhoto'
 import HomepageCollections from './components/HomepageCollections'
 import {
@@ -24,7 +26,20 @@ const topics = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
+  const [signup, setSignup] = useState('')
+  const [sending, setSending] = useState(false)
+
+  async function subscribe(e: React.FormEvent) {
+    e.preventDefault()
+    if (sending) return
+    setSending(true)
+    setSignup('')
+    const result = supabase ? await supabase.from('newsletter_subscribers').insert({ email: email.trim().toLowerCase() }) : null
+    // 23505 means the address is already on the list.
+    if (result && (!result.error || result.error.code === '23505')) { setSignup('Thank you. You are on our list.'); setEmail('') }
+    else setSignup('We could not save your email. Please try again later.')
+    setSending(false)
+  }
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -175,12 +190,12 @@ function App() {
             <span className="eyebrow">A LITTLE HOPE IN YOUR INBOX</span>
             <h2>Gentle reminders for the journey.</h2>
             <p>Thoughtful resources, encouraging words and updates from Mind Your Mind.</p>
-            <form className="newsletter-form" onSubmit={(e) => { e.preventDefault(); setSubscribed(true) }}>
+            <form className="newsletter-form" onSubmit={subscribe}>
               <input type="email" required placeholder="Your email address" aria-label="Your email address" value={email} onChange={(e) => setEmail(e.target.value)} />
               <button type="submit">Stay connected <ArrowRight size={16} /></button>
             </form>
-            {subscribed && <p className="success-message" role="status">Thank you. Newsletter sign-up will be connected when the platform backend is ready.</p>}
-            <small>We respect your privacy. You can unsubscribe at any time.</small>
+            {signup && <p className="success-message" role="status">{signup}</p>}
+            <small>We only use your email for Mind Your Mind updates. You can ask us to remove it.</small>
           </div>
         </section>
       </main>

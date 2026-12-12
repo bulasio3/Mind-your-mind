@@ -33,7 +33,7 @@ export default function ResourcesPage({kind,slug}:{kind:Kind;slug?:string}){
  const progress=prompts.length?Math.round((answered/prompts.length)*100):0
  const finished=prompts.length>0&&answered===prompts.length
  const relevant=prompts.filter((_,i)=>responses[i]==='relevant')
- const readingMinutes=Math.max(1,Math.ceil((active?.content.trim().split(/\\s+/).length??0)/200))
+ const readingMinutes=Math.max(1,Math.ceil((active?.content.trim().split(/\s+/).length??0)/200))
  const relatedReads=items.filter(x=>x.resource_type==='read'&&x.id!==active?.id).sort((a,b)=>Number(b.category===active?.category)-Number(a.category===active?.category)).slice(0,3)
 
  function respond(value:ReflectionResponse){
