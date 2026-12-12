@@ -22,7 +22,7 @@ export default function ResourcesPage({kind,slug}:{kind:Kind;slug?:string}){
 
  useEffect(()=>{let alive=true;async function load(){if(!supabase){setError('This collection is not connected yet.');setLoading(false);return}const {data,error}=await supabase.from('homepage_resources').select('*').eq('resource_type',kind).eq('status','published').order('sort_order').order('published_at',{ascending:false});if(!alive)return;if(error)setError('We could not load this collection. Please try again later.');else setItems((data??[]) as Item[]);setLoading(false)}void load();return()=>{alive=false}},[kind])
  useEffect(()=>{setResponses({});setStep(0);setNextStep('');setReadingProgress(0)},[slug,kind])
- useEffect(()=>{if(kind!=='read'||!slug)return;const update=()=>{const total=document.documentElement.scrollHeight-window.innerHeight;setReadingProgress(total>0?Math.min(100,Math.round(window.scrollY/total*100)):0)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[kind,slug,active?.content])
+ useEffect(()=>{if(kind!=='read'||!slug)return;const update=()=>{const total=document.documentElement.scrollHeight-window.innerHeight;setReadingProgress(total>0?Math.min(100,Math.round(window.scrollY/total*100)):0)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[kind,slug,items])
 
  const active=useMemo(()=>items.find(x=>x.slug===slug),[items,slug])
  const categories=useMemo(()=>['All topics',...Array.from(new Set(items.map(x=>x.category)))],[items])
