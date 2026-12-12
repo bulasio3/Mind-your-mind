@@ -6,3 +6,5 @@ export const supabase = isSupabaseConfigured ? createClient(url!, key!, { auth: 
 export type Story = { id:string; title:string; slug:string; excerpt:string; content:string; cover_image_url:string|null; author_label:string; status:'draft'|'published'; consent_confirmed:boolean; published_at:string|null; created_at:string; updated_at:string }
 
 export type KnowledgeTopic={id:string;title:string;slug:string;description:string;category:string;overview:string;signs:string;factors:string;support:string;icon:string;status:'draft'|'published';sort_order:number;created_at:string;updated_at:string}
+
+export type SupportProvider={id:string;name:string;provider_type:string;description:string;services:string;city:string;district:string;address:string;phone:string;email:string;website:string;fees:string;referral_info:string;qualifications:string;verification_status:'pending'|'verified'|'rejected';status:'draft'|'published';verification_notes:string;verified_by:string|null;verified_at:string|null;created_at:string;updated_at:string}
