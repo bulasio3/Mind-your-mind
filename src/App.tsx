@@ -80,6 +80,8 @@ function App() {
           <div className="hero-side-label">HEALING · CONNECTION · HOPE</div>
         </section>
 
+        <HomepageCollections />
+
         <section className="pathways section-wrap" id="support">
           <div className="section-heading centered">
             <span className="eyebrow">START WHERE YOU ARE</span>
@@ -154,7 +156,6 @@ function App() {
         </section>
 
 
-        <HomepageCollections />
         <section className="support-banner">
           <div className="support-banner-inner">
             <div><span className="eyebrow light-eyebrow">WHEN YOU NEED A NEXT STEP</span><h2>Asking for help is<br /><em>a sign of courage.</em></h2><p>Find practical guidance and pathways to appropriate support. You deserve care that respects your needs and your circumstances.</p></div>
