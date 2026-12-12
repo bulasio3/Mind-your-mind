@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Leaf } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type SitePhotoProps = {
@@ -14,6 +15,7 @@ export default function SitePhoto({ slot, alt, fallbackUrl, className = '', load
   const [imageUrl, setImageUrl] = useState(fallbackUrl?.trim() ?? '')
   const [imageAlt, setImageAlt] = useState(alt)
   const [usingFallback, setUsingFallback] = useState(true)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -41,7 +43,8 @@ export default function SitePhoto({ slot, alt, fallbackUrl, className = '', load
     return () => { active = false }
   }, [slot, alt])
 
-  if (!imageUrl) return null
+  // A soft colour block, never a broken image icon or stray caption text.
+  if (!imageUrl || failed) return <div className="img-placeholder" role="img" aria-label={imageAlt}><Leaf size={44} strokeWidth={1.5} /></div>
 
   return (
     <img
@@ -59,6 +62,7 @@ export default function SitePhoto({ slot, alt, fallbackUrl, className = '', load
           return
         }
         console.error(`Image failed to render for placement "${slot}".`)
+        setFailed(true)
       }}
     />
   )

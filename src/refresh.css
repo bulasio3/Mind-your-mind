@@ -77,8 +77,9 @@ input,select,textarea{font-size:16px!important}
 
 .back-to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--teal);color:#fff;box-shadow:0 6px 18px #0003;cursor:pointer}
 
-.urgent-help-link{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#A04450;color:#fff;font-size:14px;font-weight:700;text-decoration:none;border:2px solid #fff;box-shadow:0 6px 18px #0003}
-.urgent-help-link:focus-visible{outline:3px solid #285D60;outline-offset:3px}
+.urgent-help-link{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#1D5E9B;color:#fff;font-size:16px;font-weight:700;text-decoration:none;border:2px solid #fff;box-shadow:0 6px 18px #0003}
+.urgent-help-link:hover{background:#174C7E}
+.urgent-help-link:focus-visible{outline:3px solid #0F2F4F;outline-offset:3px}
 
 .contact-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 8px}
 .contact-action{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#fff;border:1px solid #e6e0d6;border-radius:14px;color:var(--ink,#34313D);text-decoration:none;transition:transform .15s,box-shadow .15s}
@@ -127,3 +128,9 @@ input,select,textarea{font-size:16px!important}
 .trust-bar li>svg{flex-shrink:0;color:var(--teal);margin-top:2px}
 .trust-bar strong{display:block;font:700 17px var(--display);color:var(--ink,#34313D);margin-bottom:2px}
 .trust-bar a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Readable by default */
+body{font-size:17px;line-height:1.65}
+.img-placeholder{width:100%;height:100%;min-height:160px;display:grid;place-items:center;background:linear-gradient(135deg,#DCE9E2,#EFE8DA);color:#4E7A6A}
+.stories-preview-visual>.img-placeholder{height:370px;border-radius:48% 48% 16px 16px}
+@media(max-width:760px){.stories-preview-visual>.img-placeholder{height:300px}}
