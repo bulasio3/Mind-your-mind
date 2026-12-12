@@ -14,6 +14,7 @@ export default function HomepageCollections(){
  useEffect(()=>{if(!supabase)return;let active=true;void Promise.all([supabase.from('homepage_resources').select('id,resource_type,title,slug,category,excerpt,sort_order').eq('status','published').order('sort_order'),supabase.from('answers').select('id,title,slug,category,excerpt').eq('status','published').order('sort_order')]).then(([a,b])=>{if(!active)return;if(!a.error)setItems((a.data??[]) as Item[]);if(!b.error)setAnswers((b.data??[]) as Answer[])});return()=>{active=false}},[])
  return <div className="hub">{sections.map(section=>{
   const list:(Item|Answer)[]=(section.id==='answers'?answers:items.filter(x=>x.resource_type===section.id)).slice(0,section.limit)
+  if(list.length===0)return null
   return <section className={'hub-section section-wrap hub-'+section.id} key={section.id} id={section.id}>
    <h2>{section.title}</h2>
    {section.id==='test'&&<p className="hub-note">Private reflection activities, not diagnostic tests.</p>}

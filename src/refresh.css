@@ -88,3 +88,42 @@ input,select,textarea{font-size:16px!important}
 .contact-icon{width:46px;height:46px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;color:#fff}
 .contact-action.whatsapp .contact-icon{background:#25D366}.contact-action.phone .contact-icon{background:#285D60}.contact-action.email .contact-icon{background:#6B5B95}
 @media(prefers-reduced-motion:reduce){.contact-action{transition:none}}
+
+/* Design refresh 1: grouped menu and larger, clearer text */
+.main-nav{width:min(660px,calc(100vw - 48px))!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 24px!important;padding:22px!important}
+.nav-group{display:grid;gap:2px;align-content:start}
+.nav-group>strong{font:700 15px var(--display);color:var(--teal);padding:0 12px 6px;letter-spacing:.01em}
+.main-nav a{font-size:17px!important;min-height:46px!important}
+.desktop-explore-toggle{font-size:16px!important}
+@media(max-width:800px){.main-nav{width:auto!important;grid-template-columns:1fr!important;max-height:78vh;overflow-y:auto}}
+
+.hero-lead{font-size:clamp(18px,2vw,21px)!important;line-height:1.7!important}
+.hero-note,.floating-note small{font-size:16px!important}
+.eyebrow{font-size:16px!important}
+.button,.header-cta,.text-link{font-size:16px!important}
+.section-heading p,.knowledge-intro p,.community-copy p,.stories-preview-copy p,.support-banner p,.faith-copy p,.newsletter-inner>p{font-size:18px!important;line-height:1.75!important;color:var(--muted)}
+.pathway-card h3{font-size:22px!important}
+.pathway-card p{font-size:17px!important;line-height:1.65!important}
+.topic-copy strong{font-size:18px!important}
+.topic-copy small,.community-points small,.community-points strong,.stories-preview-note small,.safety-caption,.stories-privacy,.newsletter-inner>small{font-size:16px!important;line-height:1.6!important}
+.hub-section{padding-top:56px;padding-bottom:20px}
+.hub-section h2{font-size:clamp(30px,3.4vw,42px)}
+.hub-list span{font-size:15px}
+.hub-list strong{font-size:22px}
+.hub-list small{font-size:17px}
+.hub-note{font-size:17px}
+.hub-all{font-size:17px}
+.footer-brand>p,.footer-links a,.footer-note p{font-size:16px!important}
+.footer-bottom,.disclaimer{font-size:15px!important}
+.disclaimer a{color:#fff;text-decoration:underline}
+@media(max-width:520px){.hero-lead{font-size:18px!important}}
+
+/* Design refresh 2: hero and trust bar */
+.hero-sub-link{margin:18px 0 0;font-size:17px;color:var(--muted)}
+.hero-sub-link a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.trust-bar{max-width:1160px;margin:8px auto 0;padding:0 24px}
+.trust-bar ul{list-style:none;margin:0;padding:22px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px 30px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.trust-bar li{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.55;color:var(--muted)}
+.trust-bar li>svg{flex-shrink:0;color:var(--teal);margin-top:2px}
+.trust-bar strong{display:block;font:700 17px var(--display);color:var(--ink,#34313D);margin-bottom:2px}
+.trust-bar a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
