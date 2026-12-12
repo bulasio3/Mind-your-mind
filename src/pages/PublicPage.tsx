@@ -61,10 +61,10 @@ function SiteFooter() {
       <div className="footer-brand"><a className="brand brand-light" href="/"><span className="brand-mark"><Leaf size={22} /></span><span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span></a><p>Creating safe spaces for healing, growth and restoration.</p></div>
       <div className="footer-links"><strong>Explore</strong>{links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}</div>
       <div className="footer-links"><strong>Our organisation</strong><a href="/about">About us</a><a href="/contact">Contact</a><a href="/resources">Resources</a><a href="/stories">Stories of Hope</a></div>
-      <div className="footer-links"><strong>Trust & safety</strong><a href="/privacy">Privacy</a><a href="/safety">Safety guidelines</a><a href="/disclaimer">Disclaimer</a></div>
+      <div className="footer-links"><strong>Trust & safety</strong><a href="/privacy">Privacy</a><a href="/urgent-help">Urgent help</a><a href="/safety">Safety guidelines</a><a href="/disclaimer">Disclaimer</a></div>
     </div>
     <div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} Mind Your Mind. All rights reserved.</span><span>Heal · Grow · Thrive</span></div>
-    <p className="disclaimer">If you or someone else is in immediate danger, contact local emergency services or go to the nearest appropriate health facility.</p>
+    <p className="disclaimer">If you or someone else is in immediate danger, contact local emergency services or go to the nearest appropriate health facility. <a href="/urgent-help">See urgent help options</a>.</p>
   </footer>
 }
 

@@ -76,3 +76,6 @@ input,select,textarea{font-size:16px!important}
 }
 
 .back-to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--teal);color:#fff;box-shadow:0 6px 18px #0003;cursor:pointer}
+
+.urgent-help-link{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#A04450;color:#fff;font-size:14px;font-weight:700;text-decoration:none;border:2px solid #fff;box-shadow:0 6px 18px #0003}
+.urgent-help-link:focus-visible{outline:3px solid #285D60;outline-offset:3px}
