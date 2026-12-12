@@ -27,7 +27,7 @@ export default function ResourcesPage({kind,slug}:{kind:Kind;slug?:string}){
  const active=useMemo(()=>items.find(x=>x.slug===slug),[items,slug])
  const categories=useMemo(()=>['All topics',...Array.from(new Set(items.map(x=>x.category)))],[items])
  const filtered=items.filter(x=>(category==='All topics'||x.category===category)&&(!search||[x.title,x.excerpt,x.category].join(' ').toLowerCase().includes(search.toLowerCase())))
- const paragraphs=(s:string):ReactNode=>s.split(/\n\s*\n/).map((p,i)=><p key={i}>{p}</p>)
+ const paragraphs=(s:string):ReactNode=>s.split(/\n\s*\n/).map((block,i)=>block.startsWith('## ')?<h2 key={i}>{block.slice(3).trim()}</h2>:<p key={i}>{block}</p>)
  const prompts=active?.prompts??[]
  const answered=Object.keys(responses).length
  const progress=prompts.length?Math.round((answered/prompts.length)*100):0
