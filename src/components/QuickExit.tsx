@@ -7,7 +7,9 @@ const SAFE_PAGE = 'https://www.google.com'
 function leave() { window.location.replace(SAFE_PAGE) }
 
 export default function QuickExit() {
+  const hidden = window.location.pathname.startsWith('/admin')
   useEffect(() => {
+    if (hidden) return
     let last = 0
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
@@ -17,6 +19,7 @@ export default function QuickExit() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [hidden])
+  if (hidden) return null
   return <button type="button" className="quick-exit" onClick={leave} aria-label="Leave this site quickly. Opens a neutral page."><LogOut size={16} /> Leave quickly</button>
 }

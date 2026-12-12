@@ -138,3 +138,43 @@ body{font-size:17px;line-height:1.65}
 .quick-exit{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(86px + env(safe-area-inset-bottom));z-index:51;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:#fff;color:#34313D;font:700 15px var(--display);border:2px solid #34313D;cursor:pointer;box-shadow:0 6px 18px #0002}
 .quick-exit:hover{background:#34313D;color:#fff}
 .quick-exit:focus-visible{outline:3px solid #1D5E9B;outline-offset:3px}
+
+/* Admin redesign: sidebar layout */
+.admin-shell{display:grid;grid-template-columns:272px minmax(0,1fr);gap:0;max-width:1320px;margin:0 auto;padding:28px 24px 64px;align-items:start}
+.admin-sidebar{position:sticky;top:18px;background:#fff;border:1px solid var(--line,#E5E8DE);border-radius:20px;padding:18px 14px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 36px);overflow-y:auto}
+.admin-nav-group{display:grid;gap:3px}
+.admin-nav-group>strong{font:700 13px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#6C786F;padding:6px 12px}
+.admin-nav-group button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#34443A;font-size:16px;font-weight:600;cursor:pointer}
+.admin-nav-group button:hover{background:#F1F4EC}
+.admin-nav-group button.active{background:#285D60;color:#fff}
+.admin-nav-group button:focus-visible{outline:3px solid #1D5E9B;outline-offset:2px}
+.admin-account{border-top:1px solid var(--line,#E5E8DE);padding-top:14px;display:grid;gap:4px}
+.admin-account small{color:#6C786F}.admin-account span{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.admin-account button{justify-self:start;margin-top:6px;padding:8px 14px;border-radius:999px;border:1px solid #cfd6c8;background:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.admin-shell .admin-dashboard{padding:0 0 0 32px;max-width:none;margin:0;width:100%;min-width:0}
+.admin-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line,#E5E8DE)}
+.admin-section-head h1{font-size:clamp(28px,3.2vw,38px);margin:6px 0 8px}
+.admin-section-head p{max-width:62ch;font-size:17px;margin:0}
+.admin-tasks{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.admin-tasks li{padding:7px 14px;border-radius:999px;background:#EEF3EC;color:#285D60;font-size:15px;font-weight:600}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.admin-stat{display:grid;gap:4px;text-align:left;padding:20px;background:#fff;border:1px solid var(--line,#E5E8DE);border-radius:18px;cursor:pointer}
+.admin-stat:hover,.admin-quick button:hover{border-color:#285D60;box-shadow:0 8px 22px #0000000d}
+.admin-stat strong{font:700 38px var(--display);color:#285D60}.admin-stat span{font-size:16px;font-weight:600}.admin-stat small{color:#A04450;font-size:15px;font-weight:600}
+.admin-subhead{font-size:24px;margin:34px 0 16px}
+.admin-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.admin-quick button{display:grid;gap:4px;text-align:left;padding:18px 20px;background:#fff;border:1px solid var(--line,#E5E8DE);border-radius:16px;cursor:pointer}
+.admin-quick strong{font-size:18px;color:#34443A}.admin-quick span{font-size:15px;color:#6C786F}
+.admin-checklist{margin-top:34px;padding:22px 26px;background:#F6F1E7;border-radius:18px}
+.admin-checklist h2{font-size:20px;margin:0 0 10px}.admin-checklist ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+@media(max-width:900px){
+  .admin-shell{grid-template-columns:1fr;padding:16px 16px 48px}
+  .admin-sidebar{position:static;max-height:none;padding:10px}
+  .admin-sidebar nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .admin-nav-group{display:flex;gap:6px;align-items:center}
+  .admin-nav-group>strong{display:none}
+  .admin-nav-group button{width:auto;white-space:nowrap;padding:10px 14px;border:1px solid #E5E8DE}
+  .admin-account{display:none}
+  .admin-shell .admin-dashboard{padding:22px 0 0}
+  .admin-section-head{flex-direction:column}
+}
