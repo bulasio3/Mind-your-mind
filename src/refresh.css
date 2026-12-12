@@ -74,3 +74,5 @@ input,select,textarea{font-size:16px!important}
  .hub-list,.hub-answers .hub-list{grid-template-columns:1fr}
  .hub-read .hub-list>a:first-child{grid-row:auto;min-height:0}
 }
+
+.back-to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--teal);color:#fff;box-shadow:0 6px 18px #0003;cursor:pointer}
