@@ -157,11 +157,14 @@ function WellbeingCheckIn() {
   </section>
 }
 
+const topicsFallback=topics
 const topicIcons:Record<string,LucideIcon>={Heart,Brain,Sparkles,Sprout,HeartHandshake,UsersRound,BookOpen,ShieldCheck}
 function KnowledgeCentre(){
  const [search,setSearch]=useState(''),[category,setCategory]=useState('All topics'),[selectedId,setSelectedId]=useState<string|null>(null),[items,setItems]=useState<KnowledgeTopic[]>([]),[loading,setLoading]=useState(Boolean(supabase)),[loadError,setLoadError]=useState('')
  useEffect(()=>{if(!supabase){setLoading(false);return}let live=true;void supabase.from('knowledge_topics').select('*').eq('status','published').order('sort_order').order('created_at').then(({data,error})=>{if(!live)return;if(error)setLoadError('Knowledge guides could not be loaded right now.');else setItems((data??[]) as KnowledgeTopic[]);setLoading(false)});return()=>{live=false}},[])
- const topics=items.map(t=>({...t,icon:topicIcons[t.icon]??BookOpen})),categories=['All topics',...Array.from(new Set(topics.map(t=>t.category))).sort()]
+ const legacyCategories=['Everyday wellbeing','Mental health','Mental health','Family & development','Recovery & support','Relationships']
+ const topics=supabase?items.map(t=>({...t,icon:topicIcons[t.icon]??BookOpen})):topicsFallback.map((t,i)=>({...t,id:String(i),description:t.desc,category:legacyCategories[i],icon:t.icon}))
+ const categories=['All topics',...Array.from(new Set(topics.map(t=>t.category))).sort()]
  const filtered=topics.filter(t=>(category==='All topics'||t.category===category)&&(!search.trim()||[t.title,t.description,t.overview,t.signs,t.factors,t.support].join(' ').toLowerCase().includes(search.trim().toLowerCase())))
  const active=topics.find(t=>t.id===selectedId)??null
  return <><div className="knowledge-welcome"><div className="knowledge-welcome-copy"><span className="eyebrow">LEARN AT YOUR OWN PACE</span><h2>Knowledge can make the next step feel clearer.</h2><p>Explore practical, compassionate guides to mental health and everyday wellbeing. Search for a subject or browse by topic — there is no test and no pressure to know where to begin.</p></div><div className="knowledge-reading-note"><BookOpen size={23}/><strong>Start with what matters to you.</strong><span>Each guide is written in clear language and can be explored at your own pace.</span></div></div>
