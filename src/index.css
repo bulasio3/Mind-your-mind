@@ -764,3 +764,20 @@ h1 em,h2 em { color: #668575; }
 .related-read-card p{font-size:12px;line-height:1.65;color:#5E6B62;margin:0}
 .related-read-card>span:last-child{display:flex;align-items:center;gap:7px;margin-top:auto;color:#456D5B;font-size:11px;font-weight:800}
 @media(max-width:700px){.related-reads-grid{grid-template-columns:1fr}.related-read-card{min-height:0}.read-article-detail .answer-body{padding-top:22px}.read-article-detail .answer-body p{font-size:16px;line-height:1.85}}
+
+
+/* Therapy & Treatment Types — practical decision support */
+.therapy-guidance{margin:38px 0 18px;padding:clamp(22px,4vw,34px);border:1px solid #E2E8DE;border-radius:20px;background:linear-gradient(145deg,#F7F6EF,#F1F5EF)}
+.therapy-guidance-heading{max-width:690px;margin-bottom:24px}
+.therapy-guidance-heading h2{font-family:Manrope,sans-serif;font-size:clamp(25px,3vw,32px);line-height:1.2;color:#34443A;margin:10px 0}
+.therapy-guidance-heading p{font-size:14px;line-height:1.8;color:#5E6B62}
+.therapy-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.therapy-question-grid>div{padding:19px;border:1px solid #E1E7DD;border-radius:14px;background:#FFFEFA}
+.therapy-question-grid>div>span{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#E5EDE5;color:#456D5B;font-size:10px;font-weight:800}
+.therapy-question-grid strong{display:block;margin:12px 0 7px;color:#34443A;font-family:Manrope,sans-serif;font-size:15px;line-height:1.45}
+.therapy-question-grid p{margin:0;color:#5E6B62;font-size:13px;line-height:1.75}
+.therapy-choice-note{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:17px;border-radius:13px;background:#E7EEE6;color:#456D5B}
+.therapy-choice-note svg{flex:none;margin-top:2px}
+.therapy-choice-note p{margin:0;color:#40584A;font-size:13px;line-height:1.75}
+.therapy-related{margin-top:34px}
+@media(max-width:600px){.therapy-question-grid{grid-template-columns:1fr}.therapy-guidance{padding:19px}.therapy-question-grid>div{padding:16px}}
