@@ -1,5 +1,5 @@
 import { useCallback,useEffect,useState } from 'react'
-import { CheckCircle2,ClipboardList,Trash2 } from 'lucide-react'
+import { CheckCircle2,Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 type Application={id:string;provider_name:string;organisation_name:string;provider_type:string;description:string;services:string;city:string;district:string;address:string;phone:string;email:string;website:string;fees:string;referral_info:string;qualifications:string;registration_details:string;status:'pending'|'under_review'|'accepted'|'rejected';admin_notes:string;created_at:string}
 export default function ProviderApplicationsPanel(){
