@@ -7,6 +7,7 @@ import {
 import { useEffect, useState } from 'react'
 import { supabase, type KnowledgeTopic, type PublicSupportProvider } from '../lib/supabase'
 import SitePhoto from '../components/SitePhoto'
+import CommunityContent from '../components/CommunityContent'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -174,12 +175,7 @@ export default function PublicPage({ page }: { page: PageKey }) {
         {page === 'knowledge' && <KnowledgeCentre />}
 
         {page === 'support' && <SupportCorner />}
-        {page === 'community' && <>
-          <div className="public-section-heading"><span className="eyebrow">CONNECTION WITH CARE</span><h2>Supportive spaces should feel welcoming and well guided.</h2><p>We intend to start small, with topic-focused WhatsApp circles before considering a website forum. Participation will always be voluntary.</p></div>
-          <div className="public-card-grid"><InfoCard icon={UsersRound} title="Small, topic-focused circles">Future groups may focus on areas such as young adult wellbeing, family support, coping with stress and caregiver encouragement. Separate spaces will be considered where age or safeguarding needs differ.</InfoCard><InfoCard icon={ShieldCheck} title="Clear community boundaries">No peer diagnosis, medication instructions, harassment, hate, harmful content, unsolicited promotion or pressure to disclose personal experiences.</InfoCard><InfoCard icon={HeartHandshake} title="Trained moderation">Moderators will explain group expectations, respond to concerns within their role and signpost people to qualified or urgent support when needed.</InfoCard><InfoCard icon={LockKeyhole} title="Honest privacy expectations">WhatsApp groups reveal some account information to other members. Participants will be told what is visible and why group confidentiality cannot be guaranteed.</InfoCard><InfoCard icon={MessageCircle} title="Listen without trying to fix">Members will be encouraged to listen respectfully, avoid judgement and share only what they are comfortable sharing.</InfoCard><InfoCard icon={Sprout} title="A careful next step">A website forum may be considered later, only after moderation capacity, reporting tools, privacy arrangements and safeguarding procedures are ready.</InfoCard></div>
-          <div className="public-callout"><h3>Community joining is not open yet.</h3><p>We are not publishing WhatsApp invite links until the group rules, moderators and safety processes are ready. Please do not send personal or crisis information through social media while waiting.</p><a className="text-link" href="/safety">Read our community safety principles <ArrowUpRight size={15} /></a></div>
-          <div className="gentle-note"><ShieldCheck/><p><strong>Need help now?</strong> Community spaces are not emergency or clinical services. If someone may be in immediate danger, seek urgent help from a nearby health facility or appropriate local emergency service.</p></div>
-        </>}
+        {page === 'community' && <CommunityContent />}
         {page === 'faith' && <>
           <div className="faith-feature"><div className="faith-feature-mark"><Sparkles size={36} /><span>Hope is welcome here.</span></div><div><h2>Faith can support the journey — and professional care can too.</h2><p>For many people, prayer, spiritual community, reflection and faith traditions provide strength. Mental health challenges are not proof of weak faith, and seeking professional help is not a failure.</p></div></div>
           <div className="public-section-heading"><span className="eyebrow">A COMPASSIONATE APPROACH</span><h2>Support the whole person, without judgement.</h2><p>People relate to faith in different ways. These ideas are invitations, not expectations; no one should be pressured to follow a spiritual practice or disclose their beliefs.</p></div>
