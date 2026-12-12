@@ -781,3 +781,15 @@ h1 em,h2 em { color: #668575; }
 .therapy-choice-note p{margin:0;color:#40584A;font-size:13px;line-height:1.75}
 .therapy-related{margin-top:34px}
 @media(max-width:600px){.therapy-question-grid{grid-template-columns:1fr}.therapy-guidance{padding:19px}.therapy-question-grid>div{padding:16px}}
+
+
+/* Long-form therapy guides */
+.resource-detail .answer-body h2{font-family:Manrope,sans-serif;font-size:clamp(21px,2.7vw,27px);line-height:1.3;letter-spacing:-.45px;color:#34443A;margin:34px 0 12px;padding-top:8px}
+.resource-detail .answer-body h2:first-child{margin-top:8px}
+.resource-detail .answer-body p{font-size:16px;line-height:1.9;color:#46564C;margin:0 0 18px}
+.resource-detail .answer-body{max-width:760px}
+.therapy-guidance{margin-top:42px}
+.therapy-guidance-heading p{max-width:720px}
+.therapy-question-grid>div{min-height:145px}
+.therapy-choice-note{line-height:1.8}
+@media(max-width:600px){.resource-detail .answer-body h2{font-size:21px;margin-top:28px}.resource-detail .answer-body p{font-size:15px;line-height:1.85}}
