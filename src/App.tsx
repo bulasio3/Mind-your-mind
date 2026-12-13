@@ -5,6 +5,7 @@ import { supabase } from './lib/supabase'
 import SitePhoto from './components/SitePhoto'
 import SocialLinks from './components/SocialLinks'
 import HomepageCollections from './components/HomepageCollections'
+import TalkSection from './components/TalkSection'
 import TrustBar from './components/TrustBar'
 import { ArrowRight, ArrowUpRight, BookOpen, HeartHandshake, Menu, ShieldCheck, Sprout, UsersRound, X, Mail } from 'lucide-react'
 
@@ -79,7 +80,7 @@ function App() {
             <h1>Your mind matters.<br /><em>Your story matters.</em><br />You matter.</h1>
             <p className="hero-lead">Whatever you are going through, you do not have to go through it alone. Find understanding, support and hope — one step at a time.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="/support">I need support <ArrowRight size={17} /></a>
+              <a className="button button-primary" href="#talk">I need support <ArrowRight size={17} /></a>
               
             </div>
             <p className="hero-sub-link">Not sure where to start? <a href="/check-in">Take a short wellbeing check-in</a></p>
@@ -94,6 +95,8 @@ function App() {
         </section>
 
         <TrustBar />
+
+        <TalkSection />
 
         <section className="pathways section-wrap" id="support">
           <div className="section-heading centered">
