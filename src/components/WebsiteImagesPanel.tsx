@@ -7,6 +7,8 @@ const placements = [
   { key:'home.hero', label:'Homepage hero photograph', placement:'hero', alt:'People sharing a moment of connection' },
   { key:'home.community.primary', label:'Homepage community — main photo', placement:'section', alt:'Friends spending time together outdoors' },
   { key:'home.community.secondary', label:'Homepage community — second photo', placement:'section', alt:'A small group having a supportive conversation' },
+  { key:'home.stories.featured', label:'Homepage Stories of Hope photo', placement:'section', alt:'People sharing experiences' },
+  { key:'home.reads', label:'Homepage Featured reads card photo', placement:'section', alt:'A person reading' },
   { key:'answers.hero', label:'Answers page hero', placement:'hero', alt:'A supportive conversation in a calm setting' },
   { key:'knowledge.hero', label:'Knowledge Centre hero', placement:'hero', alt:'A welcoming mental health learning space' },
   { key:'support.hero', label:'Support Corner hero', placement:'hero', alt:'A supportive conversation' },
@@ -16,6 +18,7 @@ const placements = [
   { key:'contact.hero', label:'Contact page hero', placement:'hero', alt:'A welcoming space' },
   { key:'directory.hero', label:'Professional Support Directory hero', placement:'hero', alt:'A caring professional conversation' },
 ]
+const photoTip = 'Use a real, calm photo you have permission to share. Wide shape (3:2), at least 1200 × 800 pixels. No identifiable children.'
 export default function WebsiteImagesPanel({ userId }: { userId:string }) {
   const [images,setImages]=useState<SiteImage[]>([])
   const [activeKey,setActiveKey]=useState(placements[0].key)
@@ -81,7 +84,7 @@ export default function WebsiteImagesPanel({ userId }: { userId:string }) {
   }
 
   return <section className="website-images-panel">
-    <div className="website-images-heading"><div><span className="eyebrow">SITE APPEARANCE</span><h2>Website Images</h2><p>Change photographs on the public website without editing code.</p></div><span className="website-images-count"><FileImage size={16}/>{images.length} managed</span></div>
+    <div className="website-images-heading"><div><span className="eyebrow">SITE APPEARANCE</span><h2>Website Images</h2><p>{photoTip}</p><p>Change photographs on the public website without editing code.</p><p>{photoTip}</p></div><span className="website-images-count"><FileImage size={16}/>{images.length} managed</span></div>
     <div className="website-images-layout">
       <div className="website-images-editor">
         <label>Choose an image placement<select value={activeKey} onChange={e=>setActiveKey(e.target.value)}>{placements.map(p=><option key={p.key} value={p.key}>{p.label}</option>)}</select></label>

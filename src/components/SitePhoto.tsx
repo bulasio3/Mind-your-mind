@@ -8,10 +8,12 @@ type SitePhotoProps = {
   fallbackUrl?: string
   className?: string
   loading?: 'eager' | 'lazy'
+  /** Render nothing until a photo has been uploaded. */
+  optional?: boolean
 }
 
 /** A centrally managed image placement. Admin-managed Supabase images override the fallback. */
-export default function SitePhoto({ slot, alt, fallbackUrl, className = '', loading = 'lazy' }: SitePhotoProps) {
+export default function SitePhoto({ slot, alt, fallbackUrl, className = '', loading = 'lazy', optional = false }: SitePhotoProps) {
   const [imageUrl, setImageUrl] = useState(fallbackUrl?.trim() ?? '')
   const [imageAlt, setImageAlt] = useState(alt)
   const [usingFallback, setUsingFallback] = useState(true)
@@ -47,6 +49,7 @@ export default function SitePhoto({ slot, alt, fallbackUrl, className = '', load
   useEffect(() => { setFailed(false) }, [imageUrl])
 
   // A soft colour block, never a broken image icon or stray caption text.
+  if (optional && (!imageUrl || failed)) return null
   if (!imageUrl || failed) return <div className="img-placeholder" role="img" aria-label={imageAlt}><Leaf size={44} strokeWidth={1.5} /></div>
 
   return (

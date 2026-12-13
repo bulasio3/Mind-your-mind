@@ -178,3 +178,33 @@ body{font-size:17px;line-height:1.65}
   .admin-shell .admin-dashboard{padding:22px 0 0}
   .admin-section-head{flex-direction:column}
 }
+
+/* Homepage: calmer colours, shorter page */
+:root{--teal:#1F5A4C;--accent:#9C4E31;--cream:#F8F3E9;--sage:#E3EDE5}
+.site-shell .eyebrow{color:var(--accent)}
+.site-shell main{font-size:17px;line-height:1.7}
+.site-shell main :is(p,small){max-width:65ch;font-size:max(15px,1em)}
+.site-shell main .button{font-size:16px;padding-inline:26px}
+.site-shell main h2{font-size:clamp(28px,3.4vw,42px);line-height:1.15}
+.hero{grid-template-columns:1fr 1fr}
+.hero-image-wrap{border-radius:24px!important;box-shadow:none}
+.explore{padding-block:56px}
+.explore-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.explore-grid>a{display:flex;flex-direction:column;gap:10px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px;color:inherit}
+.explore-grid>a:hover{border-color:var(--teal)}
+.explore-grid svg{color:var(--teal);flex:none}
+.explore-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.explore-grid h3,.explore-grid p{margin:0}
+.explore-grid span{margin-top:auto;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--teal)}
+.home-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:24px}
+.home-pair article{padding:28px;background:var(--sage);border-radius:20px}
+.home-pair img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.home-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-block:12px;padding:22px 28px;background:var(--cream);border:1px solid var(--line);border-radius:16px;color:#243A32}
+.home-strip p{margin:0}
+.home-strip a{font-weight:700;color:var(--teal);text-decoration:underline}
+@media(max-width:1000px){.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.explore-grid,.home-pair,.hero{grid-template-columns:1fr}.home-strip{margin-inline:16px}}
+.explore-grid h3{font-size:20px;font-weight:700}
+.home-pair h2{margin:16px 0 8px}
+.home-pair p{margin:0 0 18px}
+.home-strip{box-sizing:border-box;width:min(1100px,calc(100% - 32px));margin-inline:auto}
