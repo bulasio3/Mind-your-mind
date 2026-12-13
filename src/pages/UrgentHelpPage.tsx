@@ -1,10 +1,11 @@
-import { ArrowLeft, Leaf, Phone, ShieldCheck } from 'lucide-react'
+import BrandContent from '../components/BrandContent'
+import { ArrowLeft, Phone, ShieldCheck } from 'lucide-react'
 import { parseLines, useUrgent } from '../lib/urgentHelp'
 
 export default function UrgentHelpPage() {
   const u = useUrgent()
   const lines = parseLines(u.lines)
-  return <div className="content-page"><header className="content-topbar"><a className="brand" href="/"><span className="brand-mark"><Leaf/></span><span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span></a><a className="back-home" href="/"><ArrowLeft size={16}/> Back home</a></header>
+  return <div className="content-page"><header className="content-topbar"><a className="brand" href="/"><BrandContent /></a><a className="back-home" href="/"><ArrowLeft size={16}/> Back home</a></header>
     <main className="stories-main">
       <div className="stories-heading"><span className="eyebrow">URGENT HELP</span><h1>If you need help <em>now.</em></h1>
         <p>{u.intro || 'If you or someone near you may be in danger or at risk of self-harm, please contact a person or service who can help right away. Do not wait.'}</p></div>

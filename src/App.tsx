@@ -1,3 +1,4 @@
+import BrandContent from './components/BrandContent'
 import { useState } from 'react'
 import type React from 'react'
 import { supabase } from './lib/supabase'
@@ -5,7 +6,7 @@ import SitePhoto from './components/SitePhoto'
 import SocialLinks from './components/SocialLinks'
 import HomepageCollections from './components/HomepageCollections'
 import TrustBar from './components/TrustBar'
-import { ArrowRight, ArrowUpRight, BookOpen, HeartHandshake, Menu, ShieldCheck, Sprout, UsersRound, X, Leaf, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, HeartHandshake, Menu, ShieldCheck, Sprout, UsersRound, X, Mail } from 'lucide-react'
 
 const pathways = [
   { icon: BookOpen, title: 'I want to understand', text: 'Explore clear, friendly information about mental health and wellbeing.', link: 'Explore the knowledge centre', tone: 'lavender' },
@@ -39,8 +40,7 @@ function App() {
     <div className="site-shell">
       <header className="site-header" onMouseLeave={closeMenu}>
         <a className="brand" href="#home" aria-label="Mind Your Mind home" onClick={closeMenu}>
-          <span className="brand-mark"><Leaf size={22} strokeWidth={2.2} /></span>
-          <span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span>
+          <BrandContent />
         </a>
         <button className="mobile-menu desktop-explore-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
           <span>{menuOpen ? 'Close' : 'Explore'}</span>{menuOpen ? <X size={17} /> : <Menu size={17} />}
@@ -140,7 +140,7 @@ function App() {
 
       <footer className="site-footer" id="about">
         <div className="footer-main section-wrap">
-          <div className="footer-brand"><a className="brand brand-light" href="#home"><span className="brand-mark"><Leaf size={22} /></span><span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span></a><p>Creating safe spaces for healing, growth and restoration.</p><SocialLinks /></div>
+          <div className="footer-brand"><a className="brand brand-light" href="#home"><BrandContent /></a><p>Creating safe spaces for healing, growth and restoration.</p><SocialLinks /></div>
           <div className="footer-links"><strong>Explore</strong><a href="/knowledge">Mental health</a><a href="/support">Support corner</a><a href="/community">Community</a><a href="/faith">Faith & wellbeing</a></div>
           <div className="footer-links"><strong>Mind Your Mind</strong><a href="/about">Our story</a><a href="/stories">Stories of Hope</a><a href="/contact">Contact us</a><a href="/ask">Ask a question</a><a href="/directory">Find professional help</a></div>
           <div className="footer-note"><span className="footer-heart"><HeartHandshake size={20} /></span><strong>You matter.</strong><p>Your mental health matters. Your healing matters. You matter.</p></div>

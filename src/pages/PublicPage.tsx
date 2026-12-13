@@ -1,7 +1,8 @@
+import BrandContent from '../components/BrandContent'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Brain, HeartHandshake,
   ShieldCheck, UsersRound, Sprout, MessageCircle, HandHeart, Mail,
-  LockKeyhole, Leaf, Heart, Sparkles, MapPin
+  LockKeyhole, Heart, Sparkles, MapPin
 } from 'lucide-react'
 
 import { useEffect, useState } from 'react'
@@ -49,7 +50,7 @@ function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const navLinks = [['/knowledge', 'Knowledge'], ['/support', 'Support'], ['/directory', 'Find help'], ['/stories', 'Stories'], ['/community', 'Community'], ['/faith', 'Faith & wellbeing'], ['/about', 'About'], ['/contact', 'Contact']]
   return <header className="site-header subpage-header">
-    <a className="brand" href="/" aria-label="Mind Your Mind home"><span className="brand-mark"><Leaf size={22} /></span><span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span></a>
+    <a className="brand" href="/" aria-label="Mind Your Mind home"><BrandContent /></a>
     <button className="mobile-menu subpage-mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
     <nav className={menuOpen ? 'main-nav subpage-nav open' : 'main-nav subpage-nav'} aria-label="Main navigation">{navLinks.map(([href, label]) => <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
     <a className="header-cta" href="/support">Find support <ArrowUpRight size={16} /></a>
@@ -59,7 +60,7 @@ function SiteHeader() {
 function SiteFooter() {
   return <footer className="site-footer subpage-footer">
     <div className="footer-main section-wrap">
-      <div className="footer-brand"><a className="brand brand-light" href="/"><span className="brand-mark"><Leaf size={22} /></span><span className="brand-copy"><strong>mind your mind</strong><small>HEAL · GROW · THRIVE</small></span></a><p>Creating safe spaces for healing, growth and restoration.</p></div>
+      <div className="footer-brand"><a className="brand brand-light" href="/"><BrandContent /></a><p>Creating safe spaces for healing, growth and restoration.</p></div>
       <div className="footer-links"><strong>Explore</strong>{links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}</div>
       <div className="footer-links"><strong>Our organisation</strong><a href="/about">About us</a><a href="/contact">Contact</a><a href="/resources">Resources</a><a href="/stories">Stories of Hope</a></div>
       <div className="footer-links"><strong>Trust & safety</strong><a href="/privacy">Privacy</a><a href="/urgent-help">Urgent help</a><a href="/safety">Safety guidelines</a><a href="/disclaimer">Disclaimer</a></div>

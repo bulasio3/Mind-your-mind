@@ -232,3 +232,14 @@ body{font-size:17px;line-height:1.65}
  .site-shell .nav-links{display:none;position:absolute;top:100%;left:0;z-index:60;min-width:250px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px #0002}
  .site-shell .nav-group:is(:hover,:focus-within)>.nav-links{display:grid}
 }
+
+/* Logo */
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand-logo{width:44px;height:44px;flex:none}
+.brand-light .brand-logo{border:1px solid #ffffff55;border-radius:50%}
+.brand-copy{display:flex;flex-direction:column;gap:4px;line-height:1}
+.brand .brand-copy strong{font-size:21px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.brand .brand-copy small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:.75}
+@media(max-width:420px){.brand-logo{width:38px;height:38px}.brand .brand-copy strong{font-size:18px}.brand .brand-copy small{font-size:11px;letter-spacing:.1em}}
+@media(max-width:480px){.site-header{gap:10px!important;padding-inline:14px!important}.brand{gap:9px}.brand .brand-copy small{font-size:10px;letter-spacing:.06em}.brand .brand-copy strong{font-size:17px}}
+@media(max-width:400px){.site-shell .desktop-explore-toggle>span{display:none}}
