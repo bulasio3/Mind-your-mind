@@ -5,6 +5,7 @@ import type { Session } from '@supabase/supabase-js'
 import { isSupabaseConfigured,supabase,type Story } from '../lib/supabase'
 import ContactPanel from '../components/ContactPanel'
 import UrgentHelpPanel from '../components/UrgentHelpPanel'
+import CounsellorPanel from '../components/CounsellorPanel'
 import TalkPanel from '../components/TalkPanel'
 import TrustPanel from '../components/TrustPanel'
 import AboutPanel from '../components/AboutPanel'
@@ -46,6 +47,7 @@ export default function AdminPage(){
   {section==='applications'&&<><SectionHeader section={SECTIONS.find(x=>x.id==='applications')!}/><ProviderApplicationsPanel/></>}
   {section==='directory'&&<><SectionHeader section={SECTIONS.find(x=>x.id==='directory')!}/><SupportDirectoryPanel userId={session.user.id}/></>}
   {section==='contact'&&<><SectionHeader section={SECTIONS.find(x=>x.id==='contact')!}/><ContactPanel userId={session.user.id}/></>}
+  {section==='counsellor'&&<><SectionHeader section={SECTIONS.find(x=>x.id==='counsellor')!}/><CounsellorPanel userId={session.user.id}/></>}
   {section==='talk'&&<><SectionHeader section={SECTIONS.find(x=>x.id==='talk')!}/><TalkPanel userId={session.user.id}/></>}
   {section==='trust'&&<><SectionHeader section={SECTIONS.find(x=>x.id==='trust')!}/><TrustPanel userId={session.user.id}/></>}
   {section==='about'&&<><SectionHeader section={SECTIONS.find(x=>x.id==='about')!}/><AboutPanel userId={session.user.id}/></>}

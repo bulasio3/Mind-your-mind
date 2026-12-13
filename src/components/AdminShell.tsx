@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Camera, Info, Contact, Heart, Home, LayoutGrid, LifeBuoy, Mail, MessageCircleQuestion, Phone, ShieldCheck, Users, UserCheck, Library, type LucideIcon } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
-export type SectionId = 'overview' | 'stories' | 'answers' | 'homepage' | 'topics' | 'urgent' | 'applications' | 'directory' | 'contact' | 'trust' | 'talk' | 'about' | 'community' | 'images' | 'newsletter'
+export type SectionId = 'overview' | 'stories' | 'answers' | 'homepage' | 'topics' | 'urgent' | 'applications' | 'directory' | 'contact' | 'trust' | 'talk' | 'counsellor' | 'about' | 'community' | 'images' | 'newsletter'
 
 export type Section = { id: SectionId; label: string; group: string; icon: LucideIcon; title: string; summary: string; tasks: string[] }
 
@@ -16,6 +16,7 @@ export const SECTIONS: Section[] = [
   { id: 'applications', label: 'Provider applications', group: 'Support and safety', icon: UserCheck, title: 'Provider applications', summary: 'Requests from organisations and professionals who want to be listed.', tasks: ['Review a new application', 'Mark it under review, accepted or rejected', 'Move an accepted provider into the directory'] },
   { id: 'directory', label: 'Support directory', group: 'Support and safety', icon: LifeBuoy, title: 'Support directory', summary: 'Verified providers that visitors can find on the website.', tasks: ['Add a provider you have checked yourself', 'Publish or hide a listing', 'Correct a phone number or address'] },
   { id: 'contact', label: 'Contact details', group: 'Website settings', icon: Contact, title: 'Contact details', summary: 'Your WhatsApp, telephone, email, address and social links.', tasks: ['Add the WhatsApp number with the country code', 'Change the contact email', 'Add your social media links'] },
+  { id: 'counsellor', label: 'Counsellor note', group: 'Website settings', icon: Users, title: 'Counsellor note', summary: 'A photo, comment and article from your counsellor on the homepage.', tasks: ['Add her comment', 'Choose her article'] },
   { id: 'talk', label: 'Talk to someone', group: 'Website settings', icon: Users, title: 'Talk to someone', summary: 'How visitors reach a counsellor or psychiatrist.', tasks: ['Set reply time, fee and languages', 'Describe how it works'] },
   { id: 'trust', label: 'Trust bar', group: 'Website settings', icon: ShieldCheck, title: 'Homepage trust bar', summary: 'Short statements near the top of the homepage that tell visitors who runs the site.', tasks: ['Say who runs the website', 'Name who reviews the content, with the date', 'Leave a box empty to hide it'] },
   { id: 'about', label: 'About page', group: 'Website settings', icon: Info, title: 'About page', summary: 'Who Mind Your Mind is, what it stands for and who it works with.', tasks: ['Update the opening statement', 'Describe the partnership with SIITA Nest', 'Edit the value cards'] },

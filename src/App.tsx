@@ -5,6 +5,7 @@ import { supabase } from './lib/supabase'
 import SitePhoto from './components/SitePhoto'
 import SocialLinks from './components/SocialLinks'
 import HomepageCollections from './components/HomepageCollections'
+import CounsellorNote from './components/CounsellorNote'
 import TalkSection from './components/TalkSection'
 import TrustBar from './components/TrustBar'
 import { ArrowRight, ArrowUpRight, BookOpen, HeartHandshake, Menu, ShieldCheck, Sprout, UsersRound, X, Mail } from 'lucide-react'
@@ -97,6 +98,8 @@ function App() {
         <TrustBar />
 
         <TalkSection />
+
+        <CounsellorNote />
 
         <section className="pathways section-wrap" id="support">
           <div className="section-heading centered">
