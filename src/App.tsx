@@ -46,28 +46,28 @@ function App() {
           <span>{menuOpen ? 'Close' : 'Explore'}</span>{menuOpen ? <X size={17} /> : <Menu size={17} />}
         </button>
         <nav id="primary-navigation" aria-label="Main navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}>
-          <div className="nav-group"><strong>Learn</strong>
+          <div className="nav-group"><strong tabIndex={0}>Learn</strong><div className="nav-links">
             <a href="/knowledge" onClick={closeMenu}>Knowledge centre</a>
             <a href="/therapy-types" onClick={closeMenu}>Therapy & treatment types</a>
             <a href="/answers" onClick={closeMenu}>Answers</a>
             <a href="/featured-reads" onClick={closeMenu}>Featured reads</a>
             <a href="/mental-health-tests" onClick={closeMenu}>Mental health tests</a>
-          </div>
-          <div className="nav-group"><strong>Get help</strong>
+          </div></div>
+          <div className="nav-group"><strong tabIndex={0}>Get help</strong><div className="nav-links">
             <a href="/urgent-help" onClick={closeMenu}>Urgent help</a>
             <a href="/support" onClick={closeMenu}>Support corner</a>
             <a href="/directory" onClick={closeMenu}>Find professional help</a>
             <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
-          </div>
-          <div className="nav-group"><strong>Community</strong>
+          </div></div>
+          <div className="nav-group"><strong tabIndex={0}>Community</strong><div className="nav-links">
             <a href="/community" onClick={closeMenu}>Community</a>
             <a href="/stories" onClick={closeMenu}>Stories of Hope</a>
             <a href="/faith" onClick={closeMenu}>Faith & wellbeing</a>
-          </div>
-          <div className="nav-group"><strong>About</strong>
+          </div></div>
+          <div className="nav-group"><strong tabIndex={0}>About</strong><div className="nav-links">
             <a href="/about" onClick={closeMenu}>About us</a>
             <a href="/contact" onClick={closeMenu}>Contact</a>
-          </div>
+          </div></div>
         </nav>
         <a className="header-cta" href="/support">Find support <ArrowUpRight size={16} /></a>
       </header>
@@ -120,7 +120,6 @@ function App() {
           <article><SitePhoto slot="home.community.primary" alt="People gathered together" optional /><h2>Community</h2><p>A place to listen, learn and encourage one another.</p><a className="button button-primary" href="/community">Discover our community</a></article>
         </section>
 
-        <aside className="home-strip section-wrap"><p><strong>Need a next step?</strong> Asking for help is a sign of courage.</p><a href="/directory">Find support options</a></aside>
         <aside className="home-strip section-wrap" id="faith"><p><strong>Faith and wellbeing.</strong> We make room for faith as part of healing.</p><a href="/faith">Learn more</a></aside>
 
         <section className="newsletter-section" id="contact">

@@ -8,7 +8,6 @@ const placements = [
   { key:'home.community.primary', label:'Homepage community — main photo', placement:'section', alt:'Friends spending time together outdoors' },
   { key:'home.community.secondary', label:'Homepage community — second photo', placement:'section', alt:'A small group having a supportive conversation' },
   { key:'home.stories.featured', label:'Homepage Stories of Hope photo', placement:'section', alt:'People sharing experiences' },
-  { key:'home.reads', label:'Homepage Featured reads card photo', placement:'section', alt:'A person reading' },
   { key:'answers.hero', label:'Answers page hero', placement:'hero', alt:'A supportive conversation in a calm setting' },
   { key:'knowledge.hero', label:'Knowledge Centre hero', placement:'hero', alt:'A welcoming mental health learning space' },
   { key:'support.hero', label:'Support Corner hero', placement:'hero', alt:'A supportive conversation' },
