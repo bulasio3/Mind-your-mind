@@ -9,6 +9,7 @@ import { supabase, type KnowledgeTopic, type PublicSupportProvider } from '../li
 import SitePhoto from '../components/SitePhoto'
 import ContactDetails from '../components/ContactDetails'
 import CommunityContent from '../components/CommunityContent'
+import AboutContent from '../components/AboutContent'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -183,10 +184,7 @@ export default function PublicPage({ page }: { page: PageKey }) {
           <div className="public-card-grid"><InfoCard icon={Heart} title="Make room for compassion">Respond to yourself and others with patience. Avoid shame, blame or treating distress as a personal or spiritual failure.</InfoCard><InfoCard icon={Sprout} title="Keep helpful supports connected">Trusted faith leaders and supportive communities may walk alongside a person, with their consent, while qualified professionals provide clinical care.</InfoCard><InfoCard icon={MessageCircle} title="Offer presence, not pressure">Ask what kind of support someone wants. Listening, practical help and companionship may be more useful than giving explanations or unsolicited advice.</InfoCard><InfoCard icon={BookOpen} title="Gentle personal reflection">If it is meaningful to you, prayer, journaling, meditation, music or time in nature may offer comfort. Stop any practice that increases distress.</InfoCard><InfoCard icon={UsersRound} title="Build supportive communities">Faith communities can encourage belonging, kindness and practical support while respecting privacy, personal choice and professional boundaries.</InfoCard><InfoCard icon={ShieldCheck} title="Do not delay urgent care">Spiritual practices should never be used to prevent someone from accessing medical or mental health assessment and treatment.</InfoCard></div>
           <div className="public-callout"><h3>Faith and professional support can work alongside each other.</h3><p>A trusted spiritual leader may offer personal encouragement, while qualified health professionals assess mental health concerns and discuss appropriate care. Neither role should be misrepresented as the other.</p><a className="text-link" href="/directory">Explore types of professional support <ArrowUpRight size={15}/></a></div>
         </>}
-        {page === 'about' && <>
-          <div className="about-statement"><h2>Heal. Grow. Thrive.</h2><p>We want mental-health conversations to feel more approachable, informed and connected to the realities of people and families in Uganda and across Africa.</p></div>
-          <div className="public-card-grid"><InfoCard icon={BookOpen} title="Education without stigma">Share accessible information that encourages understanding rather than fear or judgement.</InfoCard><InfoCard icon={HandHeart} title="Support with dignity">Help people discover practical support options and pathways to qualified care.</InfoCard><InfoCard icon={UsersRound} title="Connection with care">Encourage supportive relationships and communities with safety, privacy and clear boundaries.</InfoCard></div>
-        </>}
+        {page === 'about' && <AboutContent />}
         {page === 'directory' && <DirectoryPage />}
         {page === 'ask' && <AskPage />}
         {page === 'resources' && <>

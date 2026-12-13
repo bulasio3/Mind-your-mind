@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Camera, Contact, Heart, Home, LayoutGrid, LifeBuoy, Mail, MessageCircleQuestion, Phone, ShieldCheck, Users, UserCheck, Library, type LucideIcon } from 'lucide-react'
+import { Camera, Info, Contact, Heart, Home, LayoutGrid, LifeBuoy, Mail, MessageCircleQuestion, Phone, ShieldCheck, Users, UserCheck, Library, type LucideIcon } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
-export type SectionId = 'overview' | 'stories' | 'answers' | 'homepage' | 'topics' | 'urgent' | 'applications' | 'directory' | 'contact' | 'trust' | 'community' | 'images' | 'newsletter'
+export type SectionId = 'overview' | 'stories' | 'answers' | 'homepage' | 'topics' | 'urgent' | 'applications' | 'directory' | 'contact' | 'trust' | 'about' | 'community' | 'images' | 'newsletter'
 
 export type Section = { id: SectionId; label: string; group: string; icon: LucideIcon; title: string; summary: string; tasks: string[] }
 
@@ -17,6 +17,7 @@ export const SECTIONS: Section[] = [
   { id: 'directory', label: 'Support directory', group: 'Support and safety', icon: LifeBuoy, title: 'Support directory', summary: 'Verified providers that visitors can find on the website.', tasks: ['Add a provider you have checked yourself', 'Publish or hide a listing', 'Correct a phone number or address'] },
   { id: 'contact', label: 'Contact details', group: 'Website settings', icon: Contact, title: 'Contact details', summary: 'Your WhatsApp, telephone, email, address and social links.', tasks: ['Add the WhatsApp number with the country code', 'Change the contact email', 'Add your social media links'] },
   { id: 'trust', label: 'Trust bar', group: 'Website settings', icon: ShieldCheck, title: 'Homepage trust bar', summary: 'Short statements near the top of the homepage that tell visitors who runs the site.', tasks: ['Say who runs the website', 'Name who reviews the content, with the date', 'Leave a box empty to hide it'] },
+  { id: 'about', label: 'About page', group: 'Website settings', icon: Info, title: 'About page', summary: 'Who Mind Your Mind is, what it stands for and who it works with.', tasks: ['Update the opening statement', 'Describe the partnership with SIITA Nest', 'Edit the value cards'] },
   { id: 'community', label: 'Community page', group: 'Website settings', icon: Users, title: 'Community page', summary: 'The wording and join link on the community page.', tasks: ['Update the welcome text', 'Add the group invite link once moderators are ready', 'Change the notice about joining'] },
   { id: 'images', label: 'Website images', group: 'Website settings', icon: Camera, title: 'Website images', summary: 'Photographs used across the website.', tasks: ['Replace the homepage photograph', 'Add a short description for screen readers', 'Check how a photo looks before it goes live'] },
   { id: 'newsletter', label: 'Newsletter sign-ups', group: 'Audience', icon: Mail, title: 'Newsletter sign-ups', summary: 'People who asked to receive updates.', tasks: ['Copy the list of emails', 'Remove someone who asks to be removed', 'Check a new sign-up arrived'] },
