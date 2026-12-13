@@ -97,8 +97,6 @@ function App() {
 
         <TrustBar />
 
-        <TalkSection />
-
         <CounsellorNote />
 
         <section className="pathways section-wrap" id="support">
@@ -127,6 +125,8 @@ function App() {
         </section>
 
         <aside className="home-strip section-wrap" id="faith"><p><strong>Faith and wellbeing.</strong> We make room for faith as part of healing.</p><a href="/faith">Learn more</a></aside>
+
+        <TalkSection />
 
         <section className="newsletter-section" id="contact">
           <div className="newsletter-inner">
