@@ -9,6 +9,7 @@ import { Card } from '@astryxdesign/core/Card'
 import { Banner } from '@astryxdesign/core/Banner'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { FormLayout } from '@astryxdesign/core/FormLayout'
+import CounsellorPhoto from '../components/CounsellorPhoto'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { SECTIONS } from '../components/AdminShell'
 import { CrudManager, PageHeader, SettingsForm, type FieldDef } from './kit'
@@ -30,7 +31,7 @@ function CounsellorForm({ userId }: { userId: string }) {
   useEffect(() => { void supabase?.from('homepage_resources').select('slug,title').eq('resource_type', 'read').eq('status', 'published').order('title').then(({ data }) => setArticles(data ?? [])) }, [])
   const def = SETTINGS.counsellor
   const fields: FieldDef[] = useMemo(() => [...def.fields, { key: 'link', label: 'Full article', kind: 'select', options: [{ value: '', label: 'No article' }, ...articles.map(a => ({ value: '/featured-reads/' + a.slug, label: a.title }))] }], [def.fields, articles])
-  return <SettingsForm settingKey={def.key} userId={userId} defaults={def.defaults} fields={fields} intro={def.intro} />
+  return <><CounsellorPhoto userId={userId} /><SettingsForm settingKey={def.key} userId={userId} defaults={def.defaults} fields={fields} intro={def.intro} /></>
 }
 
 function SignIn({ onDone }: { onDone: () => void }) {

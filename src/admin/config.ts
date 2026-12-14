@@ -38,7 +38,7 @@ export const SETTINGS: Record<string, SettingsDef> = {
   talk: { key: TALK_KEY, defaults: talkDefaults, intro: 'Phone, WhatsApp, email and hours come from Contact details. Empty boxes are hidden.', fields: [
     t('heading', 'Heading'), t('intro', 'Introduction', 'area', { rows: 2 }), t('replyTime', 'Usual reply time'), t('fee', 'Fee (or “Free”)'), t('languages', 'Languages'),
     t('steps', 'How it works', 'area', { rows: 5, help: 'One step per line, written as: Title | Description' }), t('note', 'Safety note', 'area', { rows: 3 })] },
-  counsellor: { key: COUNSELLOR_KEY, defaults: emptyNote, intro: 'Upload her photo under Website images (“Homepage counsellor photo”). Publish her article as a Featured read, then choose it here. Leave the name or comment empty to hide this section.', fields: [
+  counsellor: { key: COUNSELLOR_KEY, defaults: emptyNote, intro: 'Add her photo above. Publish her article as a Featured read, then choose it here. Leave the name or comment empty to hide this section.', fields: [
     t('name', 'Name'), t('role', 'Role'), t('comment', 'Her comment', 'area', { rows: 4, max: 400 })] }
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import CounsellorPhoto from './CounsellorPhoto'
 import { supabase } from '../lib/supabase'
 import { COUNSELLOR_KEY, emptyNote, type Note } from '../lib/counsellor'
 
@@ -20,8 +21,8 @@ export default function CounsellorPanel({ userId }: { userId: string }) {
     const { error } = await supabase.from('site_settings').upsert({ setting_key: COUNSELLOR_KEY, setting_value: draft, is_public: true, updated_by: userId })
     setMessage(error ? error.message : 'Saved.')
   }
-  return <section className="admin-story-list"><form className="story-editor" onSubmit={save}>
-    <p>Upload her photo under Website Images, "Homepage counsellor photo". Publish her article as a Featured read, then choose it below. Leave the name or comment empty to hide this section.</p>
+  return <section className="admin-story-list"><CounsellorPhoto userId={userId} /><form className="story-editor" onSubmit={save}>
+    <p>Add her photo above. Publish her article as a Featured read, then choose it below. Leave the name or comment empty to hide this section.</p>
     <label>Name<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
     <label>Role<input value={draft.role} onChange={e => setDraft({ ...draft, role: e.target.value })} /></label>
     <label>Her comment<textarea rows={4} maxLength={400} value={draft.comment} onChange={e => setDraft({ ...draft, comment: e.target.value })} /></label>
