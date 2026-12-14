@@ -77,7 +77,6 @@ function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" /> A safe space to begin again</div>
             <h1>Your mind matters.<br /><em>Your story matters.</em><br />You matter.</h1>
             <p className="hero-lead">Whatever you are going through, you do not have to go through it alone. Find understanding, support and hope — one step at a time.</p>
             <div className="hero-actions">
@@ -101,7 +100,6 @@ function App() {
 
         <section className="pathways section-wrap" id="support">
           <div className="section-heading centered">
-            <span className="eyebrow">START WHERE YOU ARE</span>
             <h2>What brings you here today?</h2>
             <p>There is no right or wrong place to begin. Choose what feels closest to what you need right now.</p>
           </div>
@@ -131,7 +129,6 @@ function App() {
         <section className="newsletter-section" id="contact">
           <div className="newsletter-inner">
             <span className="newsletter-icon"><Mail size={22} /></span>
-            <span className="eyebrow">A LITTLE HOPE IN YOUR INBOX</span>
             <h2>Gentle reminders for the journey.</h2>
             <p>Thoughtful resources, encouraging words and updates from Mind Your Mind.</p>
             <form className="newsletter-form" onSubmit={subscribe}>
