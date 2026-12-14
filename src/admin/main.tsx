@@ -4,8 +4,8 @@ import '@astryxdesign/core/reset.css'
 import '@astryxdesign/core/astryx.css'
 import { Theme } from '@astryxdesign/core/theme'
 import { themes, defaultThemeSlug } from '../astryx-themes'
-import Preview from './Preview'
+import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><Theme theme={themes[defaultThemeSlug]}><Preview /></Theme></React.StrictMode>
+  <React.StrictMode><Theme theme={themes[defaultThemeSlug]}><App /></Theme></React.StrictMode>
 )
