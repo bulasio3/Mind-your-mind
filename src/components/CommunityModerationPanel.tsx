@@ -3,7 +3,8 @@ import { supabase } from '../lib/supabase'
 import { CheckCircle2,Eye,EyeOff,Flag,RefreshCw,Trash2 } from 'lucide-react'
 type Post={id:string;author_id:string;post_type:string;title:string;body:string;status:string;screening_reason:string;created_at:string}
 type Report={id:string;post_id:string|null;comment_id:string|null;reason:string;details:string;status:string;created_at:string}
-type Profile={user_id:string;username:string}\ntype Reply={id:string;post_id:string;author_id:string;body:string;status:string;screening_reason:string;created_at:string}
+type Profile={user_id:string;username:string}
+type Reply={id:string;post_id:string;author_id:string;body:string;status:string;screening_reason:string;created_at:string}
 export default function CommunityModerationPanel(){
  const [posts,setPosts]=useState<Post[]>([]),[replies,setReplies]=useState<Reply[]>([]),[reports,setReports]=useState<Report[]>([]),[profiles,setProfiles]=useState<Profile[]>([]),[tab,setTab]=useState<'queue'|'reports'|'published'>('queue'),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('')
  const load=useCallback(async()=>{if(!supabase)return;setBusy(true);setError('');const [{data:p,error:pe},{data:r,error:re},{data:cm,error:ce}]=await Promise.all([supabase.from('community_posts').select('*').order('created_at',{ascending:false}).limit(100),supabase.from('community_reports').select('*').order('created_at',{ascending:false}).limit(100),supabase.from('community_comments').select('*').order('created_at',{ascending:false}).limit(100)]);if(pe)setError(pe.message);else setPosts(p??[]);if(re)setError(re.message);else setReports(r??[]);if(ce)setError(ce.message);else setReplies(cm??[]);const ids=[...new Set((p??[]).map(x=>x.author_id))];if(ids.length){const {data:u}=await supabase.from('community_profiles').select('user_id,username').in('user_id',ids);setProfiles(u??[])}setBusy(false)},[])
