@@ -290,3 +290,7 @@ revoke all on function public.community_set_helpful_comment(uuid,uuid) from publ
 grant execute on function public.community_set_helpful_comment(uuid,uuid) to authenticated;
 
 -- The automated screen remains deliberately rule-based in this first release.
+
+-- Keep the public feed read-only for guests; member actions still require auth.
+revoke update on public.community_posts from anon;
+-- The app only reads public posts, public categories and pseudonymous profiles before sign-in.
