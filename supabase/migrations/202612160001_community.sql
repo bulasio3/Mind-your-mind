@@ -239,3 +239,54 @@ create policy "Authenticated content checks" on public.community_content_checks 
 
 -- Restrict member-controlled status and moderation metadata by routing moderation
 -- through admin-only policies at the table level; UI never exposes these fields.
+
+-- Public readers can see pseudonymous display names, never email addresses.
+grant select on public.community_profiles to anon;
+drop policy if exists "Public pseudonyms are visible" on public.community_profiles;
+create policy "Public pseudonyms are visible" on public.community_profiles for select to anon using(true);
+
+-- Prevent authors from changing moderation status or internal screening metadata.
+create or replace function public.community_protect_moderation_fields() returns trigger
+language plpgsql security definer set search_path='' as $$
+begin
+ if not public.community_is_admin() then
+   new.status := old.status;
+   new.screening_reason := old.screening_reason;
+ end if;
+ return new;
+end; $$;
+drop trigger if exists community_posts_protect_moderation on public.community_posts;
+create trigger community_posts_protect_moderation before update on public.community_posts
+for each row execute function public.community_protect_moderation_fields();
+drop trigger if exists community_comments_protect_moderation on public.community_comments;
+create trigger community_comments_protect_moderation before update on public.community_comments
+for each row execute function public.community_protect_moderation_fields();
+
+-- Members may update their own text but cannot change author, target, or moderation status.
+drop policy if exists "Authors update own posts" on public.community_posts;
+create policy "Authors update own posts" on public.community_posts for update to authenticated
+using(author_id=(select auth.uid()) or public.community_is_admin())
+with check(author_id=(select auth.uid()) or public.community_is_admin());
+
+revoke update on public.community_comments from authenticated;
+drop policy if exists "Authors or admins delete comments" on public.community_comments;
+create policy "Authors or admins delete comments" on public.community_comments for delete to authenticated
+using(author_id=(select auth.uid()) or public.community_is_admin());
+
+-- Comment helpful answer selection is only permitted to the question author or an administrator.
+create or replace function public.community_set_helpful_comment(p_post uuid,p_comment uuid)
+returns void language plpgsql security definer set search_path='' as $$
+begin
+ if not exists(select 1 from public.community_posts p where p.id=p_post and p.post_type='question'
+   and (p.author_id=(select auth.uid()) or public.community_is_admin())) then
+   raise exception 'Only the question author or an administrator can select a helpful answer.';
+ end if;
+ if p_comment is not null and not exists(select 1 from public.community_comments c where c.id=p_comment and c.post_id=p_post and c.status='published') then
+   raise exception 'The selected reply is not available.';
+ end if;
+ update public.community_posts set helpful_comment_id=p_comment where id=p_post;
+end; $$;
+revoke all on function public.community_set_helpful_comment(uuid,uuid) from public;
+grant execute on function public.community_set_helpful_comment(uuid,uuid) to authenticated;
+
+-- The automated screen remains deliberately rule-based in this first release.
