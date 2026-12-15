@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import BrandContent from '../components/BrandContent'
 import { supabase } from '../lib/supabase'
-import { ArrowLeft, Bookmark, ChevronDown, CircleHelp, Flag, Heart, LogIn, MessageCircle, MessagesSquare, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Users } from 'lucide-react'
+import { ArrowLeft, Bookmark, CircleHelp, Flag, LogIn, MessageCircle, MessagesSquare, Plus, Send, ShieldCheck, ThumbsUp, Users } from 'lucide-react'
 
 type Category={id:string;name:string;slug:string;description:string}
 type Profile={user_id:string;username:string}
