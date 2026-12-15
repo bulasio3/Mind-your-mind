@@ -6,6 +6,7 @@ import PublicPage from './pages/PublicPage'
 import ProviderApplicationPage from './pages/ProviderApplicationPage'
 import AnswersPage from './pages/AnswersPage'
 import ResourcesPage from './pages/ResourcesPage'
+import CommunityPage from './pages/CommunityPage'
 import BackToTop from './components/BackToTop'
 import UrgentHelpLink from './components/UrgentHelpLink'
 import UrgentHelpPage from './pages/UrgentHelpPage'
@@ -23,6 +24,6 @@ const resourceBase = resourceKind === 'test' ? '/mental-health-tests' : resource
 const resourceSlug = resourceKind && path.startsWith(resourceBase + '/') ? path.slice(resourceBase.length + 1) : undefined
 const answerPath = path.startsWith('/answers')
 const answerSlug = path.startsWith('/answers/') ? path.slice('/answers/'.length) : undefined
-const Page = path === '/admin' ? () => null : resourceKind ? () => <ResourcesPage kind={resourceKind} slug={resourceSlug} /> : answerPath ? () => <AnswersPage slug={answerSlug} /> : path === '/stories' ? StoriesPage : path === '/urgent-help' ? UrgentHelpPage : path === '/apply-to-list' ? ProviderApplicationPage : publicRoutes.includes(path) ? () => <PublicPage page={path.slice(1) as Parameters<typeof PublicPage>[0]['page']} /> : App
+const Page = path === '/community' ? CommunityPage : path === '/admin' ? () => null : resourceKind ? () => <ResourcesPage kind={resourceKind} slug={resourceSlug} /> : answerPath ? () => <AnswersPage slug={answerSlug} /> : path === '/stories' ? StoriesPage : path === '/urgent-help' ? UrgentHelpPage : path === '/apply-to-list' ? ProviderApplicationPage : publicRoutes.includes(path) ? () => <PublicPage page={path.slice(1) as Parameters<typeof PublicPage>[0]['page']} /> : App
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Page /><UrgentHelpLink /><BackToTop /></React.StrictMode>)
