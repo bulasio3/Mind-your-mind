@@ -294,3 +294,9 @@ grant execute on function public.community_set_helpful_comment(uuid,uuid) to aut
 -- Keep the public feed read-only for guests; member actions still require auth.
 revoke update on public.community_posts from anon;
 -- The app only reads public posts, public categories and pseudonymous profiles before sign-in.
+
+-- Administrators can hide or restore comments; members cannot alter comment status.
+grant update on public.community_comments to authenticated;
+drop policy if exists "Admins moderate comments" on public.community_comments;
+create policy "Admins moderate comments" on public.community_comments for update to authenticated
+using(public.community_is_admin()) with check(public.community_is_admin());
