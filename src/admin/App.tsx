@@ -12,6 +12,7 @@ import { FormLayout } from '@astryxdesign/core/FormLayout'
 import CounsellorPhoto from '../components/CounsellorPhoto'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { SECTIONS } from '../components/AdminShell'
+import CommunityModerationPanel from '../components/CommunityModerationPanel'
 import { CrudManager, PageHeader, SettingsForm, type FieldDef } from './kit'
 import { SETTINGS, answers, directory, resources, stories, topics } from './config'
 import { Applications, Images, Newsletter, Overview } from './panels'
@@ -95,7 +96,8 @@ export default function App() {
       {section === 'overview' && <Overview go={go} />}
       {crud && <CrudManager key={section} cfg={crud} userId={userId} />}
       {section === 'counsellor' && <CounsellorForm userId={userId} />}
-      {setting && section !== 'counsellor' && <SettingsForm key={section} settingKey={setting.key} userId={userId} defaults={setting.defaults} fields={setting.fields} intro={setting.intro} />}
+      {section === 'community' && <CommunityModerationPanel />}
+      {setting && section !== 'counsellor' && section !== 'community' && <SettingsForm key={section} settingKey={setting.key} userId={userId} defaults={setting.defaults} fields={setting.fields} intro={setting.intro} />}
       {section === 'applications' && <Applications />}
       {section === 'images' && <Images userId={userId} />}
       {section === 'newsletter' && <Newsletter />}
