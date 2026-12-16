@@ -60,6 +60,7 @@ function App() {
             <a href="/support" onClick={closeMenu}>Support corner</a>
             <a href="/directory" onClick={closeMenu}>Find professional help</a>
             <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
+            <a href="/ask" onClick={closeMenu}>Ask a Counsellor</a>
           </div></div>
           <div className="nav-group"><strong tabIndex={0}>Community</strong><div className="nav-links">
             <a href="/community" onClick={closeMenu}>Community</a>
