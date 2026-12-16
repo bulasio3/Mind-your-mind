@@ -1174,3 +1174,55 @@ html:has(.community-page){
   .community-username-setup{padding:22px 18px}
   .community-username-setup form>.button{width:100%;justify-content:center}
 }
+
+
+/* Conversation-first cards and threaded discussion replies */
+.community-card-author{font-weight:700;color:#52665A}
+.community-card-stats{
+  display:inline-flex;align-items:center;gap:6px;
+  color:#718075;font-size:13px;font-weight:700;
+  white-space:nowrap;
+}
+.community-card-stats svg{color:#78917E}
+.community-page .community-post-card{
+  background:linear-gradient(150deg,#FFFEFA 0%,#FBFCF8 100%);
+}
+.community-page .community-post-foot{
+  align-items:center;gap:10px 16px;
+}
+.community-page .community-post-foot>span:first-child{margin-right:auto}
+.community-page .community-post-foot button{
+  padding:7px 10px;border-radius:9px;
+}
+.community-page .community-post-foot button:first-of-type{
+  background:#EAF1E8;color:#365F53;
+}
+.community-thread-intro{
+  margin:-5px 0 18px;color:#718075;font-size:14px;line-height:1.7;
+}
+.community-detail>h3{
+  margin:30px 0 12px;color:#34443A;font-family:var(--display);font-size:22px;
+}
+.community-detail>.community-comment{
+  position:relative;margin:16px 0;padding:20px 22px;
+  border-color:#E2E8DE;background:#FFFEFA;
+}
+.community-thread-reply{
+  margin:12px 0 8px 34px!important;
+  padding:16px 18px!important;
+  border-left:3px solid #A8BCA9!important;
+  border-radius:5px 14px 14px 5px!important;
+  background:#F3F6F0!important;
+}
+.community-thread-reply:before{
+  content:"";position:absolute;left:-24px;top:-13px;
+  width:20px;height:25px;border-left:1px solid #B8C9B8;
+  border-bottom:1px solid #B8C9B8;border-radius:0 0 0 12px;
+}
+.community-thread-reply .community-comment-actions{margin-top:10px}
+.community-detail .community-comment-actions{gap:8px 12px}
+@media(max-width:600px){
+  .community-page .community-post-foot>span:first-child{width:100%;margin:0}
+  .community-card-stats{font-size:12px}
+  .community-thread-reply{margin-left:16px!important;padding:14px!important}
+}
