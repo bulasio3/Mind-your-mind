@@ -1290,3 +1290,12 @@ html:has(.community-page){
 
 .ask-google{align-items:center;min-height:48px}
 .ask-google .google-account-icon{display:block;width:20px;height:20px;flex:0 0 20px}
+
+
+/* Clear, calm status and two-question limit on the private counsellor form */
+.ask-compose{gap:22px}
+.ask-compose .ask-privacy-copy{margin-top:12px;padding:13px 15px;border-left:3px solid #91AA91;border-radius:4px 11px 11px 4px;background:#F3F6F0;color:#526456}
+.ask-question-limit{font-size:14px;font-weight:700;color:#557B68!important}
+.ask-success{grid-column:1/-1;margin:0;padding:15px 18px;border:1px solid #CFE1CB;border-radius:13px;background:#EDF6E9;color:#315C3D;font-weight:700;line-height:1.65}
+.ask-limit-reached{padding:18px;border:1px solid #DCE7D9;border-radius:14px;background:#F5F7F2;color:#435B49;line-height:1.7}
+.ask-limit-reached p{margin:6px 0 0}
