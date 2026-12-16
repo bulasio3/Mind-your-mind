@@ -98,7 +98,7 @@ export default function App() {
       {crud && <CrudManager key={section} cfg={crud} userId={userId} />}
       {section === 'counsellor' && <CounsellorForm userId={userId} />}
       {section === 'community' && <CommunityModerationPanel />}
-      {section === 'inbox' && <CounsellorInboxPanel userId={userId} />
+      {section === 'inbox' && <CounsellorInboxPanel userId={userId} />}
       {setting && section !== 'counsellor' && section !== 'community' && <SettingsForm key={section} settingKey={setting.key} userId={userId} defaults={setting.defaults} fields={setting.fields} intro={setting.intro} />}
       {section === 'applications' && <Applications />}
       {section === 'images' && <Images userId={userId} />}
