@@ -1226,3 +1226,63 @@ html:has(.community-page){
   .community-card-stats{font-size:12px}
   .community-thread-reply{margin-left:16px!important;padding:14px!important}
 }
+
+
+/* Private Ask a Counsellor experience */
+.ask-counsellor{max-width:920px;margin:34px auto 70px;display:grid;gap:24px}
+.ask-private-banner,.ask-compose,.ask-history,.ask-auth-card{padding:clamp(20px,3vw,30px);border:1px solid #E0E8DD;border-radius:20px;background:#FFFEFA;box-shadow:0 8px 26px rgba(52,68,58,.045)}
+.ask-private-banner{background:#F0F5EE;color:#3F5948}
+.ask-private-banner p,.ask-compose p{margin:7px 0 0;line-height:1.75;color:#637166}
+.ask-auth-card{max-width:540px;width:100%;margin:0 auto;display:grid;gap:16px}
+.ask-auth-card h2,.ask-compose h2,.ask-history h2{margin:5px 0 8px;color:#34443A;font-size:clamp(22px,3vw,28px)}
+.ask-auth-card>p{margin:0;color:#657268;line-height:1.7}
+.ask-auth-card form,.ask-compose form{display:grid;gap:16px}
+.ask-auth-card label,.ask-compose label,.counsellor-inbox label{display:grid;gap:8px;color:#405448;font-weight:700}
+.ask-auth-card input,.ask-compose input,.ask-compose textarea,.counsellor-inbox textarea,.counsellor-inbox select,.counsellor-inbox-toolbar select{width:100%;padding:13px 15px;border:1px solid #CDD9CC;border-radius:12px;background:#fff;color:#303D36;font:inherit}
+.ask-auth-card input,.ask-compose input{min-height:48px}
+.ask-compose textarea,.counsellor-inbox textarea{resize:vertical;line-height:1.7}
+.ask-auth-card input:focus,.ask-compose input:focus,.ask-compose textarea:focus,.counsellor-inbox textarea:focus{outline:none;border-color:#7D9B83;box-shadow:0 0 0 4px rgba(85,123,104,.13)}
+.ask-google{display:flex;justify-content:center;gap:10px}
+.ask-google strong{font-size:18px}
+.ask-divider{text-align:center;color:#879187;font-size:13px}
+.ask-mode,.ask-signout{justify-self:start;color:#557B68;font-weight:700;text-decoration:underline}
+.ask-history-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.ask-question-card{padding:20px 0;border-top:1px solid #E7ECE4}
+.ask-question-meta{display:flex;justify-content:space-between;gap:12px;color:#778378;font-size:13px;text-transform:capitalize}
+.ask-question-meta span,.ask-status{padding:4px 9px;border-radius:99px;background:#EEF3EA;color:#4B6854;font-weight:700}
+.ask-question-card h3{margin:12px 0 8px;color:#34443A;font-size:19px}
+.ask-question-message,.counsellor-question-body{white-space:pre-wrap;line-height:1.8;color:#4D5B51;overflow-wrap:anywhere}
+.ask-counsellor-reply{margin:18px 0 0;padding:18px;border-left:3px solid #78977D;border-radius:5px 14px 14px 5px;background:#F0F5EE}
+.ask-counsellor-reply strong{display:block;color:#3F5948}
+.ask-counsellor-reply time,.counsellor-reply-history time{display:block;margin-top:4px;color:#7A867B;font-size:12px}
+.ask-counsellor-reply p{margin:10px 0 0;white-space:pre-wrap;line-height:1.8;color:#3E5145}
+.ask-empty{padding:20px;color:#758176;background:#F7F8F4;border-radius:13px;line-height:1.7}
+.ask-error,.ask-notice{padding:13px 16px;border-radius:12px;line-height:1.6}
+.ask-error{background:#FFF0ED;color:#8B3D32}
+.ask-notice{background:#EEF5EA;color:#42634A}
+.counsellor-inbox{display:grid;gap:18px}
+.counsellor-inbox-toolbar{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.counsellor-inbox-toolbar label{display:grid;gap:7px;font-weight:700;color:#46594B}
+.counsellor-inbox-toolbar button{padding:10px 14px;border:1px solid #D8E2D6;border-radius:10px;background:#F7F9F5;color:#46604E}
+.counsellor-inbox-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.counsellor-inbox-list,.counsellor-inbox-detail{min-width:0;padding:20px;border:1px solid #E1E8DE;border-radius:18px;background:#FFFEFA}
+.counsellor-inbox-list h2{margin:0 0 12px;font-size:20px;color:#34443A}
+.counsellor-inbox-list h2 span{font-size:13px;color:#778378}
+.counsellor-inbox-list>button{display:block;width:100%;padding:14px 12px;text-align:left;border-top:1px solid #E8EDE5;border-radius:8px}
+.counsellor-inbox-list>button.selected{background:#EFF5EC}
+.counsellor-inbox-list>button strong,.counsellor-inbox-list>button small{display:block}
+.counsellor-inbox-list>button strong{color:#34443A;line-height:1.5}
+.counsellor-inbox-list>button small{margin:5px 0;color:#7A867B;text-transform:capitalize}
+.counsellor-inbox-list>button p{margin:0;color:#68766C;font-size:13px;line-height:1.6}
+.counsellor-question-heading h2{margin:13px 0;color:#34443A;font-size:24px}
+.counsellor-question-heading time{margin-left:10px;color:#7A867B;font-size:12px}
+.counsellor-question-body{padding:16px;background:#F7F8F4;border-radius:12px}
+.counsellor-reply-history{margin:22px 0}
+.counsellor-reply-history h3{font-size:17px;color:#405448}
+.counsellor-reply-history article{padding:13px 0;border-top:1px solid #E8EDE5}
+.counsellor-reply-history article p{white-space:pre-wrap;line-height:1.75;color:#4D5B51}
+.counsellor-inbox-detail form{display:grid;gap:13px}
+.counsellor-inbox-detail>.ask-signout{margin-top:16px}
+.ask-status.answered{background:#EAF4E9;color:#42634A}
+.ask-status.closed{background:#F0F1EF;color:#687268}
+@media(max-width:760px){.counsellor-inbox-grid{grid-template-columns:1fr}.ask-history-head{align-items:flex-start}}
