@@ -1286,3 +1286,7 @@ html:has(.community-page){
 .ask-status.answered{background:#EAF4E9;color:#42634A}
 .ask-status.closed{background:#F0F1EF;color:#687268}
 @media(max-width:760px){.counsellor-inbox-grid{grid-template-columns:1fr}.ask-history-head{align-items:flex-start}}
+
+
+.ask-google{align-items:center;min-height:48px}
+.ask-google .google-account-icon{display:block;width:20px;height:20px;flex:0 0 20px}
