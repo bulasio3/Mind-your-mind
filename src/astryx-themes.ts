@@ -16,4 +16,4 @@ export const themes = {
 } as const;
 export type ThemeSlug = keyof typeof themes;
 
-export const defaultThemeSlug: keyof typeof themes = "stone";
+export const defaultThemeSlug: keyof typeof themes = "matcha";
