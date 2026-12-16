@@ -918,3 +918,19 @@ body:has(.community-auth-overlay){overflow:hidden}
  .community-auth-overlay{padding:12px;align-items:center}
  .community-auth-modal{max-height:calc(100vh - 24px);padding:22px 18px}
 }
+
+
+/* Community interaction feedback */
+.community-post-foot button.community-action-active,
+.community-comment-actions button.community-action-active{
+  color:#2563EB;
+}
+.community-post-foot button.community-action-active svg,
+.community-comment-actions button.community-action-active svg{
+  color:#2563EB;
+  stroke:#2563EB;
+}
+.community-post-foot button,
+.community-comment-actions button{
+  transition:color .16s ease;
+}
