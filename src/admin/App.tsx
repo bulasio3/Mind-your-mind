@@ -13,6 +13,7 @@ import CounsellorPhoto from '../components/CounsellorPhoto'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { SECTIONS } from '../components/AdminShell'
 import CommunityModerationPanel from '../components/CommunityModerationPanel'
+import CounsellorInboxPanel from '../components/CounsellorInboxPanel'
 import { CrudManager, PageHeader, SettingsForm, type FieldDef } from './kit'
 import { SETTINGS, answers, directory, resources, stories, topics } from './config'
 import { Applications, Images, Newsletter, Overview } from './panels'
@@ -97,6 +98,7 @@ export default function App() {
       {crud && <CrudManager key={section} cfg={crud} userId={userId} />}
       {section === 'counsellor' && <CounsellorForm userId={userId} />}
       {section === 'community' && <CommunityModerationPanel />}
+      {section === 'inbox' && <CounsellorInboxPanel userId={userId} />
       {setting && section !== 'counsellor' && section !== 'community' && <SettingsForm key={section} settingKey={setting.key} userId={userId} defaults={setting.defaults} fields={setting.fields} intro={setting.intro} />}
       {section === 'applications' && <Applications />}
       {section === 'images' && <Images userId={userId} />}
