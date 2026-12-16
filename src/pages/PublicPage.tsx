@@ -10,6 +10,7 @@ import { supabase, type KnowledgeTopic, type PublicSupportProvider } from '../li
 import SitePhoto from '../components/SitePhoto'
 import ContactDetails from '../components/ContactDetails'
 import CommunityContent from '../components/CommunityContent'
+import AskCounsellor from '../components/AskCounsellor'
 import AboutContent from '../components/AboutContent'
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
@@ -107,12 +108,7 @@ function DirectoryPage() {
  <div className="public-callout"><h3>Are you a mental health professional or support organisation?</h3><p>Submit your service details for review. Applications are private, and no listing is published until our team completes its checks.</p><a className="text-link" href="/apply-to-list">Apply to be considered for the directory <ArrowUpRight size={15}/></a></div>
  </>
 }
-function AskPage() {
-  return <><div className="ask-layout"><div className="ask-process"><span className="eyebrow">HOW IT WILL WORK</span><h2>Your question deserves a thoughtful response.</h2><p>When this service opens, questions will go through a careful review before an educational answer is shared.</p><ol><li><span>01</span><div><strong>Send a question</strong><small>You will be able to choose whether your name is included.</small></div></li><li><span>02</span><div><strong>Safety and privacy review</strong><small>Moderators will remove identifying details and check whether the question is suitable to answer publicly.</small></div></li><li><span>03</span><div><strong>Educational response</strong><small>Approved questions may receive general guidance. This will not be diagnosis or personal treatment.</small></div></li></ol></div><aside className="ask-side-note"><LockKeyhole size={25}/><h3>Your privacy matters.</h3><p>We will explain what information is collected, who can review it and how it may be used before accepting submissions.</p><span className="coming-soon-label">QUESTION SUBMISSIONS NOT OPEN YET</span></aside></div>
-    <div className="gentle-note"><ShieldCheck/><p><strong>Please do not send urgent or identifying information.</strong> This service will not be monitored for emergencies. If someone is in immediate danger, seek urgent local help or go to an appropriate health facility.</p></div>
-  </>
-}
-
+function AskPage() { return <AskCounsellor /> }
 
 function WellbeingCheckIn() {
   const [feeling, setFeeling] = useState('')
