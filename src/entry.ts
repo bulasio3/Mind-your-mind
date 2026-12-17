@@ -1,7 +1,17 @@
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
-if (path === '/admin') {
-  void import('./admin/main')
-} else {
-  void import('./main')
+async function start() {
+  if (path === '/admin') {
+    // Load the admin design-system styles before mounting its React application.
+    await import('@astryxdesign/core/reset.css')
+    await import('@astryxdesign/core/astryx.css')
+    await import('@astryxdesign/theme-stone/theme.css')
+    await import('@astryxdesign/theme-stone/fonts.css')
+    await import('./admin/main')
+    return
+  }
+
+  await import('./main')
 }
+
+void start()
