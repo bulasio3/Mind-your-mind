@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowUpRight, Bell, ChevronRight, HeartHandshake, Inbox, LayoutDashboard, LogOut, Menu, Search, Settings2, X } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, HeartHandshake, Inbox, LayoutDashboard, LogOut, Menu, X } from 'lucide-react'
 import CounsellorPhoto from '../components/CounsellorPhoto'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { SECTIONS } from '../components/AdminShell'
@@ -86,7 +86,8 @@ export default function App() {
   const setting = SETTINGS[section]
   const crud = CRUD[section as keyof typeof CRUD]
   const isInbox = section === 'inbox'
-  const title = section === 'overview' ? 'Your website at a glance' : def.title
+  const friendlyTitles: Record<string, string> = { stories: 'Stories of hope', answers: 'Helpful answers', homepage: 'Homepage features', topics: 'Learning topics', urgent: 'Urgent help information', applications: 'Applications to join', directory: 'Support directory', contact: 'Contact details', counsellor: 'Counsellor feature', talk: 'Getting support', trust: 'Trust and safety', about: 'About the website', community: 'Community care', images: 'Website photos', newsletter: 'Newsletter readers', inbox: 'Private inbox' }
+  const title = section === 'overview' ? 'Your website at a glance' : friendlyTitles[section] ?? def.title
   const content = <div className="mm-page-content">
     <PageHeader title={title} summary={section === 'overview' ? 'A calm place to keep everything up to date.' : def.summary} />
     {section === 'overview' && <Overview go={go} />}
@@ -114,7 +115,7 @@ export default function App() {
     </aside>
     {mobileNav && <button className="mm-backdrop" onClick={() => setMobileNav(false)} aria-label="Close navigation"/>}
     <div className="mm-main">
-      <header className="mm-topbar"><button className="mm-menu-toggle" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu size={21}/></button><div className="mm-breadcrumb">Website care <ChevronRight size={15}/><span>{isInbox ? 'Private inbox' : def.title}</span></div><div className="mm-top-actions"><a href="/" target="_blank" rel="noreferrer">View website <ArrowUpRight size={16}/></a><button className={isInbox ? 'mm-inbox-btn selected' : 'mm-inbox-btn'} onClick={() => go(isInbox ? 'overview' : 'inbox')}><Inbox size={18}/>Private inbox</button></div></header>
+      <header className="mm-topbar"><button className="mm-menu-toggle" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu size={21}/></button><div className="mm-breadcrumb">Website care <ChevronRight size={15}/><span>{isInbox ? 'Private inbox' : friendlyTitles[section] ?? def.title}</span></div><div className="mm-top-actions"><a href="/" target="_blank" rel="noreferrer">View website <ArrowUpRight size={16}/></a><button className={isInbox ? 'mm-inbox-btn selected' : 'mm-inbox-btn'} onClick={() => go(isInbox ? 'overview' : 'inbox')}><Inbox size={18}/>Private inbox</button></div></header>
       {content}
       <footer className="mm-footer">Mind Your Mind <span>·</span> A little care goes a long way.</footer>
     </div>
