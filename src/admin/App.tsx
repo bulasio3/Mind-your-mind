@@ -1,14 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { AppShell } from '@astryxdesign/core/AppShell'
-import { SideNav, SideNavHeading, SideNavItem, SideNavSection } from '@astryxdesign/core/SideNav'
-import { VStack, HStack } from '@astryxdesign/core/Layout'
-import { Text, Heading } from '@astryxdesign/core/Text'
-import { Button } from '@astryxdesign/core/Button'
-import { Card } from '@astryxdesign/core/Card'
-import { Banner } from '@astryxdesign/core/Banner'
-import { TextInput } from '@astryxdesign/core/TextInput'
-import { FormLayout } from '@astryxdesign/core/FormLayout'
+import { ArrowUpRight, Bell, ChevronRight, HeartHandshake, Inbox, LayoutDashboard, LogOut, Menu, Search, Settings2, X } from 'lucide-react'
 import CounsellorPhoto from '../components/CounsellorPhoto'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { SECTIONS } from '../components/AdminShell'
@@ -18,14 +10,19 @@ import { CrudManager, PageHeader, SettingsForm, type FieldDef } from './kit'
 import { SETTINGS, answers, directory, resources, stories, topics } from './config'
 import { Applications, Images, Newsletter, Overview } from './panels'
 
-const GROUPS = ['Content', 'Support and safety', 'Website settings', 'Audience']
+const GROUPS = [
+  { title: 'Your content', ids: ['stories', 'answers', 'homepage', 'topics'] },
+  { title: 'Care and community', ids: ['urgent', 'applications', 'directory', 'community'] },
+  { title: 'Website details', ids: ['contact', 'counsellor', 'talk', 'trust', 'about', 'images'] },
+  { title: 'Your audience', ids: ['newsletter'] },
+]
 const CRUD = { stories, answers, homepage: resources, topics, directory }
 
 function useHash(): [string, (id: string) => void] {
   const read = () => { const h = window.location.hash.replace('#', ''); return SECTIONS.some(s => s.id === h) ? h : 'overview' }
   const [id, setId] = useState(read)
   useEffect(() => { const on = () => setId(read()); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on) }, [])
-  return [id, (next: string) => { window.location.hash = next === 'overview' ? '' : next; setId(next); window.scrollTo({ top: 0 }) }]
+  return [id, (next: string) => { window.location.hash = next === 'overview' ? '' : next; setId(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }]
 }
 
 function CounsellorForm({ userId }: { userId: string }) {
@@ -36,31 +33,37 @@ function CounsellorForm({ userId }: { userId: string }) {
   return <><CounsellorPhoto userId={userId} /><SettingsForm settingKey={def.key} userId={userId} defaults={def.defaults} fields={fields} intro={def.intro} /></>
 }
 
-function SignIn({ onDone }: { onDone: () => void }) {
+function SignIn() {
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('')
   async function login(e: FormEvent) {
     e.preventDefault(); if (!supabase) return
     setBusy(true); setError('')
     const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) setError('Sign-in failed. Check your details or contact the platform owner.')
-    else onDone()
+    if (error) setError('We could not sign you in. Please check your email and password.')
     setBusy(false)
   }
-  return <VStack gap={5} hAlign="center" padding={8}><VStack gap={5} style={{ width: 'min(440px, 100%)' }}>
-    <VStack gap={1}><Heading level={1}>Mind Your Mind</Heading><Text type="body" color="secondary">Administration. Sign in with your administrator account.</Text></VStack>
-    {!isSupabaseConfigured && <Banner status="warning" title="Not connected" description="Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to the Vercel environment variables." />}
-    {error && <Banner status="error" title={error} container="card" />}
-    <Card padding={6}><form onSubmit={e => void login(e)}><VStack gap={4}><FormLayout>
-      <TextInput label="Email" type="email" autoComplete="username" value={email} onChange={setEmail} isRequired />
-      <TextInput label="Password" type="password" autoComplete="current-password" value={password} onChange={setPassword} isRequired />
-    </FormLayout><Button type="submit" label={busy ? 'Signing in…' : 'Sign in'} variant="primary" isDisabled={busy || !isSupabaseConfigured} /></VStack></form></Card>
-    <Button label="Back to the website" variant="ghost" href="/" />
-  </VStack></VStack>
+  return <main className="mm-login">
+    <section className="mm-login-card">
+      <div className="mm-brand-mark"><HeartHandshake size={26}/></div>
+      <p className="mm-kicker">MIND YOUR MIND</p>
+      <h1>Welcome back</h1>
+      <p className="mm-muted">Sign in to look after your website.</p>
+      {!isSupabaseConfigured && <p className="mm-alert">The website connection is not configured yet.</p>}
+      {error && <p className="mm-alert">{error}</p>}
+      <form onSubmit={e => void login(e)}>
+        <label>Email address<input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required /></label>
+        <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>
+        <button className="mm-primary-btn" type="submit" disabled={busy || !isSupabaseConfigured}>{busy ? 'Signing you in…' : 'Sign in'}</button>
+      </form>
+      <a className="mm-back-link" href="/">← Back to Mind Your Mind</a>
+    </section>
+  </main>
 }
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null), [checking, setChecking] = useState(true), [isAdmin, setIsAdmin] = useState(false)
   const [section, go] = useHash()
+  const [mobileNav, setMobileNav] = useState(false)
   const checkRole = useCallback(async (s: Session | null) => {
     if (!supabase || !s) { setIsAdmin(false); setChecking(false); return }
     const { data, error } = await supabase.from('user_roles').select('role').eq('user_id', s.user.id).maybeSingle()
@@ -74,35 +77,46 @@ export default function App() {
     return () => { alive = false; l.subscription.unsubscribe() }
   }, [checkRole])
 
-  if (checking) return <VStack padding={8}><Text type="body" color="secondary">Checking your session…</Text></VStack>
-  if (!session) return <SignIn onDone={() => undefined} />
-  if (!isAdmin) return <VStack gap={4} padding={8} hAlign="center"><VStack gap={4} style={{ width: 'min(480px, 100%)' }}>
-    <Banner status="warning" title="This account is not an administrator" description="Ask the platform owner to add your account as an admin." />
-    <HStack gap={3}><Button label="Sign out" variant="secondary" onClick={() => void supabase?.auth.signOut()} /><Button label="Back to the website" variant="ghost" href="/" /></HStack></VStack></VStack>
+  if (checking) return <main className="mm-login"><div className="mm-login-card"><div className="mm-loader"/><p>Getting things ready…</p></div></main>
+  if (!session) return <SignIn />
+  if (!isAdmin) return <main className="mm-login"><section className="mm-login-card"><h1>This area is for the site team</h1><p className="mm-muted">This account does not have access to the website management area. Please contact the site owner.</p><button className="mm-secondary-btn" onClick={() => void supabase?.auth.signOut()}>Sign out</button><a className="mm-back-link" href="/">Back to the website</a></section></main>
 
   const userId = session.user.id
   const def = SECTIONS.find(s => s.id === section) ?? SECTIONS[0]
   const setting = SETTINGS[section]
   const crud = CRUD[section as keyof typeof CRUD]
-  const sideNav = <SideNav header={<SideNavHeading heading="Mind Your Mind" subheading="Administration" />}
-    footer={<VStack gap={2}><Text type="body" color="secondary">{session.user.email}</Text><HStack gap={2}><Button size="sm" variant="secondary" label="Sign out" onClick={() => void supabase?.auth.signOut()} /><Button size="sm" variant="ghost" label="View site" href="/" /></HStack></VStack>}>
-    <SideNavItem label="Overview" icon={SECTIONS[0].icon} isSelected={section === 'overview'} onClick={() => go('overview')} />
-    {GROUPS.map(g => <SideNavSection key={g} title={g}>{SECTIONS.filter(s => s.group === g).map(s =>
-      <SideNavItem key={s.id} label={s.label} icon={s.icon} isSelected={section === s.id} onClick={() => go(s.id)} />)}</SideNavSection>)}
-  </SideNav>
+  const isInbox = section === 'inbox'
+  const title = section === 'overview' ? 'Your website at a glance' : def.title
+  const content = <div className="mm-page-content">
+    <PageHeader title={title} summary={section === 'overview' ? 'A calm place to keep everything up to date.' : def.summary} />
+    {section === 'overview' && <Overview go={go} />}
+    {crud && <CrudManager key={section} cfg={crud} userId={userId} />}
+    {section === 'counsellor' && <CounsellorForm userId={userId} />}
+    {section === 'community' && <CommunityModerationPanel />}
+    {isInbox && <CounsellorInboxPanel userId={userId} />}
+    {setting && section !== 'counsellor' && section !== 'community' && <SettingsForm key={section} settingKey={setting.key} userId={userId} defaults={setting.defaults} fields={setting.fields} intro={setting.intro} />}
+    {section === 'applications' && <Applications />}
+    {section === 'images' && <Images userId={userId} />}
+    {section === 'newsletter' && <Newsletter />}
+  </div>
 
-  return <AppShell sideNav={sideNav} contentPadding={6} variant="elevated">
-    <VStack gap={6}>
-      <PageHeader title={def.id === 'overview' ? 'Welcome back' : def.title} summary={def.summary} tasks={def.tasks} />
-      {section === 'overview' && <Overview go={go} />}
-      {crud && <CrudManager key={section} cfg={crud} userId={userId} />}
-      {section === 'counsellor' && <CounsellorForm userId={userId} />}
-      {section === 'community' && <CommunityModerationPanel />}
-      {section === 'inbox' && <CounsellorInboxPanel userId={userId} />}
-      {setting && section !== 'counsellor' && section !== 'community' && <SettingsForm key={section} settingKey={setting.key} userId={userId} defaults={setting.defaults} fields={setting.fields} intro={setting.intro} />}
-      {section === 'applications' && <Applications />}
-      {section === 'images' && <Images userId={userId} />}
-      {section === 'newsletter' && <Newsletter />}
-    </VStack>
-  </AppShell>
+  return <div className="mm-admin">
+    <aside className={mobileNav ? 'mm-sidebar is-open' : 'mm-sidebar'}>
+      <a className="mm-logo" href="/"><span className="mm-logo-icon"><HeartHandshake size={22}/></span><span><strong>Mind Your Mind</strong><small>Website care</small></span></a>
+      <button className="mm-mobile-close" onClick={() => setMobileNav(false)} aria-label="Close menu"><X size={20}/></button>
+      <button className={section === 'overview' ? 'mm-nav-link active' : 'mm-nav-link'} onClick={() => { go('overview'); setMobileNav(false) }}><LayoutDashboard size={18}/>Home</button>
+      {GROUPS.map(group => <div className="mm-nav-group" key={group.title}><p>{group.title}</p>{group.ids.map(id => {
+        const item = SECTIONS.find(s => s.id === id); if (!item) return null
+        const Icon = item.icon
+        return <button key={id} className={section === id ? 'mm-nav-link active' : 'mm-nav-link'} onClick={() => { go(id); setMobileNav(false) }}><Icon size={18}/><span>{({ stories:'Stories of hope', answers:'Helpful answers', homepage:'Homepage features', topics:'Learning topics', urgent:'Urgent help information', applications:'Applications to join', directory:'Support directory', community:'Community care', contact:'Contact details', counsellor:'Counsellor feature', talk:'Getting support', trust:'Trust and safety', about:'About the website', images:'Website photos', newsletter:'Newsletter readers' } as Record<string,string>)[id] ?? item.label}</span></button>
+      })}</div>)}
+      <div className="mm-sidebar-bottom"><span className="mm-avatar">{(session.user.email ?? 'M').slice(0,1).toUpperCase()}</span><div><strong>Site team</strong><small>{session.user.email}</small></div><button title="Sign out" onClick={() => void supabase?.auth.signOut()}><LogOut size={17}/></button></div>
+    </aside>
+    {mobileNav && <button className="mm-backdrop" onClick={() => setMobileNav(false)} aria-label="Close navigation"/>}
+    <div className="mm-main">
+      <header className="mm-topbar"><button className="mm-menu-toggle" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu size={21}/></button><div className="mm-breadcrumb">Website care <ChevronRight size={15}/><span>{isInbox ? 'Private inbox' : def.title}</span></div><div className="mm-top-actions"><a href="/" target="_blank" rel="noreferrer">View website <ArrowUpRight size={16}/></a><button className={isInbox ? 'mm-inbox-btn selected' : 'mm-inbox-btn'} onClick={() => go(isInbox ? 'overview' : 'inbox')}><Inbox size={18}/>Private inbox</button></div></header>
+      {content}
+      <footer className="mm-footer">Mind Your Mind <span>·</span> A little care goes a long way.</footer>
+    </div>
+  </div>
 }
