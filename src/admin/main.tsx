@@ -7,5 +7,5 @@ import { themes } from '../astryx-themes'
 import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><Theme theme={themes.matcha}><App /></Theme></React.StrictMode>
+  <React.StrictMode><Theme theme={themes.matcha} mode="light"><App /></Theme></React.StrictMode>
 )

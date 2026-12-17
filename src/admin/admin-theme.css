@@ -2,3 +2,4 @@
 *{--font-family-heading:'Bricolage Grotesque',system-ui,sans-serif!important;--radius-container:14px!important;--radius-element:10px!important;--radius-page:22px!important}
 body{background:#FBF9F5}
 h1,h2,h3{letter-spacing:-.02em;font-weight:700!important;font-style:normal!important}
+html{color-scheme:light}
