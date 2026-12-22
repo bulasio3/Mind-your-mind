@@ -422,3 +422,34 @@ body{font-size:17px;line-height:1.65}
     transform:translateX(0);
   }
 }
+
+
+/* Correct desktop hero order: copy on the left, complete photo panel on the far right. */
+@media(min-width:801px){
+  .site-shell main .hero{
+    display:grid;
+    grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);
+    align-items:center;
+    column-gap:clamp(42px,5vw,76px);
+  }
+  .site-shell main .hero-copy{
+    grid-column:1;
+    grid-row:1;
+    justify-self:start;
+    width:100%;
+  }
+  .site-shell main .hero-visual{
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+    width:100%;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+  }
+  .site-shell main .hero-image-wrap.hero-image-circle{
+    width:min(100%,420px);
+    margin-left:auto;
+    margin-right:0;
+  }
+}
