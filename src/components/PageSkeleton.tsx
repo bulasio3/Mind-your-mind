@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 type SkeletonProps = { variant?: 'cards' | 'directory' | 'article' | 'stories'; count?: number; label?: string }
 export default function PageSkeleton({ variant='cards', count=3, label='Loading content' }: SkeletonProps) {
   const cards = Array.from({ length: count }, (_, i) => i)
