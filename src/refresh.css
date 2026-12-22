@@ -307,3 +307,50 @@ body{font-size:17px;line-height:1.65}
   text-transform:none!important;
   padding:0!important;
 }
+
+
+/* Site-wide readability and contrast pass — consistent across public pages. */
+:root{
+  --ink:#26372F;
+  --muted:#52645A;
+  --teal:#1F5A4C;
+  --accent:#557B68;
+}
+.site-shell{color:#293A32}
+.site-shell main{color:#293A32}
+.site-shell main p,
+.site-shell main li,
+.site-shell main dd,
+.site-shell main figcaption,
+.site-shell main .description,
+.site-shell main .muted,
+.site-shell main small{color:#52645A}
+.site-shell main :is(input,textarea,select){color:#293A32}
+.site-shell main :is(input,textarea,select)::placeholder{color:#68786E;opacity:1}
+.site-shell main a:not(.button):not(.pathway-card){text-underline-offset:3px}
+.site-shell main .eyebrow,
+.site-shell main .section-kicker,
+.site-shell main .overline{color:#426B57!important;font-weight:700!important;opacity:1!important}
+.site-shell main :is(.card,.panel,.resource-card,.answer-card,.knowledge-card,.pathway-card) :is(p,small,li){color:#52645A}
+.site-shell main :is(.card,.panel,.resource-card,.answer-card,.knowledge-card,.pathway-card) :is(h2,h3,h4,strong){color:#26372F}
+.site-shell main :is(.button,.text-link){font-weight:700}
+.site-shell main :is(.button,.text-link):focus-visible,
+.site-shell a:focus-visible,
+.site-shell button:focus-visible{outline:3px solid #2D6F9F;outline-offset:3px}
+.public-next-step{
+  background:#205B58!important;
+  color:#fff!important;
+}
+.public-next-step h2{color:#fff!important}
+.public-next-step p{color:#F0F7F4!important;opacity:1!important}
+.public-next-step .eyebrow{color:#D8E9DF!important;opacity:1!important}
+.public-next-step .button-light{background:#fff!important;color:#174B43!important;border:1px solid #fff!important}
+.site-footer,.site-footer *{color:inherit}
+.site-footer{color:#F2F5F1!important}
+.site-footer p,.site-footer a,.site-footer small,.site-footer .disclaimer{color:#E0E8E2!important;opacity:1!important}
+.site-footer a:hover{color:#fff!important;text-decoration:underline}
+.site-footer strong,.site-footer h2,.site-footer h3{color:#fff!important}
+.site-footer .footer-bottom{border-color:#ffffff35!important}
+@media (forced-colors:active){
+ .site-shell main :is(p,li,small,a,button){forced-color-adjust:auto}
+}
