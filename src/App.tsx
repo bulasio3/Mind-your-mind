@@ -118,11 +118,6 @@ function App() {
         <CounsellorNote />
         <HomepageCollections />
 
-        <section className="home-pair section-wrap" id="stories">
-          <article><SitePhoto slot="home.stories.featured" alt="People sharing experiences" optional /><h2>Stories of Hope</h2><p>Experiences shared with care and permission.</p><a className="button button-primary" href="/stories">Read stories</a></article>
-          <article><SitePhoto slot="home.community.primary" alt="People gathered together" optional /><h2>Community</h2><p>A place to listen, learn and encourage one another.</p><a className="button button-primary" href="/community">Discover our community</a></article>
-        </section>
-
         <aside className="home-strip section-wrap" id="faith"><p><strong>Faith and wellbeing.</strong> We make room for faith as part of healing.</p><a href="/faith">Learn more</a></aside>
 
         <TalkSection />
