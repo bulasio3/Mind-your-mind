@@ -77,6 +77,11 @@ function App() {
 
       <main>
         <section className="hero" id="home">
+          <div className="hero-visual">
+            <div className="hero-image-wrap hero-image-circle">
+              <SitePhoto slot="home.hero" alt="People sharing a moment of connection" fallbackUrl="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/juozfl3ypzoanrz9eptf" loading="eager" />
+            </div>
+          </div>
           <div className="hero-copy">
             <h1>Your mind matters.<br /><em>Your story matters.</em><br />You matter.</h1>
             <p className="hero-lead">Whatever you are going through, you do not have to go through it alone. Find understanding, support and hope — one step at a time.</p>
@@ -87,17 +92,12 @@ function App() {
             <p className="hero-sub-link">Not sure where to start? <a href="/check-in">Take a short wellbeing check-in</a></p>
             <div className="hero-note"><span className="note-icon"><ShieldCheck size={17} /></span><span>A welcoming space built on compassion, dignity and respect.</span></div>
           </div>
-          <div className="hero-visual">
-            <div className="hero-image-wrap">
-              <SitePhoto slot="home.hero" alt="People sharing a moment of connection" fallbackUrl="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/juozfl3ypzoanrz9eptf" loading="eager" />
-              <div className="image-wash" />
-            </div>
-          </div>
+
         </section>
 
-        <TrustBar />
-
         <CounsellorNote />
+
+        <TrustBar />
 
         <section className="pathways section-wrap" id="support">
           <div className="section-heading centered">
