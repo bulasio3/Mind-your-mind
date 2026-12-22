@@ -18,6 +18,10 @@ export default function CounsellorNote() {
       .then(({ data }) => setArticles((data ?? []) as Article[]))
   }, [])
   return <>
+    {articles.length > 0 && <section className="latest section-wrap">
+      <h2>Latest articles</h2>
+      <div>{articles.map(a => <a href={'/featured-reads/' + a.slug} key={a.slug}><small>{a.category}</small><strong>{a.title}</strong><p>{a.excerpt}</p><span>Read more <ArrowRight size={16} /></span></a>)}</div>
+    </section>}
     {note.name && note.comment && <section className="counsellor section-wrap">
       <div className="counsellor-photo"><SitePhoto slot="home.counsellor" alt={note.name} /></div>
       <figure><blockquote>{note.comment}</blockquote>
@@ -25,9 +29,6 @@ export default function CounsellorNote() {
         {note.link && <a href={note.link}>Read the full article <ArrowRight size={16} /></a>}
       </figure>
     </section>}
-    {articles.length > 0 && <section className="latest section-wrap">
-      <h2>Latest articles</h2>
-      <div>{articles.map(a => <a href={'/featured-reads/' + a.slug} key={a.slug}><small>{a.category}</small><strong>{a.title}</strong><p>{a.excerpt}</p><span>Read more <ArrowRight size={16} /></span></a>)}</div>
-    </section>}
+
   </>
 }
