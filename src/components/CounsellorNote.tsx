@@ -20,7 +20,7 @@ export default function CounsellorNote() {
   }, [])
   return <>
     {articles.length > 0 && <section className="latest section-wrap">
-      <h2>Latest articles</h2>
+      <h2>Wellness feed</h2>
       <HomepageCollections />
       <div className="latest-grid">{articles.map(a => <a href={'/featured-reads/' + a.slug} key={a.slug}><small>{a.category}</small><strong>{a.title}</strong><p>{a.excerpt}</p><span>Read more <ArrowRight size={16} /></span></a>)}</div>
     </section>}
