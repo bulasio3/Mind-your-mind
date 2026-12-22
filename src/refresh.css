@@ -354,3 +354,47 @@ body{font-size:17px;line-height:1.65}
 @media (forced-colors:active){
  .site-shell main :is(p,li,small,a,button){forced-color-adjust:auto}
 }
+
+
+/* Homepage hero refinement: more breathing room for the headline and a left-anchored portrait. */
+@media(min-width:801px){
+  .hero{
+    max-width:1400px;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    gap:clamp(42px,5vw,76px);
+    padding:46px 30px 64px;
+  }
+  .hero-visual{
+    justify-content:flex-start;
+    padding-left:0;
+    min-height:460px;
+  }
+  .hero-image-wrap.hero-image-circle{
+    width:min(100%,420px);
+    height:auto;
+    aspect-ratio:1;
+    margin-left:0;
+  }
+  .hero-copy{
+    max-width:700px;
+    padding-left:0;
+  }
+  .hero h1{
+    max-width:700px;
+    font-size:clamp(43px,4.1vw,58px);
+    line-height:1.19;
+    letter-spacing:-1.9px;
+    margin:10px 0 25px;
+    text-wrap:balance;
+  }
+  .hero-lead{max-width:590px;line-height:1.75}
+}
+@media(min-width:801px) and (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:34px;padding-left:26px;padding-right:26px}
+  .hero h1{font-size:clamp(40px,4.4vw,49px)}
+  .hero-image-wrap.hero-image-circle{width:min(100%,360px)}
+}
+@media(max-width:800px){
+  .hero{gap:28px}
+  .hero h1{line-height:1.16;letter-spacing:-1.2px;margin:8px 0 18px}
+}
