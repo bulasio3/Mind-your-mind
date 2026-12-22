@@ -494,3 +494,23 @@ body{font-size:17px;line-height:1.65}
   .site-shell main .hero{width:calc(100% - 48px);grid-template-columns:minmax(0,1fr) minmax(300px,360px);column-gap:28px}
   .site-shell main .hero-image-wrap.hero-image-circle{width:min(100%,350px)}
 }
+
+
+/* Bring the hero photo inward toward the centre of the page. */
+@media(min-width:801px){
+  .site-shell main .hero{
+    grid-template-columns:minmax(0,1fr) minmax(360px,.88fr);
+    column-gap:clamp(20px,2.2vw,34px);
+  }
+  .site-shell main .hero-visual{
+    justify-content:center;
+    padding-right:clamp(70px,8vw,130px);
+  }
+  .site-shell main .hero-image-wrap.hero-image-circle{
+    width:min(100%,390px);
+    margin:0;
+  }
+}
+@media(min-width:801px) and (max-width:1100px){
+  .site-shell main .hero-visual{padding-right:35px}
+}
