@@ -365,15 +365,16 @@ body{font-size:17px;line-height:1.65}
     padding:46px 30px 64px;
   }
   .hero-visual{
-    justify-content:flex-start;
-    padding-left:0;
+    justify-content:flex-end;
+    padding-right:0;
     min-height:460px;
   }
   .hero-image-wrap.hero-image-circle{
     width:min(100%,420px);
     height:auto;
     aspect-ratio:1;
-    margin-left:0;
+    margin-left:auto;
+    margin-right:0;
   }
   .hero-copy{
     max-width:700px;
