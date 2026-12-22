@@ -95,10 +95,6 @@ function App() {
 
         </section>
 
-        <CounsellorNote />
-
-        <TrustBar />
-
         <section className="pathways section-wrap" id="support">
           <div className="section-heading centered">
             <h2>What brings you here today?</h2>
@@ -116,6 +112,10 @@ function App() {
           </div>
         </section>
 
+
+        <TrustBar />
+
+        <CounsellorNote />
         <HomepageCollections />
 
         <section className="home-pair section-wrap" id="stories">
