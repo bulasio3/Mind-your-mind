@@ -4,7 +4,6 @@ import type React from 'react'
 import { supabase } from './lib/supabase'
 import SitePhoto from './components/SitePhoto'
 import SocialLinks from './components/SocialLinks'
-import HomepageCollections from './components/HomepageCollections'
 import CounsellorNote from './components/CounsellorNote'
 import TalkSection from './components/TalkSection'
 import TrustBar from './components/TrustBar'
@@ -56,11 +55,11 @@ function App() {
             <a href="/mental-health-tests" onClick={closeMenu}>Wellbeing reflections</a>
           </div></div>
           <div className="nav-group"><strong tabIndex={0}>Get help</strong><div className="nav-links">
-            <a href="/urgent-help" onClick={closeMenu}>Urgent help</a>
-            <a href="/support" onClick={closeMenu}>Support corner</a>
-            <a href="/directory" onClick={closeMenu}>Find professional help</a>
-            <a href="/check-in" onClick={closeMenu}>Wellbeing check-in</a>
-            <a href="/ask" onClick={closeMenu}>Ask a Counsellor</a>
+            <a href="/urgent-help" onClick={closeMenu}>Urgent help<small>If you need help now</small></a>
+            <a href="/support" onClick={closeMenu}>Support corner<small>Guidance and practical tools</small></a>
+            <a href="/directory" onClick={closeMenu}>Find professional help<small>Search listed providers</small></a>
+            <a href="/check-in" onClick={closeMenu}>Wellbeing check-in<small>Not sure where to start?</small></a>
+            <a href="/ask" onClick={closeMenu}>Ask a Counsellor<small>Send a private question</small></a>
           </div></div>
           <div className="nav-group"><strong tabIndex={0}>Community</strong><div className="nav-links">
             <a href="/community" onClick={closeMenu}>Community</a>
@@ -86,7 +85,7 @@ function App() {
             <h1>Your mind matters.<br /><em>Your story matters.</em><br />You matter.</h1>
             <p className="hero-lead">Whatever you are going through, you do not have to go through it alone. Find understanding, support and hope — one step at a time.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#talk">I need support <ArrowRight size={17} /></a>
+              <a className="button button-primary" href="#talk">Talk to someone <ArrowRight size={17} /></a>
               
             </div>
             <p className="hero-sub-link">Not sure where to start? <a href="/check-in">Take a short wellbeing check-in</a></p>
@@ -115,12 +114,11 @@ function App() {
 
         <TrustBar />
 
+        <TalkSection />
+
         <CounsellorNote />
-        <HomepageCollections />
 
         <aside className="home-strip section-wrap" id="faith"><p><strong>Faith and wellbeing.</strong> We make room for faith as part of healing.</p><a href="/faith">Learn more</a></aside>
-
-        <TalkSection />
 
         <section className="newsletter-section" id="contact">
           <div className="newsletter-inner">

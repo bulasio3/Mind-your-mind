@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { COUNSELLOR_KEY, emptyNote, type Note } from '../lib/counsellor'
 import SitePhoto from './SitePhoto'
+import HomepageCollections from './HomepageCollections'
 
 type Article = { slug: string; title: string; excerpt: string; category: string }
 
@@ -20,8 +21,10 @@ export default function CounsellorNote() {
   return <>
     {articles.length > 0 && <section className="latest section-wrap">
       <h2>Latest articles</h2>
-      <div>{articles.map(a => <a href={'/featured-reads/' + a.slug} key={a.slug}><small>{a.category}</small><strong>{a.title}</strong><p>{a.excerpt}</p><span>Read more <ArrowRight size={16} /></span></a>)}</div>
+      <HomepageCollections />
+      <div className="latest-grid">{articles.map(a => <a href={'/featured-reads/' + a.slug} key={a.slug}><small>{a.category}</small><strong>{a.title}</strong><p>{a.excerpt}</p><span>Read more <ArrowRight size={16} /></span></a>)}</div>
     </section>}
+    {articles.length === 0 && <HomepageCollections />}
     {note.name && note.comment && <section className="counsellor section-wrap">
       <div className="counsellor-photo"><SitePhoto slot="home.counsellor" alt={note.name} /></div>
       <figure><blockquote>{note.comment}</blockquote>
