@@ -399,3 +399,26 @@ body{font-size:17px;line-height:1.65}
   .hero{gap:28px}
   .hero h1{line-height:1.16;letter-spacing:-1.2px;margin:8px 0 18px}
 }
+
+
+/* Push the complete hero composition to the right edge of the viewport on desktop. */
+@media(min-width:801px){
+  .site-shell main .hero{
+    width:calc(100% - 32px);
+    max-width:none;
+    margin-left:auto;
+    margin-right:0;
+    padding-right:16px;
+  }
+  .site-shell main .hero-visual{
+    width:100%;
+    justify-content:flex-end;
+    justify-self:stretch;
+    padding-right:0;
+  }
+  .site-shell main .hero-image-wrap.hero-image-circle{
+    margin-left:auto;
+    margin-right:0;
+    transform:translateX(0);
+  }
+}
