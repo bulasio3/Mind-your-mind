@@ -453,3 +453,44 @@ body{font-size:17px;line-height:1.65}
     margin-right:0;
   }
 }
+
+
+/* Final hero balance: keep the photo on the right, but bring it closer to the copy. */
+@media(min-width:801px){
+  .site-shell main .hero{
+    width:calc(100% - 80px);
+    max-width:1480px;
+    margin:0 auto;
+    padding-left:0;
+    padding-right:0;
+    grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);
+    column-gap:clamp(28px,3vw,46px);
+  }
+  .site-shell main .hero-copy{
+    max-width:760px;
+    justify-self:start;
+  }
+  .site-shell main .hero-copy h1{
+    max-width:720px;
+    margin-bottom:22px;
+    line-height:1.14;
+  }
+  .site-shell main .hero-copy p{
+    max-width:650px;
+    margin-top:0;
+    line-height:1.65;
+  }
+  .site-shell main .hero-visual{
+    justify-content:center;
+    justify-self:stretch;
+    padding:0;
+  }
+  .site-shell main .hero-image-wrap.hero-image-circle{
+    width:min(100%,400px);
+    margin:0 auto;
+  }
+}
+@media(min-width:801px) and (max-width:1100px){
+  .site-shell main .hero{width:calc(100% - 48px);grid-template-columns:minmax(0,1fr) minmax(300px,360px);column-gap:28px}
+  .site-shell main .hero-image-wrap.hero-image-circle{width:min(100%,350px)}
+}
