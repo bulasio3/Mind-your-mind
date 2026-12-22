@@ -286,3 +286,24 @@ body{font-size:17px;line-height:1.65}
 .site-shell .latest{padding-block:56px 24px}
 .site-shell .latest h2{text-align:center;margin:0 0 28px}
 .site-shell .trust-bar .trust-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0}
+
+
+/* Calm section labels: remove the rust/red accent and loud all-caps treatment. */
+:root{--accent:#557B68}
+.site-shell .eyebrow,
+.site-shell main .eyebrow,
+.site-shell .section-kicker,
+.site-shell .pathways .eyebrow {
+  color:#557B68!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-family:var(--body)!important;
+  font-size:14px!important;
+  font-weight:650!important;
+  letter-spacing:.025em!important;
+  line-height:1.4!important;
+  text-transform:none!important;
+  padding:0!important;
+}
