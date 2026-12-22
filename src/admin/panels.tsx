@@ -1,11 +1,10 @@
+import { BookOpen, ChevronRight, Heart, HeartPulse, Mail, MessageCircle, Palette, UserCheck, type LucideIcon } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { VStack, HStack } from '@astryxdesign/core/Layout'
-import { Grid } from '@astryxdesign/core/Grid'
 import { Text, Heading } from '@astryxdesign/core/Text'
 import { Button } from '@astryxdesign/core/Button'
 import { Badge } from '@astryxdesign/core/Badge'
 import { Card } from '@astryxdesign/core/Card'
-import { ClickableCard } from '@astryxdesign/core/ClickableCard'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { Selector } from '@astryxdesign/core/Selector'
 import { FileInput } from '@astryxdesign/core/FileInput'
@@ -31,27 +30,24 @@ export function Overview({ go }: { go: SectionLink }) {
     void Promise.all([count('stories', ['status', 'published']), count('stories', ['status', 'draft']), count('answers', ['status', 'published']), count('provider_applications', ['status', 'pending']), count('newsletter_subscribers')])
       .then(([stories, drafts, answers, applications, subscribers]) => setC({ stories, drafts, answers, applications, subscribers }))
   }, [])
-  const stat = (n: number | undefined, label: string, to: string, hint?: string) => <ClickableCard key={label} label={label} onClick={() => go(to)}>
-    <VStack gap={1}><Heading level={2}>{n ?? '–'}</Heading><Text type="body">{label}</Text>{hint && <Text type="body" color="secondary">{hint}</Text>}</VStack></ClickableCard>
-  const quick: [string, string, string][] = [
-    ['stories', 'Publish a story', 'Write one, or finish a draft.'], ['urgent', 'Update urgent help numbers', 'Keep helplines accurate and dated.'],
-    ['contact', 'Change contact details', 'WhatsApp, telephone and email.'], ['applications', 'Review a provider application', 'Check who wants to be listed.'],
-    ['answers', 'Add an answer', 'Respond to a common question.'], ['images', 'Change a website photo', 'Replace the homepage image.']]
-  return <VStack gap={8}>
-    <Grid columns={{ minWidth: 200, max: 4 }} gap={4}>
-      {stat(c.stories, 'Published stories', 'stories', c.drafts ? c.drafts + ' in draft' : undefined)}
-      {stat(c.answers, 'Published answers', 'answers')}
-      {stat(c.applications, 'Applications waiting', 'applications', c.applications ? 'Needs your review' : undefined)}
-      {stat(c.subscribers, 'Newsletter sign-ups', 'newsletter')}
-    </Grid>
-    <VStack gap={3}><Heading level={2}>What would you like to do?</Heading>
-      <Grid columns={{ minWidth: 260, max: 3 }} gap={3}>{quick.map(([id, title, text]) => <ClickableCard key={id} label={title} variant="muted" onClick={() => go(id)}><VStack gap={1}><Heading level={3}>{title}</Heading><Text type="body" color="secondary">{text}</Text></VStack></ClickableCard>)}</Grid></VStack>
-    <Card padding={6}><VStack gap={3}><Heading level={3}>Before you share the website widely</Heading>
-      <Text type="body">Call each urgent help number and enter the date you checked it.</Text>
-      <Text type="body">Add a contact email so the privacy page works.</Text>
-      <Text type="body">Only show a content reviewer once a qualified professional has really reviewed the content.</Text>
-      <Text type="body">Publish stories only with informed permission.</Text></VStack></Card>
-  </VStack>
+  const stat = (n: number | undefined, label: string, to: string, Icon: LucideIcon, tone: string, hint: string) => <button className={'mm-stat ' + tone} onClick={() => go(to)}>
+    <span className="mm-stat-icon"><Icon size={20}/></span><strong>{n ?? '–'}</strong><span>{label}</span><small>{hint}</small></button>
+  const areas: [string, string, LucideIcon, [string, string][]][] = [
+    ['Care', 'coral', HeartPulse, [['community', 'Community care'], ['inbox', 'Private inbox'], ['urgent', 'Urgent help'], ['directory', 'Support directory']]],
+    ['Content', 'green', BookOpen, [['stories', 'Stories'], ['answers', 'Answers'], ['homepage', 'Homepage features'], ['topics', 'Learning topics']]],
+    ['Website', 'blue', Palette, [['images', 'Photos'], ['contact', 'Contact details'], ['about', 'About'], ['trust', 'Trust and safety']]]]
+  return <div className="mm-dash">
+    <section className="mm-welcome"><h2>Today’s care desk</h2><p>Start with anyone waiting for a reply or a review.</p>
+      <div><button onClick={() => go('community')}>Review community</button><button onClick={() => go('inbox')}>Open private inbox</button></div></section>
+    <div className="mm-stats">
+      {stat(c.applications, 'Applications waiting', 'applications', UserCheck, 'amber', c.applications ? 'Needs your review' : 'Provider requests')}
+      {stat(c.stories, 'Published stories', 'stories', Heart, 'coral', c.drafts ? c.drafts + ' in draft' : 'Stories of Hope')}
+      {stat(c.answers, 'Published answers', 'answers', MessageCircle, 'green', 'Answers library')}
+      {stat(c.subscribers, 'Newsletter readers', 'newsletter', Mail, 'blue', 'Signed up')}
+    </div>
+    <div className="mm-areas">{areas.map(([name, tone, Icon, links]) => <section key={name} className={'mm-area ' + tone}>
+      <h3><Icon size={20}/>{name}</h3>{links.map(([id, label]) => <button key={id} onClick={() => go(id)}>{label}<ChevronRight size={16}/></button>)}</section>)}</div>
+  </div>
 }
 
 /* ---------- Newsletter ---------- */
