@@ -53,7 +53,7 @@ function App() {
             <a href="/therapy-types" onClick={closeMenu}>Therapy & treatment types</a>
             <a href="/answers" onClick={closeMenu}>Answers</a>
             <a href="/featured-reads" onClick={closeMenu}>Featured reads</a>
-            <a href="/mental-health-tests" onClick={closeMenu}>Mental health tests</a>
+            <a href="/mental-health-tests" onClick={closeMenu}>Wellbeing reflections</a>
           </div></div>
           <div className="nav-group"><strong tabIndex={0}>Get help</strong><div className="nav-links">
             <a href="/urgent-help" onClick={closeMenu}>Urgent help</a>

@@ -359,10 +359,10 @@ body{font-size:17px;line-height:1.65}
 /* Homepage hero refinement: more breathing room for the headline and a left-anchored portrait. */
 @media(min-width:801px){
   .hero{
-    max-width:1400px;
+    max-width:1160px;
     grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
     gap:clamp(42px,5vw,76px);
-    padding:46px 30px 64px;
+    padding:46px 34px 64px;
   }
   .hero-visual{
     justify-content:flex-end;
@@ -514,3 +514,7 @@ body{font-size:17px;line-height:1.65}
 @media(min-width:801px) and (max-width:1100px){
   .site-shell main .hero-visual{padding-right:35px}
 }
+
+/* Hero photo: rounded rectangle, so less of the picture is cropped. */
+.site-shell .hero-image-wrap.hero-image-circle{border-radius:24px!important;aspect-ratio:4/3;width:min(100%,480px)}
+.site-shell .hero-image-circle img{border-radius:inherit}

@@ -1,4 +1,4 @@
-const links = [['Therapy types', '/therapy-types'], ['Answers', '/answers'], ['Featured reads', '/featured-reads'], ['Mental health tests', '/mental-health-tests']]
+const links = [['Therapy types', '/therapy-types'], ['Answers', '/answers'], ['Featured reads', '/featured-reads'], ['Wellbeing reflections', '/mental-health-tests']]
 
 export default function HomepageCollections() {
   return <nav className="explore-row section-wrap" id="explore" aria-label="Browse our library">
