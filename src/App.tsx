@@ -85,7 +85,6 @@ function App() {
             <h1>Your mind matters.<br /><em>Your story matters.</em><br />You matter.</h1>
             <p className="hero-lead">Whatever you are going through, you do not have to go through it alone. Find understanding, support and hope — one step at a time.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#talk">Talk to someone <ArrowRight size={17} /></a>
               
             </div>
             <p className="hero-sub-link">Not sure where to start? <a href="/check-in">Take a short wellbeing check-in</a></p>
