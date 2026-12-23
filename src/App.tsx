@@ -88,6 +88,7 @@ function App() {
               
             </div>
             <p className="hero-sub-link">Not sure where to start? <a href="/check-in">Take a short wellbeing check-in</a></p>
+            <p className="hero-sub-link">Or <a href="#talk">talk to someone</a></p>
             <div className="hero-note"><span className="note-icon"><ShieldCheck size={17} /></span><span>A welcoming space built on compassion, dignity and respect.</span></div>
           </div>
 
@@ -113,9 +114,9 @@ function App() {
 
         <TrustBar />
 
-        <TalkSection />
-
         <CounsellorNote />
+
+        <TalkSection />
 
         <aside className="home-strip section-wrap" id="faith"><p><strong>Faith and wellbeing.</strong> We make room for faith as part of healing.</p><a href="/faith">Learn more</a></aside>
 
