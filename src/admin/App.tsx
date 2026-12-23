@@ -1,3 +1,4 @@
+import './panels.css'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ArrowUpRight, ChevronRight, HeartHandshake, Inbox, LayoutDashboard, LogOut, Menu, X } from 'lucide-react'
