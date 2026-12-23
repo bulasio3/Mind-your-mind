@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ArrowUpRight, ChevronRight, HeartHandshake, Inbox, LayoutDashboard, LogOut, Menu, X } from 'lucide-react'
+import LampSignIn from './LampSignIn'
 import CounsellorPhoto from '../components/CounsellorPhoto'
-import { supabase, isSupabaseConfigured } from '../lib/supabase'
+import { supabase } from '../lib/supabase'
 import { SECTIONS } from '../components/AdminShell'
 import CommunityModerationPanel from '../components/CommunityModerationPanel'
 import CounsellorInboxPanel from '../components/CounsellorInboxPanel'
@@ -33,36 +34,10 @@ function CounsellorForm({ userId }: { userId: string }) {
   return <><CounsellorPhoto userId={userId} /><SettingsForm settingKey={def.key} userId={userId} defaults={def.defaults} fields={fields} intro={def.intro} /></>
 }
 
-function SignIn() {
-  const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('')
-  async function login(e: FormEvent) {
-    e.preventDefault(); if (!supabase) return
-    setBusy(true); setError('')
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) setError('We could not sign you in. Please check your email and password.')
-    setBusy(false)
-  }
-  return <main className="mm-login">
-    <section className="mm-login-card">
-      <div className="mm-brand-mark"><HeartHandshake size={26}/></div>
-      <p className="mm-kicker">MIND YOUR MIND</p>
-      <h1>Welcome back</h1>
-      <p className="mm-muted">Sign in to look after your website.</p>
-      {!isSupabaseConfigured && <p className="mm-alert">The website connection is not configured yet.</p>}
-      {error && <p className="mm-alert">{error}</p>}
-      <form onSubmit={e => void login(e)}>
-        <label>Email address<input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required /></label>
-        <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>
-        <button className="mm-primary-btn" type="submit" disabled={busy || !isSupabaseConfigured}>{busy ? 'Signing you in…' : 'Sign in'}</button>
-      </form>
-      <a className="mm-back-link" href="/">← Back to Mind Your Mind</a>
-    </section>
-  </main>
-}
-
 export default function App() {
   const [session, setSession] = useState<Session | null>(null), [checking, setChecking] = useState(true), [isAdmin, setIsAdmin] = useState(false)
   const [section, go] = useHash()
+  const [resetting, setResetting] = useState(() => new URLSearchParams(window.location.search).has('reset'))
   const [mobileNav, setMobileNav] = useState(false)
   const checkRole = useCallback(async (s: Session | null) => {
     if (!supabase || !s) { setIsAdmin(false); setChecking(false); return }
@@ -78,7 +53,8 @@ export default function App() {
   }, [checkRole])
 
   if (checking) return <main className="mm-login"><div className="mm-login-card"><div className="mm-loader"/><p>Getting things ready…</p></div></main>
-  if (!session) return <SignIn />
+  if (!session) return <LampSignIn />
+  if (resetting) return <LampSignIn start="new" onSaved={() => setResetting(false)} />
   if (!isAdmin) return <main className="mm-login"><section className="mm-login-card"><h1>This area is for the site team</h1><p className="mm-muted">This account does not have access to the website management area. Please contact the site owner.</p><button className="mm-secondary-btn" onClick={() => void supabase?.auth.signOut()}>Sign out</button><a className="mm-back-link" href="/">Back to the website</a></section></main>
 
   const userId = session.user.id
