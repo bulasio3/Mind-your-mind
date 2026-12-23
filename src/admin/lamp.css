@@ -1,0 +1,22 @@
+.lamp-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 16px 40px;background:#eef4fd;color:#10284d}
+.lamp{position:relative;width:240px;height:184px;transform-origin:top center;animation:lamp-sway 6s ease-in-out infinite alternate}
+.lamp svg{position:relative}
+.lamp-glow{position:absolute;inset:-20px 0 auto;height:230px;background:radial-gradient(circle at 50% 45%,#ffd54a99,transparent 65%);opacity:0;transition:opacity .4s}
+.flame{opacity:0;transform-origin:120px 106px}
+.lit .lamp-glow{opacity:1}.lit .flame{opacity:1;animation:lamp-flame 1.2s ease-in-out infinite alternate}
+.lamp-cord{position:absolute;left:98px;top:124px;width:44px;height:58px;border:0;background:none;cursor:pointer}
+.lamp-cord::before{content:"";position:absolute;left:21px;top:0;height:40px;width:2px;background:#4a5f82}
+.lamp-cord::after{content:"";position:absolute;left:15px;top:38px;width:14px;height:16px;border-radius:7px;background:#ffc928}
+.lamp-card{width:min(100%,380px);background:#fff;border:1px solid #c5d5ee;border-radius:20px;padding:26px;box-shadow:0 12px 40px #1d5fbf26;animation:lamp-rise .7s ease both}
+.lamp-page .lamp-card h1{margin:0 0 4px;font:700 28px Georgia,serif}.lamp-card p{color:#4a5f82}
+.lamp-card label{display:grid;gap:6px;margin:14px 0}
+.lamp-card input{width:100%;min-height:46px;padding:0 12px;border:1px solid #c5d5ee;border-radius:10px;background:#eef4fd;color:#10284d;font:inherit}
+.lamp-pw{display:flex;gap:6px}.lamp-pw button,.lamp-link{border:0;background:none;color:#1d5fbf;min-height:44px;cursor:pointer;font:inherit}
+.lamp-go{width:100%;min-height:48px;border:0;border-radius:10px;background:#1d5fbf;color:#fff;font:700 16px inherit;cursor:pointer}
+.lamp-go:disabled{opacity:.6}
+.lamp-link{display:block;width:100%;text-align:center;text-decoration:underline;margin-top:8px;line-height:44px}
+.lamp-card p.lamp-error{color:#b3261e}
+@keyframes lamp-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes lamp-flame{to{transform:scale(.92,1.08)}}
+@keyframes lamp-rise{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.lamp,.lamp .flame,.lit .flame,.lamp-card{animation:none}}
