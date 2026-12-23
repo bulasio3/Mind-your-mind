@@ -11,8 +11,6 @@ import { Selector } from '@astryxdesign/core/Selector'
 import { Switch } from '@astryxdesign/core/Switch'
 import { FileInput } from '@astryxdesign/core/FileInput'
 import { FormLayout } from '@astryxdesign/core/FormLayout'
-import { List } from '@astryxdesign/core/List'
-import { Item } from '@astryxdesign/core/Item'
 import { EmptyState } from '@astryxdesign/core/EmptyState'
 import { AlertDialog } from '@astryxdesign/core/AlertDialog'
 import { supabase } from '../lib/supabase'
@@ -170,17 +168,17 @@ export function CrudManager({ cfg, userId }: { cfg: CrudConfig; userId: string }
     </HStack>
     {loading ? <Text type="body" color="secondary">Loading…</Text> : shown.length === 0
       ? <EmptyState title={`No ${cfg.plural.toLowerCase()} yet`} description={`Create the first ${cfg.noun.toLowerCase()} when you are ready.`} actions={<Button label={`New ${cfg.noun.toLowerCase()}`} variant="primary" onClick={() => start()} />} />
-      : <Card padding={2}><List hasDividers>{shown.map(r => {
+      : <div className="mm-cards">{shown.map(r => {
         const b = cfg.badge?.(r)
         const published = r.status === 'published'
-        return <Item key={r.id} label={cfg.title(r)} description={cfg.subtitle?.(r)} onClick={() => start(r)}
-          endContent={<HStack gap={2} vAlign="center" wrap="wrap">
-            {b && <Badge variant={b.variant} label={b.label} />}
-            {cfg.toggle && <Button size="sm" variant="secondary" label={published ? 'Unpublish' : 'Publish'} onClick={e => { e.stopPropagation(); void toggle(r, published ? 'draft' : 'published') }} />}
-            <Button size="sm" variant="secondary" label="Edit" onClick={e => { e.stopPropagation(); start(r) }} />
-            <Button size="sm" variant="ghost" label="Delete" onClick={e => { e.stopPropagation(); setToDelete(r) }} />
-          </HStack>} />
-      })}</List></Card>}
+        return <article key={r.id} className={'mm-card ' + (b?.variant ?? 'neutral')}>
+          {b && <Badge variant={b.variant} label={b.label} />}
+          <h3>{cfg.title(r)}</h3><p>{cfg.subtitle?.(r)}</p>
+          <footer><Button size="sm" variant="primary" label="Edit" onClick={() => start(r)} />
+            {cfg.toggle && <Button size="sm" variant="secondary" label={published ? 'Unpublish' : 'Publish'} onClick={() => void toggle(r, published ? 'draft' : 'published')} />}
+            <Button size="sm" variant="ghost" label="Delete" onClick={() => setToDelete(r)} /></footer>
+        </article>
+      })}</div>}
     <AlertDialog isOpen={Boolean(toDelete)} onOpenChange={o => { if (!o) setToDelete(null) }} title={`Delete this ${cfg.noun.toLowerCase()}?`}
       description={cfg.deleteWarning ?? `“${toDelete ? cfg.title(toDelete) : ''}” will be permanently removed. This cannot be undone.`}
       actionLabel="Delete" actionVariant="destructive" cancelLabel="Keep it" onAction={() => void remove()} />
