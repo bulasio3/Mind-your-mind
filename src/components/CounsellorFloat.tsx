@@ -1,20 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import type { Note } from '../lib/counsellor'
 import SitePhoto from './SitePhoto'
 
-/** Desktop only: the counsellor floats at the left once the visitor scrolls past the top section. */
+/** Desktop only: the counsellor floats at the left of the page. */
 export default function CounsellorFloat({ note }: { note: Note }) {
-  const [open, setOpen] = useState(() => window.innerWidth >= 1600)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    const check = () => setSeen(window.scrollY > 450)
-    check()
-    window.addEventListener('scroll', check, { passive: true })
-    return () => window.removeEventListener('scroll', check)
-  }, [])
+  const [open, setOpen] = useState(true)
   const ready = note.link && !/coming soon/i.test(note.comment)
-  return <aside className={'counsellor-float' + (seen ? ' show' : '') + (open ? ' open' : '')} aria-label={'Counsellor ' + note.name}>
+  return <aside className={'counsellor-float' + (open ? ' open' : '')} aria-label={'Counsellor ' + note.name}>
     <button type="button" className="float-photo" aria-label={(open ? 'Hide ' : 'Show ') + note.name} aria-expanded={open} onClick={() => setOpen(!open)}>
       <SitePhoto slot="home.counsellor" alt="" />
     </button>
