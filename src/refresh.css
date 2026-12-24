@@ -531,23 +531,25 @@ body{font-size:17px;line-height:1.65}
 .main-nav a small{display:block;font-size:13px;font-weight:400;opacity:.75}
 .site-shell .main-nav .nav-links a{flex-direction:column;align-items:flex-start;gap:0}
 
-/* Floating counsellor, desktop only. Phones and tablets keep the section in the page. */
+/* Counsellor profile card, desktop only. Phones and tablets keep the section in the page. */
 .counsellor-float{display:none}
 @media(min-width:1101px){
   .site-shell .counsellor{display:none}
-  .site-shell:has(.counsellor-float.open) main{padding-left:228px}
-  .counsellor-float{position:fixed;left:18px;top:calc(50% - 160px);z-index:30;display:block;width:80px;animation:float-in .8s ease both,float-bob 4s ease-in-out .8s infinite}
-  .counsellor-float.open .float-photo{width:120px;height:120px}
-  .counsellor-float.open{width:208px;padding:20px 16px;background:linear-gradient(165deg,#fff,#eef5ef);border:2px solid #1f5a4c;border-radius:24px;box-shadow:0 22px 50px #1f5a4c4d;text-align:center}
-  .counsellor-float:hover{animation-play-state:paused}
-  .float-photo{display:block;width:80px;height:80px;margin:0 auto;padding:0;border:3px solid #1f5a4c;animation:float-ring 2.4s ease-out infinite;border-radius:50%;overflow:hidden;background:#e5ede5;cursor:pointer}
-  .float-photo *{width:100%;height:100%;object-fit:cover}
-  .float-body{display:grid;gap:4px;margin-top:10px;font-size:14px}
-  .float-body p{margin:6px 0 0;max-height:6em;overflow:hidden}
-  .float-body a{margin-top:8px;font-weight:700;color:#1f5a4c}
-  .float-close{position:absolute;top:6px;right:6px;width:34px;height:34px;border:0;border-radius:50%;background:none;cursor:pointer}
+  .site-shell:has(.counsellor-float.open) main{padding-left:240px}
+  .counsellor-float{position:fixed;left:20px;top:116px;z-index:30;display:block;animation:float-in .6s cubic-bezier(.2,.7,.2,1) both}
+  .counsellor-float.open{width:216px;filter:drop-shadow(0 12px 28px #1f3a2e1f);transition:translate .25s}
+  .counsellor-float.open:hover{translate:0 -3px}
+  .float-cover{position:relative;height:210px;background:#e5ede5}
+  .float-cover>*:not(button){width:100%;height:100%;object-fit:cover;object-position:center 25%}
+  .float-cover img{width:100%;height:100%;object-fit:cover}
+  .float-close{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#ffffffe6;color:#22332b;cursor:pointer}
+  .float-body{display:grid;gap:8px;justify-items:start;padding:14px 16px 18px}
+  .float-body :is(h3,span,p,a,button){font-family:inherit}
+  .float-body h3{margin:0;font-size:17px;color:#2e3d35}
+  .float-body a{background:#1f5a4c;color:#fff}
+  .float-body p{margin:0;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .float-mini{width:64px;height:64px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 8px 22px #1f3a2e33;cursor:pointer;background:#e5ede5}
+  .float-mini *{width:100%;height:100%;object-fit:cover}
 }
-@keyframes float-in{from{opacity:0;transform:translateX(-240px)}}
-@keyframes float-bob{50%{transform:translateY(-14px)}}
-@keyframes float-ring{from{box-shadow:0 0 0 0 #1f5a4c66}to{box-shadow:0 0 0 14px #1f5a4c00}}
-@media(prefers-reduced-motion:reduce){.counsellor-float,.counsellor-float .float-photo{animation:none}}
+@keyframes float-in{from{opacity:0;transform:translateX(-24px)}}
+@media(prefers-reduced-motion:reduce){.counsellor-float{animation:none;transition:none}}
