@@ -536,7 +536,7 @@ body{font-size:17px;line-height:1.65}
 @media(min-width:1101px){
   .site-shell .counsellor{display:none}
   .site-shell:has(.counsellor-float.open) main{padding-left:240px}
-  .counsellor-float{position:fixed;left:20px;top:116px;z-index:30;display:block;animation:float-in .6s cubic-bezier(.2,.7,.2,1) both}
+  .counsellor-float{position:fixed;left:20px;top:116px;z-index:30;display:block;animation:float-in 1.4s cubic-bezier(.16,1,.3,1) .5s both}
   .counsellor-float.open{width:216px;filter:drop-shadow(0 12px 28px #1f3a2e1f);transition:translate .25s}
   .counsellor-float.open:hover{translate:0 -3px}
   .float-cover{position:relative;height:210px;background:#e5ede5}
@@ -551,7 +551,7 @@ body{font-size:17px;line-height:1.65}
   .float-mini{width:64px;height:64px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 8px 22px #1f3a2e33;cursor:pointer;background:#e5ede5}
   .float-mini *{width:100%;height:100%;object-fit:cover}
 }
-@keyframes float-in{from{opacity:0;transform:translateX(-24px)}}
+@keyframes float-in{from{opacity:0;transform:translate(-36px,18px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.counsellor-float{animation:none;transition:none}}
 
 /* Headline on one line, in deep blue. */
@@ -573,3 +573,16 @@ body{font-size:17px;line-height:1.65}
 .site-shell main .hero{min-height:0;align-content:start;row-gap:28px;padding-top:28px}
 .site-shell main .hero :is(.hero-copy,.hero-visual){align-self:start!important;margin-top:0!important;padding-top:0!important;min-height:0!important}
 .site-shell main .hero{grid-template-rows:auto auto!important;height:auto}
+
+/* Counsellor card entrance: the card glides in, the photo settles, then the words follow. */
+@media(min-width:1101px){
+  .site-shell .counsellor-float.open{animation:card-enter 1.2s cubic-bezier(.16,1,.3,1) .35s both}
+  .counsellor-float.open .float-cover>*:not(button){animation:card-photo 1.8s cubic-bezier(.16,1,.3,1) .35s both}
+  .counsellor-float.open .float-body>*{animation:card-text .8s cubic-bezier(.16,1,.3,1) both;animation-delay:.8s}
+  .counsellor-float.open .float-body>:nth-child(2){animation-delay:.95s}
+  .counsellor-float.open .float-body>:nth-child(n+3){animation-delay:1.1s}
+}
+@keyframes card-enter{from{opacity:0;transform:translate(-48px,16px) scale(.96)}}
+@keyframes card-photo{from{transform:scale(1.14)}}
+@keyframes card-text{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.site-shell .counsellor-float.open,.counsellor-float.open .float-cover>*,.counsellor-float.open .float-body>*{animation:none}}
