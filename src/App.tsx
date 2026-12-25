@@ -81,8 +81,8 @@ function App() {
               <SitePhoto slot="home.hero" alt="People sharing a moment of connection" fallbackUrl="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/juozfl3ypzoanrz9eptf" loading="eager" />
             </div>
           </div>
+          <h1 className="hero-title"><span>Your mind matters.</span> <span>Your story matters.</span> <span>You matter.</span></h1>
           <div className="hero-copy">
-            <h1>Your mind matters.<br /><em>Your story matters.</em><br />You matter.</h1>
             <p className="hero-lead">Whatever you are going through, you do not have to go through it alone. Find understanding, support and hope — one step at a time.</p>
             <div className="hero-actions">
               
