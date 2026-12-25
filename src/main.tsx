@@ -13,6 +13,7 @@ import UrgentHelpPage from './pages/UrgentHelpPage'
 import { setPageMeta } from './lib/pageMeta'
 import './index.css'
 import './refresh.css'
+import './polish.css'
 
 const path = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '')
 const publicRoutes = ['/check-in', '/knowledge', '/support', '/community', '/faith', '/about', '/contact', '/ask', '/directory', '/resources', '/privacy', '/safety', '/disclaimer']

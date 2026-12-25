@@ -1,0 +1,49 @@
+/* Depth and motion for homepage cards and containers. Delete this file's import to undo. */
+.site-shell{--ease:cubic-bezier(.2,.7,.2,1);--lift:0 1px 2px #1f3a2e0d,0 10px 30px -12px #1f3a2e26;--lift-up:0 2px 4px #1f3a2e0d,0 24px 48px -18px #1f3a2e40}
+
+.site-shell .pathway-grid{gap:18px!important;background:none;border:0;border-radius:0;overflow:visible}
+.site-shell .pathway-grid .pathway-card{--accent:#1f5a4c;position:relative;overflow:hidden;border:1px solid #1f3a2e14!important;border-radius:22px!important;background:linear-gradient(180deg,#fff 55%,color-mix(in srgb,var(--accent) 7%,#fff));box-shadow:var(--lift)!important;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.site-shell .pathway-card:nth-child(3){--accent:#a9772f}.site-shell .pathway-card:nth-child(4){--accent:#a85f4b}
+.site-shell .pathway-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--accent);transform:scaleX(.18);transform-origin:left;transition:transform .45s var(--ease)}
+.site-shell .pathway-card>:first-child{transition:transform .35s var(--ease)}
+.site-shell .pathway-card a svg,.site-shell .latest-grid a span svg,.site-shell .button svg{transition:translate .3s var(--ease)}
+
+.site-shell .trust-bar ul{border:1px solid #1f3a2e14;border-radius:22px;background:linear-gradient(120deg,#fff,#eef4ee);box-shadow:var(--lift)}
+
+.site-shell .latest-grid a{border:1px solid #1f3a2e14;border-radius:22px;background:#fff;box-shadow:var(--lift);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.site-shell .latest-grid a small{justify-self:start;align-self:flex-start;padding:5px 11px;border-radius:99px;background:#e9f1ea}
+
+.site-shell .explore-row a{box-shadow:var(--lift);transition:transform .25s var(--ease),background-color .25s,color .25s}
+
+.site-shell .talk-main,.site-shell .talk-card:has(.talk-actions){background:radial-gradient(120% 90% at 100% 0,#34806a,transparent 60%),linear-gradient(160deg,#1f5a4c,#163f36);box-shadow:var(--lift-up)}
+.site-shell .talk-actions a{transition:transform .25s var(--ease),background-color .25s}
+
+.site-shell .home-strip{border-radius:18px;box-shadow:var(--lift)}
+.site-shell .newsletter-section{background:radial-gradient(70% 90% at 50% 0,#fff,transparent),linear-gradient(180deg,#f7f2e6,#f1eadb)}
+.site-shell .newsletter-form{box-shadow:var(--lift);transition:box-shadow .3s}
+.site-shell .newsletter-form:focus-within{box-shadow:0 0 0 3px #1f5a4c40,var(--lift)}
+.site-shell .button,.site-shell .header-cta{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+
+@media(hover:hover){
+  .site-shell .pathway-grid .pathway-card:hover,.site-shell .latest-grid a:hover{transform:translateY(-6px)!important;box-shadow:var(--lift-up)!important}
+  .site-shell .pathway-card:hover::before{transform:scaleX(1)}
+  .site-shell .pathway-card:hover>:first-child{transform:scale(1.08) rotate(-4deg)}
+  .site-shell .pathway-card:hover a svg,.site-shell .latest-grid a:hover span svg,.site-shell .button:hover svg{translate:4px 0}
+  .site-shell .explore-row a:hover{transform:translateY(-3px);background:#1f5a4c;color:#fff}
+  .site-shell .talk-actions a:hover,.site-shell .button:hover,.site-shell .header-cta:hover{transform:translateY(-2px)}
+}
+/* Sections ease in as they are scrolled to; browsers without support simply show them. */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .site-shell :is(.pathway-card,.trust-bar,.latest-grid a,.talk,.home-strip,.newsletter-inner){animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  }
+}
+@keyframes reveal{from{opacity:0;translate:0 32px}}
+@media(prefers-reduced-motion:reduce){.site-shell *{transition:none!important}}
+@media(min-width:1101px){
+  .site-shell:has(.counsellor-float.open) .newsletter-section{margin-left:-240px;padding-left:240px}
+}
+
+/* Cards on the other public pages. */
+.site-shell main :is([class$="-card"],[class*="-card "],[class*="-grid"]>article):not(.pathway-card,.talk-card){border-radius:20px;box-shadow:var(--lift);transition:translate .35s var(--ease),box-shadow .35s var(--ease)}
+@media(hover:hover){.site-shell main :is([class$="-card"],[class*="-card "],[class*="-grid"]>article):not(.pathway-card,.talk-card):hover{translate:0 -4px;box-shadow:var(--lift-up)}}
