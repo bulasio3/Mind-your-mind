@@ -48,11 +48,11 @@
 .site-shell main :is([class$="-card"],[class*="-card "],[class*="-grid"]>article):not(.pathway-card,.talk-card){border-radius:20px;box-shadow:var(--lift);transition:translate .35s var(--ease),box-shadow .35s var(--ease)}
 @media(hover:hover){.site-shell main :is([class$="-card"],[class*="-card "],[class*="-grid"]>article):not(.pathway-card,.talk-card):hover{translate:0 -4px;box-shadow:var(--lift-up)}}
 
-/* Headline on one line, in blue, violet and coral. */
+/* Headline on one line, in deep blue. */
 .site-shell main .hero{container-type:inline-size}
 .site-shell main .hero .hero-title{grid-column:1/-1;margin:0 0 8px;text-align:center;line-height:1.2;font-size:clamp(30px,8cqi,44px);color:#1e3a6e}
-.site-shell .hero-title span:nth-child(2){color:#6b4fa0}
-.site-shell .hero-title span:nth-child(3){color:#b8472f}
+.site-shell .hero-title span:nth-child(2){color:#1e3a6e}
+.site-shell .hero-title span:nth-child(3){color:#1e3a6e}
 .site-shell .hero-title span{display:block}
 @media(min-width:801px){
   .site-shell main .hero .hero-title{font-size:clamp(24px,3.7cqi,44px);white-space:nowrap}
