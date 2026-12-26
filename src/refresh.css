@@ -535,7 +535,7 @@ body{font-size:17px;line-height:1.65}
 .counsellor-float{display:none}
 @media(min-width:1101px){
   .site-shell .counsellor{display:none}
-  .site-shell:has(.counsellor-float.open) main{padding-left:240px}
+  .site-shell:has(.counsellor-float) main .hero{max-width:1400px;padding-left:260px}
   .counsellor-float{position:fixed;left:20px;top:116px;z-index:30;display:block;animation:float-in 1.4s cubic-bezier(.16,1,.3,1) .5s both}
   .counsellor-float.open{width:216px;filter:drop-shadow(0 12px 28px #1f3a2e1f);transition:translate .25s}
   .counsellor-float.open:hover{translate:0 -3px}

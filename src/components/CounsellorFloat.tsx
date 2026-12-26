@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import '@astryxdesign/core/astryx.css'
 import { Card } from '@astryxdesign/core/Card'
@@ -11,7 +11,16 @@ import SitePhoto from './SitePhoto'
 
 /** Desktop only: a counsellor profile card at the left of the page. */
 export default function CounsellorFloat({ note }: { note: Note }) {
-  const [open, setOpen] = useState(true)
+  // Full card at the top of the page, small photo once the visitor scrolls. A click overrides it.
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 160)
+  const [choice, setChoice] = useState<boolean | null>(null)
+  const open = choice ?? !scrolled
+  const setOpen = (next: boolean) => setChoice(next)
+  useEffect(() => {
+    const check = () => { const down = window.scrollY > 160; setScrolled(down); if (!down) setChoice(c => (c === true ? null : c)) }
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
+  }, [])
   const soon = /coming soon/i.test(note.comment)
   return <aside className={open ? 'counsellor-float open' : 'counsellor-float'} aria-label={'Counsellor ' + note.name}>
       {open ? <Card padding={0}>
